@@ -225,7 +225,7 @@ content:
 
             type: string
 
-          - name: role
+          - name: role 
 
             label: Zusatzaufgabe / Rolle (optional)
 
