@@ -1,0 +1,55 @@
+{
+"members": [
+{
+"name": "Marco Kruse",
+"initials": "MK",
+"category": "schulleitung",
+"subjects_label": "Funktion",
+"subjects": "Schulleiter",
+"role": "Oberschulrektor",
+"phone": "05492 - 981215",
+"email": "marco.kruse@dbs-iserv.de"
+},
+{
+"name": "Stephan Möhring",
+"initials": "SM",
+"category": "schulleitung",
+"subjects_label": "Funktion",
+"subjects": "Stellvertretender Schulleiter",
+"role": "Oberschulkonrektor",
+"phone": "05492 - 98132",
+"email": "stephan.moehring@dbs-iserv.de"
+},
+{
+"name": "Sandra Fischer",
+"initials": "SF",
+"category": "schulleitung lehrkraefte",
+"subjects_label": "Fächer",
+"subjects": "Deutsch, Englisch, Musik",
+"role": "Oberschulrektorin – Didaktische Leitung",
+"phone": "05492 - 981215",
+"email": "sandra.fischer@dbs-iserv.de"
+},
+{
+"name": "Sekretariat",
+"initials": "SEK",
+"category": "sekretariat",
+"subjects_label": "Bereich",
+"subjects": "Verwaltung & Anmeldungen",
+"role": "Mo-Fr: 07:30 – 13:00 Uhr",
+"phone": "05492 - 981215",
+"email": "dbs-steinfeld@t-online.de"
+},
+{
+"name": "Gholamreza Salahshoor",
+"initials": "GS",
+"category": "it-medien assistenz",
+"subjects_label": "Tätigkeit",
+"subjects": "Schulbegleitung, IT & Web-Administration",
+"role": "Schülerassistent & IT-Support",
+"phone": "",
+"email": ""
+}
+]
+}
+
