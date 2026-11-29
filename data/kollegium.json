@@ -31,14 +31,44 @@
 "email": "sandra.fischer@dbs-iserv.de"
 },
 {
-"name": "Sekretariat",
-"initials": "SEK",
+"name": "Beate von der Assen",
+"initials": "BA",
 "category": "sekretariat",
-"subjects_label": "Bereich",
-"subjects": "Verwaltung & Anmeldungen",
-"role": "Mo-Fr: 07:30 – 13:00 Uhr",
+"subjects_label": "Funktion",
+"subjects": "Schulsekretärin (Verwaltung & Anmeldungen)",
+"role": "Mo-Do 8-15 Uhr, Fr 8-14 Uhr",
 "phone": "05492 - 981215",
-"email": "dbs-steinfeld@t-online.de"
+"email": "beate.von.der.assen@dbs-iserv.de"
+},
+{
+"name": "Frau Lübbehusen",
+"initials": "SL",
+"category": "assistenz",
+"subjects_label": "Funktion",
+"subjects": "Schulberatungslehrerin",
+"role": "Beratung: Di / Do / Fr • Stunde 2, Raum 18",
+"phone": "",
+"email": ""
+},
+{
+"name": "Elizabeth Scholze",
+"initials": "ES",
+"category": "assistenz",
+"subjects_label": "Funktion",
+"subjects": "Schulsozialarbeiterin",
+"role": "Schulsozialarbeit",
+"phone": "05492 - 928131",
+"email": "elizabeth.scholze@dbs-iserv.de"
+},
+{
+"name": "Ingo Faust",
+"initials": "IF",
+"category": "sekretariat",
+"subjects_label": "Funktion",
+"subjects": "Hausmeister",
+"role": "Gebäudemanagement & Technik",
+"phone": "",
+"email": "ingo.faust@dbs-iserv.de"
 },
 {
 "name": "Gholamreza Salahshoor",
@@ -52,4 +82,6 @@
 }
 ]
 }
+
+
 
