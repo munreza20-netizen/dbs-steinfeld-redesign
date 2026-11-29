@@ -128,7 +128,7 @@ content:
             type: image
 
             list: true
-             - name: termine
+              - name: termine
 label: Terminkalender & Schuljahrestermine
 type: file
 path: data/termine.json
@@ -149,8 +149,40 @@ label: Kategorie (Ferien, Eltern, Prüfung, Fest)
 type: string
 - name: info
 label: Zusätzliche Informationen
-type: string 
+type: string
 
+- name: kollegium
+label: Kollegium & Team
+type: file
+path: data/kollegium.json
+fields:
+- name: members
+label: Lehrkräfte & Mitarbeiter
+type: object
+list: true
+fields:
+- name: name
+label: Name (z. B. Marco Kruse)
+type: string
+- name: initials
+label: Kürzel im Kreis (z. B. MK)
+type: string
+- name: category
+label: Bereich (schulleitung, lehrkraefte, it-medien, assistenz, sekretariat)
+type: string
+- name: subjects_label
+label: Beschriftung (Fächer oder Funktion)
+type: string
+- name: subjects
+label: Fächer / Tätigkeit
+type: string
+- name: role
+label: Zusatzaufgabe / Rolle (optional)
+type: string
+- name: phone
+label: Telefonnummer (optional)
+type: string
+- name: email
+label: E-Mail-Adresse (optional)
+type: string
 
-
-            
