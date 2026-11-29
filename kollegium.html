@@ -239,6 +239,58 @@ color: #1565c0; text-decoration: none; font-weight: 500;
 <script>
 let currentCategory = 'all';
 
+// بارگذاری خودکار اعضای اضافه شده از پنل ادمین (Pages CMS)
+async function loadAdminMembers() {
+try {
+const response = await fetch('./data/kollegium.json?t=' + new Date().getTime());
+if (!response.ok) return;
+const data = await response.json();
+const grid = document.getElementById('kollegiumGrid');
+
+if (data.members && Array.isArray(data.members)) {
+data.members.forEach(member => {
+// جلوگیری از نمایش تکراری افرادی که از قبل در صفحه هستند
+if (grid.innerText.includes(member.name)) return;
+
+const isLeadership = (member.category || '').includes('schulleitung');
+const cardClass = isLeadership ? 'teacher-card leadership-card' : 'teacher-card';
+const roleClass = isLeadership ? 'teacher-role leadership-role' : 'teacher-role';
+const avatarStyle = isLeadership ? 'style="background:#dbeafe; color:#1e40af;"' : '';
+
+let contactHtml = '';
+if (member.phone || member.email) {
+contactHtml += '<div class="contact-links">';
+if (member.phone) {
+const cleanPhone = member.phone.replace(/[^0-9+]/g, '');
+contactHtml += `<a href="tel:${cleanPhone}" class="contact-link-item"><i class="fas fa-phone-alt"></i> ${member.phone}</a>`;
+}
+if (member.email) {
+contactHtml += `<a href="mailto:${member.email}" class="contact-link-item"><i class="fas fa-envelope"></i> ${member.email}</a>`;
+}
+contactHtml += '</div>';
+}
+
+const cardHtml = `
+<div class="${cardClass}" data-category="${member.category || 'lehrkraefte'}">
+<div class="avatar-circle" ${avatarStyle}>${member.initials || ''}</div>
+<div class="teacher-info">
+<h3>${member.name}</h3>
+${member.subjects ? `<p class="teacher-subjects"><strong>${member.subjects_label || 'Fächer'}:</strong> ${member.subjects}</p>` : ''}
+${member.role ? `<span class="${roleClass}">${member.role}</span>` : ''}
+${contactHtml}
+</div>
+</div>
+`;
+grid.insertAdjacentHTML('beforeend', cardHtml);
+});
+}
+} catch (error) {
+console.log('Kollegium JSON konnte nicht geladen werden:', error);
+}
+}
+
+document.addEventListener('DOMContentLoaded', loadAdminMembers);
+
 function setCategory(category, btnElement) {
 currentCategory = category;
 document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
@@ -264,13 +316,15 @@ const query = document.getElementById("teacherSearch").value.toLowerCase();
 const cards = document.querySelectorAll(".teacher-card");
 cards.forEach(card => {
 const text = card.innerText.toLowerCase();
-const categories = card.getAttribute("data-category");
+const categories = card.getAttribute("data-category") || "";
 const matchesCategory = (currentCategory === 'all') || categories.includes(currentCategory);
 const matchesSearch = text.includes(query);
 card.style.display = (matchesCategory && matchesSearch) ? "flex" : "none";
 });
 }
 </script>
+
+
 
 </body>
 </html>
