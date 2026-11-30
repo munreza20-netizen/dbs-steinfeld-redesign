@@ -1493,32 +1493,7 @@ background-color: rgba(255, 255, 255, 0.15);
     .mobile-nav-item:active {
         transform: scale(0.95);
     }
-}
 
 
-/* جلوگیری از بیرون زدن صفحه به سمت راست در همه دستگاه‌ها */
-html, body {
-max-width: 100%;
-overflow-x: hidden;
-}
 
-/* تنظیم اختصاصی منو برای آیپد و تبلت (عرض 992 تا 1300 پیکسل) */
-@media (min-width: 992px) and (max-width: 1300px) {
-.ganzüben-bild {
-padding-left: 1.5rem !important;
-padding-right: 1.5rem !important;
-}
-.header-unten__menu {
-gap: 0.6rem !important;
-padding: 0 1.5rem !important;
-justify-content: space-between !important;
-width: 100% !important;
-box-sizing: border-box !important;
-}
-.header-unten__links1 {
-font-size: 13px !important;
-padding: 0.5rem 0.1rem !important;
-gap: 0.25rem !important;
-}
-}
 
