@@ -50,16 +50,15 @@ height: auto;
 margin-top: 1rem;
 }
 
-.header-unten__menu {
+.header-ünten__menu {
 display: flex;
 align-items: center;
 justify-content: flex-start;
-gap: 1.3rem;
-padding: 0 0 0 4.5rem;
+gap: 1.3rem; /* فاصله کمی جمع‌وجورتر تا ذره‌بین هم در همین خط جا شود */
+padding: 0 0 0 4.5rem; /* این تورفتگی باعث می‌شود Aktuelles دقیقاً زیر نوشته Don-Bosco قرار بگیرد */
 margin: 0;
 list-style: none;
 }
-
 
 .header-ünten__links {
 position: relative;
@@ -1493,7 +1492,5 @@ background-color: rgba(255, 255, 255, 0.15);
     .mobile-nav-item:active {
         transform: scale(0.95);
     }
-
-
-
+}
 
