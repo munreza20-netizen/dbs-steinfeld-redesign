@@ -50,7 +50,7 @@ height: auto;
 margin-top: 1rem;
 }
 
-.header-unten__menu {
+.header-ünten__menu {
 display: flex;
 align-items: center;
 justify-content: flex-start;
@@ -61,15 +61,16 @@ list-style: none;
 }
 
 @media screen and (max-width: 1366px) and (min-width: 768px) {
-.header-unten__menu {
+.header-ünten__menu {
 padding-left: 0.5rem !important;
 gap: 0.65rem !important;
 }
-.header-unten__links1 {
+.header-ünten__links1 {
 font-size: 13px !important;
 padding: 0.6rem 0.15rem !important;
 }
 }
+
 
 
 .header-ünten__links {
