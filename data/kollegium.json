@@ -7,6 +7,7 @@
 "subjects_label": "Funktion",
 "subjects": "Schulleiter",
 "role": "Oberschulrektor",
+"room": "Raum 38",
 "phone": "05492 - 981215",
 "email": "marco.kruse@dbs-iserv.de"
 },
@@ -17,7 +18,8 @@
 "subjects_label": "Funktion",
 "subjects": "Stellvertretender Schulleiter",
 "role": "Oberschulkonrektor",
-"phone": "05492 - 98132",
+"room": "Raum 37",
+"phone": "05492 - 928132",
 "email": "stephan.moehring@dbs-iserv.de"
 },
 {
@@ -27,6 +29,7 @@
 "subjects_label": "Fächer",
 "subjects": "Deutsch, Englisch, Musik",
 "role": "Oberschulrektorin – Didaktische Leitung",
+"room": "Raum 36",
 "phone": "05492 - 981215",
 "email": "sandra.fischer@dbs-iserv.de"
 },
@@ -37,6 +40,7 @@
 "subjects_label": "Funktion",
 "subjects": "Schulsekretärin (Verwaltung & Anmeldungen)",
 "role": "Mo-Do 8-15 Uhr, Fr 8-14 Uhr",
+"room": "Raum 40",
 "phone": "05492 - 981215",
 "email": "beate.von.der.assen@dbs-iserv.de"
 },
@@ -46,7 +50,7 @@
 "category": "assistenz",
 "subjects_label": "Funktion",
 "subjects": "Schulberatungslehrerin",
-"role": "Beratung: Di / Do / Fr • Stunde 2, Raum 18",
+"role": "Beratung: Di / Do / Fr – Stunde 2, Raum 18",
 "phone": "",
 "email": ""
 },
@@ -57,6 +61,7 @@
 "subjects_label": "Funktion",
 "subjects": "Schulsozialarbeiterin",
 "role": "Schulsozialarbeit",
+"room": "Raum 51",
 "phone": "05492 - 928131",
 "email": "elizabeth.scholze@dbs-iserv.de"
 },
@@ -67,6 +72,7 @@
 "subjects_label": "Funktion",
 "subjects": "Hausmeister",
 "role": "Gebäudemanagement & Technik",
+"room": "Raum 33",
 "phone": "",
 "email": "ingo.faust@dbs-iserv.de"
 },
@@ -77,11 +83,10 @@
 "subjects_label": "Tätigkeit",
 "subjects": "Schulbegleitung, IT & Web-Administration",
 "role": "Schülerassistent & IT-Support",
+"room": "Raum 103",
 "phone": "",
 "email": ""
 }
 ]
 }
-
-
 
