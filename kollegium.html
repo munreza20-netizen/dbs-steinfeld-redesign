@@ -254,9 +254,12 @@ const cardClass = isLeadership ? 'teacher-card leadership-card' : 'teacher-card'
 const roleClass = isLeadership ? 'teacher-role leadership-role' : 'teacher-role';
 const avatarStyle = isLeadership ? 'style="background:#dbeafe; color:#1e40af;"' : '';
 
-let contactHtml = '';
-if (member.phone || member.email) {
+ let contactHtml = '';
+if (member.phone || member.email || member.room) {
 contactHtml += '<div class="contact-links">';
+if (member.room) {
+contactHtml += `<span class="contact-link-item" style="color: #334155; text-decoration: none; cursor: default;"><i class="fas fa-door-open"></i> ${member.room}</span>`;
+}
 if (member.phone) {
 const cleanPhone = member.phone.replace(/[^0-9+]/g, '');
 contactHtml += `<a href="tel:${cleanPhone}" class="contact-link-item"><i class="fas fa-phone-alt"></i> ${member.phone}</a>`;
@@ -266,6 +269,8 @@ contactHtml += `<a href="mailto:${member.email}" class="contact-link-item"><i cl
 }
 contactHtml += '</div>';
 }
+
+
 
 const cardHtml = `
 <div class="${cardClass}" data-category="${member.category || 'lehrkraefte'}">
