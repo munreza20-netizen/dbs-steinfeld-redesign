@@ -242,3 +242,7 @@ content:
             label: E-Mail-Adresse (optional)
 
             type: string
+          - name: room
+            label: Raum (optional, z. B. Raum 40)
+            type: string
+
