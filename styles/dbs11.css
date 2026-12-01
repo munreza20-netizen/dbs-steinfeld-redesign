@@ -50,15 +50,27 @@ height: auto;
 margin-top: 1rem;
 }
 
-.header-ünten__menu {
+.header-unten__menu {
 display: flex;
 align-items: center;
 justify-content: flex-start;
-gap: 1.3rem; /* فاصله کمی جمع‌وجورتر تا ذره‌بین هم در همین خط جا شود */
-padding: 0 0 0 4.5rem; /* این تورفتگی باعث می‌شود Aktuelles دقیقاً زیر نوشته Don-Bosco قرار بگیرد */
+gap: 1.3rem;
+padding: 0 0 0 4.5rem;
 margin: 0;
 list-style: none;
 }
+
+@media screen and (max-width: 1366px) and (min-width: 768px) {
+.header-unten__menu {
+padding-left: 0.5rem !important;
+gap: 0.65rem !important;
+}
+.header-unten__links1 {
+font-size: 13px !important;
+padding: 0.6rem 0.15rem !important;
+}
+}
+
 
 .header-ünten__links {
 position: relative;
