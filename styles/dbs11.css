@@ -1493,4 +1493,23 @@ background-color: rgba(255, 255, 255, 0.15);
         transform: scale(0.95);
     }
 }
+/* اصلاح منو و نمایش ذره‌بین در آی‌پد */
+@media screen and (max-width: 1366px) and (min-width: 768px) {
+.header-Unten__menu {
+display: flex !important;
+flex-wrap: nowrap !important;
+justify-content: flex-end !important;
+gap: 6px !important;
+}
+.header-Unten__links {
+display: inline-block !important;
+margin: 0 !important;
+padding: 0 !important;
+}
+.header-Unten__links1 {
+font-size: 12px !important;
+padding: 5px 4px !important;
+white-space: nowrap !important;
+}
+}
 
