@@ -294,46 +294,43 @@ font-size: 13.5px !important;
 
 <style>
 @media screen and (min-width: 769px) and (max-width: 1200px) {
-.header-Unten__unten .container {
+.header-Unten__unten .container,
+.header-Unten__unten nav,
+.header-Unten__unten div {
 max-width: 100% !important;
-padding-left: 8px !important;
-padding-right: 8px !important;
+width: 100% !important;
+padding-left: 6px !important;
+padding-right: 6px !important;
+margin-left: 0 !important;
+margin-right: 0 !important;
+overflow: visible !important;
 }
 
 .header-Unten__menu {
 display: flex !important;
-justify-content: space-between !important;
+justify-content: flex-end !important;
 align-items: center !important;
-gap: 2px !important;
+gap: 4px !important;
 padding: 0 !important;
 margin: 0 !important;
 width: 100% !important;
 }
 
-.header-Unten__menu > li,
-.header-Unten__links,
-.header-Unten__links:last-child,
-.header-Unten__links:nth-child(8) {
+.header-Unten__links {
 display: inline-block !important;
-visibility: visible !important;
-opacity: 1 !important;
 margin: 0 !important;
 padding: 0 !important;
 }
 
-.header-Unten__links1,
-.header-Unten__links1 i.fa-search {
-display: inline-flex !important;
-visibility: visible !important;
-opacity: 1 !important;
-font-size: 11.5px !important;
+.header-Unten__links1 {
+font-size: 12px !important;
 padding: 8px 4px !important;
 white-space: nowrap !important;
-align-items: center !important;
-gap: 3px !important;
+text-decoration: none !important;
 }
 }
 </style>
+
 
 
 
@@ -499,9 +496,9 @@ gap: 3px !important;
 </li>
 
 <!-- ۸. آیکون ذره‌بین (جستجو) -->
-<li class="header-Unten__links" style="display: inline-block !important; visibility: visible !important; opacity: 1 !important;">
-<a href="#" class="header-Unten__links1" onclick="toggleSearch(event)" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; color: #ffffff !important; padding: 8px 6px !important;">
-<i class="fas fa-search" style="display: inline-block !important; visibility: visible !important; opacity: 1 !important; font-size: 14px !important;"></i>
+<li class="header-Unten__links">
+<a href="#" class="header-Unten__links1" onclick="toggleSearch(event)" style="text-decoration: none !important; color: #ffffff !important;">
+<i class="fas fa-search"></i>
 </a>
 </li>
 </ul>
