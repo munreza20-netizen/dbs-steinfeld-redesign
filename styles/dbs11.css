@@ -118,11 +118,18 @@ transition: transform 0.3s ease;
 transform: rotate(180deg);
 }
 
-.menu-ünten__suchenicon {
+.menu-unten__suchenicon {
 width: 1.3rem;
 height: 1.3rem;
 cursor: pointer;
+transition: transform 0.25s ease, opacity 0.25s ease;
 }
+
+.menu-unten__suchenicon:hover {
+transform: scale(1.18);
+opacity: 0.85;
+}
+
 
 /* منوی کشویی سطح اول */
 .sub-menu {
@@ -138,7 +145,7 @@ transform: translateY(10px);
 transition: all 0.25s ease-in-out;
 z-index: 1000;
 box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-border-top: 2px solid #fff;
+border-top: 0 solid #fff;
 }
 
 .header-ünten__links:hover > .sub-menu {
