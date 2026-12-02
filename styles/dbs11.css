@@ -93,6 +93,13 @@ font-size: 15px;
 }
 
 /* خط زیر متحرک هنگام هاور */
+.header-ünten__links1,
+.header-ünten__links1:hover,
+.header-ünten__links1:focus {
+text-decoration: none !important;
+}
+
+/* خط زیر منوها هنگام هاور با سرعت ملایم‌تر */
 .header-ünten__links1::after {
 content: "";
 position: absolute;
@@ -101,22 +108,25 @@ left: 0;
 width: 0;
 height: 2px;
 background-color: #ffffff;
-transition: width 0.3s ease-in-out;
+transition: width 0.45s ease-in-out;
 }
 
 .header-ünten__links:hover .header-ünten__links1::after {
 width: 100%;
 }
 
-/* چرخش آیکون فلش */
+/* چرخش آیکون فلش بدون زیرخط */
 .Flash, .flash {
-transition: transform 0.3s ease;
+display: inline-block;
+text-decoration: none !important;
+transition: transform 0.35s ease;
 }
 
 .header-ünten__links:hover .Flash,
 .header-ünten__links:hover .flash {
 transform: rotate(180deg);
 }
+
 
 .menu-unten__suchenicon {
 width: 1.3rem;
