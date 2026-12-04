@@ -1576,3 +1576,17 @@ align-items: center !important;
 justify-content: space-between !important;
 }
 }
+
+/* نمایش قطعی دکمه همبرگری در گوشه بالا سمت راست موبایل */
+@media screen and (max-width: 767px) {
+.header__icon {
+display: flex !important;
+position: absolute !important;
+top: 48px !important;
+right: 16px !important;
+z-index: 9999 !important;
+background: rgba(255, 255, 255, 0.15) !important;
+border-radius: 8px !important;
+padding: 8px !important;
+}
+}
