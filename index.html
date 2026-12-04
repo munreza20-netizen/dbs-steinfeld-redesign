@@ -555,7 +555,7 @@ Tel: 05492 - 981215 | E-Mail: dbs-steinfeld@t-online.de | Ziegelstraße 12, 4943
 </div>
 </a>
     <!-- کارت ۳: برنامه غذایی سلف (Mensa) -->
-    <a href="./downloads.html" class="quick-card">
+    <a href="#downloads" class="quick-card">
       <div class="quick-icon"><i class="fas fa-utensils"></i></div>
       <div class="quick-info">
         <h3>Mensa & Speiseplan</h3>
@@ -564,7 +564,7 @@ Tel: 05492 - 981215 | E-Mail: dbs-steinfeld@t-online.de | Ziegelstraße 12, 4943
     </a>
 
     <!-- کارت ۴: فرم‌های دانلود و نامه‌های والدین -->
-    <a href="./downloads.html" class="quick-card">
+    <a href="#downloads" class="quick-card">
       <div class="quick-icon"><i class="fas fa-file-download"></i></div>
       <div class="quick-info">
         <h3>Elternbriefe & Formulare</h3>
@@ -755,7 +755,7 @@ Tel: 05492 - 981215 | E-Mail: dbs-steinfeld@t-online.de | Ziegelstraße 12, 4943
  <!-- بخش دانلودها و فرم‌های مدرسه (Downloadbereich) -->
 <section id="downloads" style="max-width: 1200px; margin: 50px auto; padding: 0 20px;">
 <h2 class="section-title"><i class="fas fa-file-download"></i> Downloadbereich & Wichtige Formulare</h2>
-<p style="color: #475569; margin-bottom: 24px;">Hier finden Sie aktuelle Elternbriefe, Anträge und wichtige Dokumente der Don-Bosco-Schule Steinfeld zum Herunterladen.</p>
+<p style="color: #475569; margin-bottom: 24px;">Hier finden Sie aktuelle Elternbriefe, Anträge und wichtige Dokumente der Don-Bosco-Schule Steinfeld zum Herunterladen.</p><div id="jahrgang-filter" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;"><button type="button" onclick="filterDownloads('all',this)" class="jg-btn" style="padding:6px 14px;border-radius:20px;border:1px solid #1565c0;background:#1565c0;color:#fff;cursor:pointer;font-size:13px;font-weight:600;">Alle Jahrgänge</button><button type="button" onclick="filterDownloads('5',this)" class="jg-btn" style="padding:6px 14px;border-radius:20px;border:1px solid #1565c0;background:#fff;color:#1565c0;cursor:pointer;font-size:13px;font-weight:600;">Jahrgang 5</button><button type="button" onclick="filterDownloads('6-8',this)" class="jg-btn" style="padding:6px 14px;border-radius:20px;border:1px solid #1565c0;background:#fff;color:#1565c0;cursor:pointer;font-size:13px;font-weight:600;">Jahrgänge 6–8</button><button type="button" onclick="filterDownloads('9-10',this)" class="jg-btn" style="padding:6px 14px;border-radius:20px;border:1px solid #1565c0;background:#fff;color:#1565c0;cursor:pointer;font-size:13px;font-weight:600;">Jahrgänge 9–10</button></div>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
 
@@ -814,7 +814,7 @@ Tel: 05492 - 981215 | E-Mail: dbs-steinfeld@t-online.de | Ziegelstraße 12, 4943
 <i class="fas fa-map-marker-alt"></i>
 <div>
 <strong>Adresse:</strong>
-<p><a href="https://munreza20-netizen.github.io/dbs-steinfeld-redesign/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Don-Bosco-Schule Steinfeld<br>Ziegelstraße 12<br>49439 Steinfeld</a></p>
+<p><a href="./kontakt.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Don-Bosco-Schule Steinfeld<br>Ziegelstraße 12<br>49439 Steinfeld</a></p>
 </div>
 </div>
 <div class="info-item">
@@ -1048,7 +1048,7 @@ Bitte melden Sie Ihr Kind dort bis spätestens <strong>07:45 Uhr</strong> krank.
     <form id="krankmeldung-kollegium-form" action="https://api.web3forms.com/submit" method="POST" style="display: none;">
       <input type="hidden" name="access_key" value="93778e54-2ced-4b44-8aff-4e187f4cb15e">
       <input type="hidden" name="subject" value="Krankmeldung Kollegium - DBS Steinfeld">
-      <input type="hidden" name="redirect" value="https://munreza20-netizen.github.io/dbs-steinfeld-redesign/danke.html">
+      <input type="hidden" name="redirect" value="./danke.html">
 
       <p style="font-size:13px; color:#475569; margin-bottom:14px;">
         Interne Krankmeldung für Lehrkräfte und Mitarbeiter an die Schulleitung / das Sekretariat.
@@ -1187,7 +1187,7 @@ white-space: nowrap !important;
 </style>
 
 
-</body>
+<script>function filterDownloads(j,b){document.querySelectorAll(".jg-btn").forEach(x=>{x.style.background="#fff";x.style.color="#1565c0"});b.style.background="#1565c0";b.style.color="#fff";document.getElementById("downloads").querySelectorAll("li").forEach(l=>{let x=l.textContent.toLowerCase();l.style.display=(j==="all"||(j==="5"&&!x.includes("praktikum"))||(j!=="5"&&!x.includes("jahrgang 5")))?"":"none"})}</script></body>
 
 </html>
 
