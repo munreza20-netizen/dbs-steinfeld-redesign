@@ -1,0 +1,58 @@
+{
+  "archiv": [
+    {
+      "date": "02.12.2026",
+      "schuljahr": "2026/2027",
+      "category": "Projekte",
+      "title": "Baukastensystem für Bereich Technik",
+      "image": "./imag/schule-aussen.JPG",
+      "summary": "Neue Infento-Baukästen für den praxisnahen Technikunterricht angeschafft.",
+      "content": "Ein herzliches Dankeschön gilt den Förderern für die Unterstützung im Bereich Technik. Mit dieser Förderung konnten moderne Infento-Pro-Kits angeschafft werden."
+    },
+    {
+      "date": "16.11.2026",
+      "schuljahr": "2026/2027",
+      "category": "Ausflüge",
+      "title": "Smile – Jahrgang 5 im Dümmerheim",
+      "image": "./imag/Natur.png",
+      "summary": "Unter dem Motto SMILE verbrachte der Jahrgang 5 erlebnisreiche Kennenlerntage im Dümmerheim.",
+      "content": "Unter dem Motto SMILE verbrachte der Jahrgang 5 drei erlebnisreiche Tage im Dümmerheim mit Fokus auf Teamgeist, Zusammenhalt und Kreativität."
+    },
+    {
+      "date": "13.11.2026",
+      "schuljahr": "2026/2027",
+      "category": "Projekte",
+      "title": "Gemeinsam angepackt in Berdings Vorgarten",
+      "image": "./imag/Natur.png",
+      "summary": "Schülerinnen und Schüler engagierten sich ehrenamtlich in Berdings Vorgarten.",
+      "content": "Unterstützt von Georg Blömer packten unsere Schülerinnen und Schüler bei der Pflege dieser ökologischen Fläche tatkräftig mit an."
+    },
+    {
+      "date": "28.10.2026",
+      "schuljahr": "2026/2027",
+      "category": "Schulleben",
+      "title": "Schülersprecherteam im Rathaus",
+      "image": "./imag/schule-aussen.JPG",
+      "summary": "Das Schülersprecherteam besuchte das Rathaus Steinfeld zum Austausch.",
+      "content": "Im Gespräch mit dem Bürgermeister wurden Ideen und Anliegen der Schülerschaft vorgestellt."
+    },
+    {
+      "date": "16.10.2026",
+      "schuljahr": "2026/2027",
+      "category": "Schulleben",
+      "title": "Gespenster erwacht zur Grusel-Lese-Nacht",
+      "image": "./imag/schule-aussen.JPG",
+      "summary": "Spannende Geschichten bei der Grusel-Lese-Nacht an der Don-Bosco-Schule.",
+      "content": "Ein spannender Abend rund ums Lesen, Rätseln und gemeinsame Geschichtenerzählen."
+    },
+    {
+      "date": "18.09.2026",
+      "schuljahr": "2026/2027",
+      "category": "Infoabende",
+      "title": "Infoabende Jahrgang 5 Schuljahr 2027",
+      "image": "./imag/schule-aussen.JPG",
+      "summary": "Informationsveranstaltung für Eltern der Viertklässler.",
+      "content": "Schulleitung und Lehrkräfte informierten über Konzept und Schwerpunkte der Don-Bosco-Schule Steinfeld."
+    }
+  ]
+}
