@@ -1,22 +1,53 @@
 {
 "termine": [
 {
-"date": "23.12.2026 – 06.01.2027",
+"date": "23.12.2026 – 09.01.2027",
 "title": "Weihnachtsferien",
 "category": "Ferien",
-"info": "Unterrichtsfreie Zeit über Weihnachten und Neujahr."
+"info": "Unterrichtsfreie Zeit über Weihnachten und Neujahr (Niedersachsen)."
 },
 {
-"date": "01.02.2027",
+"date": "29.01.2027",
 "title": "Zeugnisausgabe (1. Halbjahr)",
 "category": "Schulbetrieb",
-"info": "Unterrichtsende nach der 3. Stunde."
+"info": "Ausgabe der Halbjahreszeugnisse; Unterrichtsende nach der 3. Stunde."
+},
+{
+"date": "01.02.2027 – 02.02.2027",
+"title": "Halbjahresferien (Winterferien)",
+"category": "Ferien",
+"info": "Unterrichtsfreie Tage zum Halbjahreswechsel in Niedersachsen."
 },
 {
 "date": "15.02.2027",
 "title": "Elternsprechtag",
 "category": "Eltern",
 "info": "Terminvergabe erfolgt über die Klassenlehrkräfte bzw. IServ."
+},
+{
+"date": "22.03.2027 – 03.04.2027",
+"title": "Osterferien",
+"category": "Ferien",
+"info": "Frühjahrs- und Osterferien in Niedersachsen."
+},
+{
+"date": "07.05.2027",
+"title": "Brückentag nach Christi Himmelfahrt",
+"category": "Ferien",
+"info": "Unterrichtsfreier Tag (Ferientag in Niedersachsen)."
+},
+{
+"date": "18.05.2027",
+"title": "Pfingstferien",
+"category": "Ferien",
+"info": "Unterrichtsfreier Tag nach Pfingsten in Niedersachsen."
+},
+{
+"date": "08.07.2027 – 18.08.2027",
+"title": "Sommerferien 2027",
+"category": "Ferien",
+"info": "Sommerferien in Niedersachsen."
 }
 ]
 }
+
