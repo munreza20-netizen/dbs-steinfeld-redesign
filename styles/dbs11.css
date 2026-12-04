@@ -1560,45 +1560,26 @@ background-color: rgba(255, 255, 255, 0.15);
 
 
 
-/* تراز دقیق لوگو و آیکون همبرگری در موبایل */
-@media screen and (max-width: 767px) {
-.ganzüben-bild {
-width: auto !important;
-max-width: 75% !important;
-margin: 0 !important;
-}
-.ganzüben-bild + .header__icon {
-margin-left: auto !important;
-}
-div:has(> .ganzüben-bild) {
-display: flex !important;
-align-items: center !important;
-justify-content: space-between !important;
-}
-}
 
-/* نمایش قطعی دکمه همبرگری در گوشه بالا سمت راست موبایل */
+/* رفع بیرون زدگی منو در موبایل و نمایش دقیق همبرگری */
 @media screen and (max-width: 767px) {
-.header__icon {
-display: flex !important;
-position: absolute !important;
-top: 48px !important;
-right: 16px !important;
-z-index: 9999 !important;
-background: rgba(255, 255, 255, 0.15) !important;
-border-radius: 8px !important;
-padding: 8px !important;
+html, body {
+overflow-x: hidden !important;
+max-width: 100% !important;
 }
-}
-
-/* فعال‌سازی دکمه همبرگری اصلی در موبایل */
-@media screen and (max-width: 767px) {
 .header__icon {
-display: flex !important;
+display: inline-flex !important;
 align-items: center !important;
 justify-content: center !important;
+float: right !important;
+margin-top: 15px !important;
+margin-right: 15px !important;
 color: #ffffff !important;
 cursor: pointer !important;
 z-index: 9999 !important;
+}
+.ganzüben-bild {
+display: inline-block !important;
+max-width: 72% !important;
 }
 }
