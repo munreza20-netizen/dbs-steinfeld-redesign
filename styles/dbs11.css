@@ -192,12 +192,14 @@ font-size: 14px;
 }
 
 .menu-link__akt1:hover {
-background-color: #ffffff;
+background-color: #ffffff !important;
 }
 
 .menu-link__akt1:hover > a {
-color: #000000;
+color: rgb(0, 119, 182) !important;
+font-weight: 600;
 }
+
 
 .iconreight, .iconreight1 {
 width: 1rem;
@@ -254,13 +256,13 @@ display: block;
 }
 
 .kontroler li:hover, .kontroler1 li:hover, .kontroler2 li:hover {
-background-color: #ffffff;
+background-color: #ffffff !important;
 }
 
 .kontroler li:hover a, .kontroler1 li:hover a, .kontroler2 li:hover a {
-color: #000000;
+color: rgb(0, 119, 182) !important;
+font-weight: 600;
 }
-
 .header__icon {
 display: none;
 }
