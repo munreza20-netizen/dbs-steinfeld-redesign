@@ -245,4 +245,12 @@ content:
           - name: room
             label: Raum (optional, z. B. Raum 40)
             type: string
+- { name: praktikum, label: "Schülerbetriebspraktikum (Jg. 9 & 10)", type: file, path: data/praktikum.json, fields: [
+{ name: zeitraum, label: "Praktikumszeitraum (z. B. 28.09.2026 – 09.10.2026)", type: string },
+{ name: abgabe_frist, label: "Abgabe der Praktikumszusage (z. B. bis spätestens 07.09.2026)", type: string },
+{ name: pdf_jg9, label: "PDF – Anschreiben & Zusage Jahrgang 9", type: file, options: { input: downloads, output: /downloads } },
+{ name: pdf_jg10, label: "PDF – Anschreiben & Zusage Jahrgang 10", type: file, options: { input: downloads, output: /downloads } },
+{ name: pdf_bescheinigung, label: "PDF – Bescheinigung des Praktikumsbetriebes", type: file, options: { input: downloads, output: /downloads } }
+]}
+
 
