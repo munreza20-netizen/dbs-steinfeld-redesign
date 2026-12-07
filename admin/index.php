@@ -138,28 +138,4 @@ $msg = "Archiv-Eintrag '$removed_a' gelöscht.";
 }
 }
 
-// 5. Kollegium
-if ($is_admin && isset($_POST['add_teacher'])) {
-$name = trim($_POST['name']); $subj = trim($_POST['subjects']); $role_t = trim($_POST['role']); $room = trim($_POST['room']); $email = trim($_POST['email']); $cat = $_POST['category'];
-$p = explode(' ', $name); $ini = strtoupper(substr($p[0],0,1).(isset($p[1])?substr(end($p),0,1):''));
-$card = "\n<div class=\"teacher-card\" data-category=\"".htmlspecialchars($cat)."\"><div class=\"avatar-circle\" style=\"background:#e0f2fe;color:#0369a1;\">".htmlspecialchars($ini)."</div><div class=\"teacher-info\"><h3>".htmlspecialchars($name)."</h3>";
-if ($subj) $card .= "<p class=\"teacher-subjects\"><strong>Fächer:</strong> ".htmlspecialchars($subj)."</p>";
-if ($role_t) $card .= "<span class=\"teacher-role\">".htmlspecialchars($role_t)."</span>";
-$card .= "<div class=\"contact-links\">";
-if ($room) $card .= "<span class=\"contact-link-item\" style=\"color:#334155;text-decoration:none;cursor:default;\"><i class=\"fas fa-door-open\"></i> ".htmlspecialchars($room)."</span>";
-if ($email) $card .= "<a href=\"mailto:".htmlspecialchars($email)."\" class=\"contact-link-item\"><i class=\"fas fa-envelope\"></i> ".htmlspecialchars($email)."</a>";
-$card .= "</div></div></div>\n";
-$h = file_get_contents($k_file); $pos = strpos($h, '<div class="kollegium-grid">');
-if ($pos !== false) { file_put_contents($k_file, substr_replace($h, $card, $pos + 28, 0)); $msg = "Lehrkraft '$name' hinzugefügt."; }
-}
-if ($is_admin && isset($_POST['delete_teacher'])) {
-$dn = $_POST['del_name']; $h = file_get_contents($k_file);
-$nh = preg_replace('/<div class="teacher-card"[^>]*>.*?<h3>'.preg_quote($dn, '/').'<\/h3>.*?<\/div>\s*<\/div>\s*<\/div>/s', '', $h, 1, $c);
-if ($c > 0) { file_put_contents($k_file, $nh); $msg = "Eintrag '$dn' entfernt."; }
-}
-
-// 6. PDF-Verwaltung (Upload & Löschen)
-if ($can_dl && isset($_POST['upload_pdf']) && isset($_FILES['pdf_file'])) {
-$title = trim($_POST['doc_title']); $jg = $_POST['jahrgang']; $f = $_FILES['pdf_file'];
-if ($f['error'] === 0 && strtolower(pathinfo($f['name'], PATHINFO_EXTENSION)) === 'pdf') {
 
