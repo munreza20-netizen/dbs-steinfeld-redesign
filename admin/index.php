@@ -1,0 +1,241 @@
+<?php
+session_start();
+$u_file = __DIR__ . '/users.json';
+$users = file_exists($u_file) ? json_decode(file_get_contents($u_file), true) : [];
+if (isset($_GET['logout'])) { session_destroy(); header('Location: index.php'); exit; }
+$error = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
+$u = trim($_POST['username']);
+$sudata = $users[$u] ?? null;
+$shash = is_array($sudata) ? ($sudata['pass'] ?? '') : $sudata;
+$srole = is_array($sudata) ? ($sudata['role'] ?? 'admin') : 'admin';
+if ($shash && password_verify($_POST['password'], $shash)) {
+$_SESSION['dbs_logged_in'] = $u;
+$_SESSION['dbs_role'] = $srole;
+header('Location: index.php'); exit;
+} else { $error = 'Benutzername oder Passwort ist falsch.'; }
+}
+if (empty($_SESSION['dbs_logged_in'])):
+?>
+<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DBS Steinfeld – Login</title>
+<style>body{font-family:system-ui,sans-serif;background:#f1f5f9;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}.box{background:#fff;padding:32px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.1);width:100%;max-width:360px;border-top:5px solid #1565c0}input{width:100%;padding:10px;margin:8px 0 16px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box}button{width:100%;padding:11px;background:#1565c0;color:#fff;border:none;border-radius:6px;font-weight:600;cursor:pointer}.err{color:#dc2626;font-size:14px;margin-bottom:12px}</style>
+</head><body><div class="box"><h2 style="margin-top:0">DBS Steinfeld – Verwaltung</h2><?php if($error): ?><div class="err"><?= htmlspecialchars($error) ?></div><?php endif; ?>
+<form method="post"><label>Benutzername</label><input type="text" name="username" required autofocus><label>Passwort</label><input type="password" name="password" required><button type="submit" name="login">Anmelden</button></form>
+</div></body></html>
+<?php exit; endif; ?>
+
+<?php
+$msg = '';
+$k_file = '/var/www/html/kollegium.html';
+$i_file = '/var/www/html/index.html';
+$h_file = '/var/www/html/data/hinweis.json';
+$t_file = '/var/www/html/data/termine.json';
+$a_file = '/var/www/html/data/archiv.json';
+$dl_dir = '/var/www/html/downloads/';
+
+$role = $_SESSION['dbs_role'] ?? 'admin';
+$is_admin = ($role === 'admin');
+$can_dl = ($role === 'admin' || $role === 'editor');
+
+// 1. Schulausfall-Banner & Hinweis
+$hinweis = file_exists($h_file) ? json_decode(file_get_contents($h_file), true) : ['active' => false, 'text' => '', 'emergency' => false];
+
+if ($is_admin && isset($_POST['toggle_schulausfall'])) {
+$is_em = !($hinweis['emergency'] ?? false);
+if ($is_em) {
+$hinweis['active'] = true;
+$hinweis['emergency'] = true;
+$hinweis['text'] = 'ACHTUNG SCHULAUSFALL: Witterungsbedingt findet heute im Landkreis Vechta kein Unterricht statt. Eine Notbetreuung ist eingerichtet.';
+$msg = 'Schulausfall-Banner wurde SOFORT aktiviert!';
+} else {
+$hinweis['emergency'] = false; $hinweis['active'] = false;
+$hinweis['text'] = 'Hinweis: Der Unterricht findet regulär statt. Aktuelle Infos zu Witterungsbedingungen finden Sie hier.';
+$msg = 'Schulausfall-Banner wurde deaktiviert (Normalbetrieb).';
+}
+file_put_contents($h_file, json_encode($hinweis, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+}
+
+if ($is_admin && isset($_POST['save_hinweis'])) {
+$hinweis['active'] = isset($_POST['h_active']);
+$hinweis['emergency'] = isset($_POST['h_emergency']);
+$hinweis['text'] = trim($_POST['h_text']);
+file_put_contents($h_file, json_encode($hinweis, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+$msg = 'Hinweis-Banner gespeichert.';
+}
+
+// 2. News (Aktuelles)
+if (isset($_POST['add_news'])) {
+$nd = trim($_POST['news_date']); $nt = trim($_POST['news_title']); $nx = trim($_POST['news_text']);
+$art = "\n<article class=\"news-card\"><div class=\"news-date\">".htmlspecialchars($nd)."</div><h3>".htmlspecialchars($nt)."</h3><p>".htmlspecialchars($nx)."</p><a href=\"#\" class=\"news-link\">Weiterlesen →</a></article>\n";
+$idx = file_get_contents($i_file); $np = strpos($idx, 'id="news-grid-container">');
+if ($np !== false) { file_put_contents($i_file, substr_replace($idx, $art, $np + 25, 0)); $msg = "Nachricht '$nt' veröffentlicht."; }
+}
+if (isset($_POST['delete_news'])) {
+$dt = $_POST['del_news_title']; $idx = file_get_contents($i_file);
+$nidx = preg_replace('/<article class="news-card">.*?<h3>'.preg_quote($dt, '/').'<\/h3>.*?<\/article>/s', '', $idx, 1, $c);
+if ($c > 0) { file_put_contents($i_file, $nidx); $msg = "Nachricht '$dt' gelöscht."; }
+}
+
+// 3. Termine (Startseite + data/termine.json)
+$t_data = file_exists($t_file) ? json_decode(file_get_contents($t_file), true) : ['termine' => []];
+if (!isset($t_data['termine'])) $t_data['termine'] = [];
+
+if ($is_admin && isset($_POST['add_termin'])) {
+$day = trim($_POST['t_day']); $mon = trim($_POST['t_month']); $tt = trim($_POST['t_title']); $td = trim($_POST['t_desc']);
+$fdate = trim($_POST['t_fulldate']) ?: ($day . '. ' . $mon);
+$tcat = trim($_POST['t_category']) ?: 'Schulbetrieb';
+
+$titem = "\n<div class=\"termin-item\"><div class=\"termin-date-badge\"><span class=\"day\">".htmlspecialchars($day)."</span><span class=\"month\">".htmlspecialchars($mon)."</span></div><div class=\"termin-details\"><h4>".htmlspecialchars($tt)."</h4><p>".htmlspecialchars($td)."</p></div></div>\n";
+$idx = file_get_contents($i_file); $tp = strpos($idx, 'Kommende Termine</h2>');
+if ($tp !== false) { file_put_contents($i_file, substr_replace($idx, $titem, $tp + 21, 0)); }
+
+array_unshift($t_data['termine'], [
+'date' => $fdate,
+'title' => $tt,
+'category' => $tcat,
+'info' => $td
+]);
+file_put_contents($t_file, json_encode($t_data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+$msg = "Termin '$tt' eingetragen (Startseite & Terminkalender).";
+}
+
+if ($is_admin && isset($_POST['del_termin_json'])) {
+$tidx = (int)$_POST['t_index'];
+if (isset($t_data['termine'][$tidx])) {
+$removed = $t_data['termine'][$tidx]['title'];
+array_splice($t_data['termine'], $tidx, 1);
+file_put_contents($t_file, json_encode($t_data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+$msg = "Termin '$removed' aus dem Kalender entfernt.";
+}
+}
+
+// 4. Archiv (data/archiv.json)
+$a_data = file_exists($a_file) ? json_decode(file_get_contents($a_file), true) : ['archiv' => []];
+if (!isset($a_data['archiv'])) $a_data['archiv'] = [];
+
+if ($is_admin && isset($_POST['add_archiv'])) {
+$new_arch = [
+'date' => trim($_POST['a_date']),
+'schuljahr' => trim($_POST['a_schuljahr']) ?: '2026/2027',
+'category' => trim($_POST['a_category']) ?: 'Projekte',
+'title' => trim($_POST['a_title']),
+'image' => trim($_POST['a_image']) ?: './imag/schule-aussen.JPG',
+'summary' => trim($_POST['a_summary']),
+'content' => trim($_POST['a_content']) ?: trim($_POST['a_summary'])
+];
+array_unshift($a_data['archiv'], $new_arch);
+file_put_contents($a_file, json_encode($a_data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+$msg = "Beitrag '" . $new_arch['title'] . "' im Archiv gespeichert.";
+}
+
+if ($is_admin && isset($_POST['del_archiv'])) {
+$aidx = (int)$_POST['a_index'];
+if (isset($a_data['archiv'][$aidx])) {
+$removed_a = $a_data['archiv'][$aidx]['title'];
+array_splice($a_data['archiv'], $aidx, 1);
+file_put_contents($a_file, json_encode($a_data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+$msg = "Archiv-Eintrag '$removed_a' gelöscht.";
+}
+}
+if ($is_admin && isset($_POST['add_teacher'])) {
+$name = trim($_POST['name']); $subj = trim($_POST['subjects']); $role_t = trim($_POST['role']); $room = trim($_POST['room']); $email = trim($_POST['email']); $cat = $_POST['category'];
+$p = explode(' ', $name); $ini = strtoupper(substr($p[0],0,1).(isset($p[1])?substr(end($p),0,1):''));
+$card = "\n<div class=\"teacher-card\" data-category=\"".htmlspecialchars($cat)."\"><div class=\"avatar-circle\" style=\"background:#e0f2fe;color:#0369a1;\">".htmlspecialchars($ini)."</div><div class=\"teacher-info\"><h3>".htmlspecialchars($name)."</h3>";
+if ($subj) $card .= "<p class=\"teacher-subjects\"><strong>Fächer:</strong> ".htmlspecialchars($subj)."</p>";
+if ($role_t) $card .= "<span class=\"teacher-role\">".htmlspecialchars($role_t)."</span>";
+$card .= "<div class=\"contact-links\">";
+if ($room) $card .= "<span class=\"contact-link-item\" style=\"color:#334155;text-decoration:none;cursor:default;\"><i class=\"fas fa-door-open\"></i> ".htmlspecialchars($room)."</span>";
+if ($email) $card .= "<a href=\"mailto:".htmlspecialchars($email)."\" class=\"contact-link-item\"><i class=\"fas fa-envelope\"></i> ".htmlspecialchars($email)."</a>";
+$card .= "</div></div></div>\n";
+$h = file_get_contents($k_file); $pos = strpos($h, '<div class="kollegium-grid">');
+if ($pos !== false) { file_put_contents($k_file, substr_replace($h, $card, $pos + 28, 0)); $msg = "Lehrkraft '$name' hinzugefügt."; }
+}
+if ($is_admin && isset($_POST['delete_teacher'])) {
+$dn = $_POST['del_name']; $h = file_get_contents($k_file);
+$nh = preg_replace('/<div class="teacher-card"[^>]*>.*?<h3>'.preg_quote($dn, '/').'<\/h3>.*?<\/div>\s*<\/div>\s*<\/div>/s', '', $h, 1, $c);
+if ($c > 0) { file_put_contents($k_file, $nh); $msg = "Eintrag '$dn' entfernt."; }
+}
+
+if ($can_dl && isset($_POST['upload_pdf']) && isset($_FILES['pdf_file'])) {
+$title = trim($_POST['doc_title']); $jg = $_POST['jahrgang']; $f = $_FILES['pdf_file'];
+if ($f['error'] === 0 && strtolower(pathinfo($f['name'], PATHINFO_EXTENSION)) === 'pdf') {
+$sn = preg_replace('/[^a-zA-Z0-9._-]/', '_', pathinfo($f['name'], PATHINFO_FILENAME)).'.pdf';
+move_uploaded_file($f['tmp_name'], $dl_dir . $sn);
+if (!empty($_POST['add_to_startpage'])) {
+$lbl = $title.($jg ? " ($jg)" : "");
+$li = "\n<li><a href=\"./downloads/$sn\" target=\"_blank\" style=\"color:#1565c0;text-decoration:none;\"><i class=\"fas fa-file-pdf\" style=\"color:#dc2626;\"></i> ".htmlspecialchars($lbl)."</a></li>";
+$idx = file_get_contents($i_file); $sp = strpos($idx, 'id="downloads"');
+if ($sp !== false) { $up = strpos($idx, '>', strpos($idx, '<ul', $sp)) + 1; file_put_contents($i_file, substr_replace($idx, $li, $up, 0)); }
+}
+$msg = "PDF '$sn' hochgeladen.";
+} else { $msg = "Ungültige PDF-Datei."; }
+}
+if ($can_dl && isset($_POST['delete_pdf'])) {
+$del_f = basename($_POST['pdf_filename']); $target_path = $dl_dir . $del_f;
+if (file_exists($target_path) && strtolower(pathinfo($target_path, PATHINFO_EXTENSION)) === 'pdf') { unlink($target_path); $msg = "PDF '$del_f' gelöscht."; }
+}
+
+if ($is_admin && isset($_POST['save_user'])) {
+$nu = preg_replace('/[^a-zA-Z0-9._-]/', '', trim($_POST['new_user'])); $np = $_POST['new_pass'];
+$nr = in_array($_POST['new_role'], ['admin','editor','news']) ? $_POST['new_role'] : 'admin';
+if ($nu && strlen($np) >= 6) { $users[$nu] = ['pass' => password_hash($np, PASSWORD_DEFAULT), 'role' => $nr]; file_put_contents($u_file, json_encode($users, JSON_PRETTY_PRINT)); $msg = "Benutzer '$nu' gespeichert."; }
+}
+if ($is_admin && isset($_POST['del_user'])) {
+$du = $_POST['target_user'];
+if (count($users) > 1 && isset($users[$du])) { unset($users[$du]); file_put_contents($u_file, json_encode($users, JSON_PRETTY_PRINT)); $msg = "Benutzer '$du' entfernt."; }
+}
+
+preg_match_all('/<h3>(.*?)<\/h3>/', file_get_contents($k_file), $m); $teachers = $m[1] ?? [];
+preg_match_all('/<article class="news-card">.*?<h3>(.*?)<\/h3>/s', file_get_contents($i_file), $nm); $news_list = $nm[1] ?? [];
+$pdf_files = is_dir($dl_dir) ? array_values(array_filter(scandir($dl_dir), function($f) use ($dl_dir) { return is_file($dl_dir . $f) && strtolower(pathinfo($f, PATHINFO_EXTENSION)) === 'pdf'; })) : [];
+?>
+<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DBS Verwaltung</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f8fafc;margin:0;color:#1e293b}
+header{background:#1565c0;color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#fff;text-decoration:none;background:rgba(255,255,255,.15);padding:6px 12px;border-radius:6px;font-size:14px}
+.wrap{max-width:1150px;margin:24px auto;padding:0 16px}
+.ok{background:#dcfce7;color:#166534;padding:12px;border-radius:8px;margin-bottom:16px;font-weight:600}
+.emergency-box{background:#fff;border:2px solid <?= !empty($hinweis['emergency']) ? '#dc2626' : '#cbd5e1' ?>;border-radius:12px;padding:20px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:20px}
+.card{background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.05);border:1px solid #e2e8f0}
+h3{margin-top:0;color:#1565c0;border-bottom:2px solid #e2e8f0;padding-bottom:8px}
+label{display:block;font-size:13px;font-weight:600;margin-top:10px}
+input[type="text"],input[type="email"],input[type="password"],input[type="file"],select,textarea{width:100%;padding:9px;margin-top:4px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box;font-family:inherit}
+.btn{margin-top:14px;background:#1565c0;color:#fff;border:none;padding:10px 16px;border-radius:6px;cursor:pointer;font-weight:600}
+.btn-red{background:#dc2626;color:#fff;border:none;padding:11px 18px;border-radius:6px;cursor:pointer;font-weight:700}
+.btn-green{background:#16a34a;color:#fff;border:none;padding:11px 18px;border-radius:6px;cursor:pointer;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9;gap:10px}
+.del{background:#fee2e2;color:#dc2626;border:none;padding:4px 10px;border-radius:4px;cursor:pointer;font-size:12px;font-weight:600}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div><strong>Don-Bosco-Schule Steinfeld</strong> – Redaktionssystem (<?= htmlspecialchars($_SESSION['dbs_logged_in']) ?>)</div><div style="display:flex;gap:10px"><a href="../index.html" target="_blank">Webseite ansehen</a><a href="?logout=1">Abmelden</a></div></header>
+<div class="wrap">
+<?php if($msg): ?><div class="ok"><?= htmlspecialchars($msg) ?></div><?php endif; ?>
+<?php if($is_admin): ?>
+<div class="emergency-box">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px">
+<div><h3 style="margin:0;border:none;padding:0;color:<?= !empty($hinweis['emergency']) ? '#dc2626' : '#0f172a' ?>"><?= !empty($hinweis['emergency']) ? 'AKTIVER SCHULAUSFALL-BANNER' : 'Schulausfall-Banner (1-Klick-Steuerung)' ?></h3><small style="color:#64748b">Sofortige Meldung auf der Startseite bei Extremwetter / Glatteis (Landkreis Vechta).</small></div>
+<form method="post" style="margin:0"><input type="hidden" name="ausfall_text" value="<?= htmlspecialchars($hinweis['text'] ?? '') ?>"><?php if(empty($hinweis['emergency'])): ?><button type="submit" name="toggle_schulausfall" class="btn-red">Schulausfall SOFORT aktivieren</button><?php else: ?><button type="submit" name="toggle_schulausfall" class="btn-green">Schulausfall beenden (Normalbetrieb)</button><?php endif; ?></form>
+</div>
+<form method="post" style="border-top:1px solid #e2e8f0;padding-top:12px"><label>Banner-Text:</label><input type="text" name="h_text" value="<?= htmlspecialchars($hinweis['text'] ?? '') ?>" required>
+<div style="display:flex;gap:20px;align-items:center;margin-top:10px;flex-wrap:wrap">
+<label style="margin:0;display:flex;align-items:center;gap:6px"><input type="checkbox" name="h_active" <?= !empty($hinweis['active']) ? 'checked' : '' ?>> Auf Startseite anzeigen</label>
+<label style="margin:0;display:flex;align-items:center;gap:6px;color:#dc2626"><input type="checkbox" name="h_emergency" <?= !empty($hinweis['emergency']) ? 'checked' : '' ?>> Roter Notfall-Banner</label>
+<button type="submit" name="save_hinweis" class="btn" style="margin:0;padding:7px 14px">Speichern</button>
+</div>
+</form>
+</div>
+<?php endif; ?>
+<div class="grid">
+<div class="card"><h3>Aktuelles: Neue Meldung</h3><form method="post"><label>Datum *</label><input type="text" name="news_date" value="<?= date('d.m.Y') ?>" required><label>Überschrift *</label><input type="text" name="news_title" required><label>Text *</label><textarea name="news_text" rows="3" required></textarea><button name="add_news" class="btn">Veröffentlichen</button></form>
+<h4 style="margin:18px 0 8px">Aktuelle Meldungen (<?= count($news_list) ?>)</h4><?php foreach($news_list as $n): ?><div class="row"><span><?= htmlspecialchars($n) ?></span><form method="post" style="margin:0"><input type="hidden" name="del_news_title" value="<?= htmlspecialchars($n) ?>"><button name="delete_news" class="del">Löschen</button></form></div><?php endforeach; ?></div>
+<?php if($can_dl): ?>
+
+  <div class="card"><h3>Kollegium</h3><form method="post"><label>Name *</label><input type="text" name="name" required><label>Fächer</label><input type="text" name="subjects"><label>Rolle</label><input type="text" name="role"><label>Raum</label><input type="text" name="room"><label>E-Mail</label><input type="email" name="email"><label>Kategorie</label><select name="category"><option value="lehrkraefte">Lehrkräfte</option><option value="schulleitung">Schulleitung</option><option value="sozialarbeit">Schulsozialarbeit</option><option value="verwaltung">Verwaltung</option></select><button name="add_teacher" class="btn">Speichern</button></form>
+<h4 style="margin:18px 0 8px">Kollegium (<?= count($teachers) ?>)</h4><div style="max-height:180px;overflow-y:auto"><?php foreach($teachers as $t): ?><div class="row"><span><?= htmlspecialchars($t) ?></span><form method="post" style="margin:0"><input type="hidden" name="del_name" value="<?= htmlspecialchars($t) ?>"><button name="delete_teacher" class="del">Entfernen</button></form></div><?php endforeach; ?></div></div>
+<div class="card"><h3>Benutzerverwaltung</h3><form method="post"><label>Benutzername</label><input type="text" name="new_user" required><label>Passwort (min. 6 Zeichen)</label><input type="password" name="new_pass" required><label>Berechtigung</label><select name="new_role"><option value="admin">Admin</option><option value="editor">Editor</option><option value="news">News</option></select><button name="save_user" class="btn">Speichern</button></form>
+<h4 style="margin:18px 0 8px">Benutzer</h4><?php foreach($users as $uname => $ud): ?><div class="row"><strong><?= htmlspecialchars($uname) ?></strong><?php if(count($users)>1): ?><form method="post" style="margin:0"><input type="hidden" name="target_user" value="<?= htmlspecialchars($uname) ?>"><button name="del_user" class="del">Entfernen</button></form><?php endif; ?></div><?php endforeach; ?></div>
+<?php endif; ?>
+<?php if($is_admin): ?><div class="card"><h3>Termine (Kalender &amp; Startseite)</h3><form method="post"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Tag *</label><input type="text" name="t_day" placeholder="15" required></div><div><label>Monat *</label><input type="text" name="t_month" placeholder="FEB" required></div></div><label>Datum komplett</label><input type="text" name="t_fulldate" placeholder="15.02.2027"><label>Kategorie</label><select name="t_category"><option value="Schulbetrieb">Schulbetrieb</option><option value="Ferien">Ferien</option><option value="Eltern">Eltern</option></select><label>Titel *</label><input type="text" name="t_title" required><label>Beschreibung *</label><textarea name="t_desc" rows="2" required></textarea><button type="submit" name="add_termin" class="btn">Termin eintragen</button></form><h4 style="margin:18px 0 8px">Termine (<?= count($t_data["termine"]??[]) ?>)</h4><div style="max-height:180px;overflow-y:auto"><?php foreach(($t_data["termine"]??[]) as $i=>$tm): ?><div class="row"><span><strong><?= htmlspecialchars($tm["date"]??"") ?>:</strong> <?= htmlspecialchars($tm["title"]??"") ?></span><form method="post" style="margin:0"><input type="hidden" name="t_index" value="<?= (int)$i ?>"><button type="submit" name="del_termin_json" class="del">L&ouml;schen</button></form></div><?php endforeach; ?></div></div><?php endif; ?><?php if($is_admin): ?><div class="card"><h3>Archiv (Chronik &amp; Berichte)</h3><form method="post"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Datum *</label><input type="text" name="a_date" value="<?= date("d.m.Y") ?>" required></div><div><label>Schuljahr</label><input type="text" name="a_schuljahr" value="2026/2027"></div></div><label>Kategorie</label><select name="a_category"><option value="Projekte">Projekte</option><option value="Ausfl&uuml;ge">Ausfl&uuml;ge</option><option value="Schulleben">Schulleben</option></select><label>Titel *</label><input type="text" name="a_title" required><label>Bildpfad</label><input type="text" name="a_image" value="./imag/schule-aussen.JPG"><label>Kurzbeschreibung *</label><textarea name="a_summary" rows="2" required></textarea><label>Volltext</label><textarea name="a_content" rows="3"></textarea><button type="submit" name="add_archiv" class="btn">Im Archiv speichern</button></form><h4 style="margin:18px 0 8px">Archiv (<?= count($a_data["archiv"]??[]) ?>)</h4><div style="max-height:180px;overflow-y:auto"><?php foreach(($a_data["archiv"]??[]) as $ai=>$ar): ?><div class="row"><span><strong><?= htmlspecialchars($ar["date"]??"") ?>:</strong> <?= htmlspecialchars($ar["title"]??"") ?></span><form method="post" style="margin:0"><input type="hidden" name="a_index" value="<?= (int)$ai ?>"><button type="submit" name="del_archiv" class="del">L&ouml;schen</button></form></div><?php endforeach; ?></div></div><?php endif; ?><?php if($can_dl): ?><div class="card"><h3>PDF-Verwaltung (/downloads/)</h3><form method="post" enctype="multipart/form-data"><label>Dokumenttitel</label><input type="text" name="doc_title" placeholder="z.B. Elternbrief"><label>Jahrgang (optional)</label><input type="text" name="jahrgang" placeholder="z.B. Jg. 5-10"><label>PDF-Datei *</label><input type="file" name="pdf_file" accept=".pdf,application/pdf" required><label style="display:flex;align-items:center;gap:6px;margin-top:10px"><input type="checkbox" name="add_to_startpage" checked> Auf Startseite verlinken</label><button type="submit" name="upload_pdf" class="btn">PDF hochladen</button></form><h4 style="margin:18px 0 8px">PDF-Dateien (<?= count($pdf_files) ?>)</h4><div style="max-height:200px;overflow-y:auto"><?php foreach($pdf_files as $pf): ?><div class="row"><a href="../downloads/<?= rawurlencode($pf) ?>" target="_blank" style="color:#1565c0;text-decoration:none;word-break:break-all"><?= htmlspecialchars($pf) ?></a><form method="post" style="margin:0"><input type="hidden" name="pdf_filename" value="<?= htmlspecialchars($pf) ?>"><button type="submit" name="delete_pdf" class="del">L&ouml;schen</button></form></div><?php endforeach; ?></div></div><?php endif; ?></div></div></body></html>
+
