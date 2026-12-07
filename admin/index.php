@@ -45,7 +45,7 @@ $is_em = !($hinweis['emergency'] ?? false);
 if ($is_em) {
 $hinweis['active'] = true;
 $hinweis['emergency'] = true;
-$hinweis['text'] = trim($_POST['ausfall_text']) ?: 'ACHTUNG SCHULAUSFALL: Witterungsbedingt findet heute im Landkreis Vechta kein Unterricht statt. Eine Notbetreuung ist eingerichtet.';
+$hinweis['text'] = 'ACHTUNG SCHULAUSFALL: Witterungsbedingt findet heute im Landkreis Vechta kein Unterricht statt. Eine Notbetreuung ist eingerichtet.';
 $msg = 'Schulausfall-Banner wurde SOFORT aktiviert!';
 } else {
 $hinweis['emergency'] = false;
