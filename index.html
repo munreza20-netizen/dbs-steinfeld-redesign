@@ -1203,6 +1203,39 @@ white-space: nowrap !important;
 }
 
 <script>function filterDownloads(j,b){document.querySelectorAll(".jg-btn").forEach(x=>{x.style.background="#fff";x.style.color="#1565c0"});b.style.background="#1565c0";b.style.color="#fff";document.getElementById("downloads").querySelectorAll("li").forEach(l=>{let x=l.textContent.toLowerCase();l.style.display=(j==="all"||(j==="5"&&!x.includes("praktikum"))||(j!=="5"&&!x.includes("jahrgang 5")))?"":"none"})}</script><script>if(window.location.hash){history.replaceState(null,null,window.location.pathname);}window.scrollTo(0,0);document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length>1&&document.querySelector(id)){e.preventDefault();document.querySelector(id).scrollIntoView({behavior:'smooth'});}});});</script><script>fetch("./data/hinweis.json?t="+Date.now()).then(r=>r.json()).then(d=>{const b=document.getElementById("emergencyBanner"),t=document.getElementById("emergencyText");if(b&&t){if(d.active&&d.text){t.textContent=d.text;b.style.display="flex";b.style.background=d.emergency?"#dc2626":"#1565c0";}else{b.style.display="none";}}}).catch(()=>{});</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const counters = document.querySelectorAll('.stat-number');
+  const speed = 80;
+
+  const animateCounters = (entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const counter = entry.target;
+        const target = +counter.getAttribute('data-target');
+        const increment = target / speed;
+
+        const updateCount = () => {
+          const count = +counter.innerText;
+          if (count < target) {
+            counter.innerText = Math.ceil(count + increment);
+            setTimeout(updateCount, 20);
+          } else {
+            counter.innerText = target;
+          }
+        };
+        updateCount();
+        observer.unobserve(counter);
+      }
+    });
+  };
+
+  const observer = new IntersectionObserver(animateCounters, { threshold: 0.5 });
+  counters.forEach(counter => observer.observe(counter));
+});
+</script>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
 </body>
 
 </html>
