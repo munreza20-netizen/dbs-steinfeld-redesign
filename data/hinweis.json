@@ -1,4 +1,5 @@
 {
-  "active": true,
-  "text": "Hinweis: Am Montag findet der Unterricht regulär statt. Aktuelle Infos zu Witterungsbedingungen finden Sie hier."
+    "active": false,
+    "text": "Hinweis: Der Unterricht findet regulär statt. Aktuelle Infos zu Witterungsbedingungen finden Sie hier.",
+    "emergency": false
 }

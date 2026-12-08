@@ -1,12 +1,1 @@
-{
-  "events": [
-    {
-      "date": "Sommer 2026",
-      "title": "Schulleben & Veranstaltungen",
-      "description": "Eindrücke aus unserem Schulalltag, Projekttagen und gemeinsamen Feiern an der Don-Bosco-Schule Steinfeld.",
-      "photos": [
-        "/imag/Natur.png"
-      ]
-    }
-  ]
-}
+{"events":[{"date":"Sommer 2026","title":"Schulleben & Veranstaltungen","description":"Eindrücke aus unserem Schulalltag, Projekttagen und gemeinsamen Feiern an der Don-Bosco-Schule Steinfeld.","photos":["/imag/Natur.png"]},{"date":"Schulprojekte","title":"Unsere Projekte & Soziales Lernen","description":"Gemeinsam lernen und gestalten: Hier stellen wir aktuelle Schulprojekte, Arbeitsgemeinschaften (AGs) und soziale Initiativen unserer Schülerinnen und Schüler vor.","photos":["/imag/image_123650291.JPG"]}]}

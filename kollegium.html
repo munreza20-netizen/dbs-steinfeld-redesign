@@ -145,7 +145,7 @@ color: #1565c0; text-decoration: none; font-weight: 500;
 
  <!-- Schulleitung -->
 <div class="teacher-card leadership-card" data-category="schulleitung">
-<div class="avatar-circle" style="background:#dbeafe; color:#1e40af;">MK</div>
+<div class="avatar-circle" style="overflow:hidden;padding:0;"><img src="imag/teacher_1796726365_37.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
 <div class="teacher-info">
 <h3>Marco Kruse</h3>
 <p class="teacher-subjects"><strong>Funktion:</strong> Schulleiter</p>
@@ -272,7 +272,7 @@ contactHtml += '</div>';
 
 const cardHtml = `
 <div class="${cardClass}" data-category="${member.category || 'lehrkraefte'}">
-<div class="avatar-circle" ${avatarStyle}>${member.initials || ''}</div>
+${member.image ? `<div class="avatar-circle" style="overflow:hidden;padding:0;"><img src="${member.image}" style="width:100%;height:100%;object-fit:cover;"></div>` : `<div class="avatar-circle" ${avatarStyle}>${member.initials || ''}</div>`}
 <div class="teacher-info">
 <h3>${member.name}</h3>
 ${member.subjects ? `<p class="teacher-subjects"><strong>${member.subjects_label || 'Fächer'}:</strong> ${member.subjects}</p>` : ''}

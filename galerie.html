@@ -151,16 +151,8 @@ document.getElementById('lightbox').classList.remove('active');
 
 document.addEventListener("DOMContentLoaded", function() {
 const container = document.getElementById("eventsContainer");
-fetch('data/galerie.json?t=' + new Date().getTime())
-.then(res => res.json())
-.then(data => {
-if (!data.events || data.events.length === 0) {
-container.innerHTML = '<p style="text-align:center;">Aktuell sind noch keine Bilder hinterlegt.</p>';
-return;
-}
-container.innerHTML = "";
-data.events.forEach(ev => {
-const card = document.createElement("div");
+const t = new Date().getTime(); Promise.all([fetch("data/galerie.json?t=" + t).then(r => r.json()).catch(() => ({events: []})), fetch("data/archiv.json?t=" + t).then(r => r.json()).catch(() => ({archiv: []}))]).then(([gData, aData]) => { const arcEv = (aData.archiv || []).map(a => ({date: (a.date || "") + (a.category ? " - " + a.category : ""), title: a.title, description: a.content || a.summary, photos: a.image ? [a.image] : []})); const allEv = [...(gData.events || []), ...arcEv]; if (allEv.length === 0) { container.innerHTML = "<p>Aktuell sind noch keine Bilder hinterlegt.</p>"; return; } container.innerHTML = ""; allEv.forEach(ev => {
+      const card = document.createElement("div");
 card.className = "event-card";
 
 let photosHtml = '';
