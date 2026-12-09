@@ -360,7 +360,7 @@ font-weight: 600 !important;
 
 
 
-<script src="assets/stats.js?v=2" defer></script>
+
 </head>
     
 <body>
@@ -614,6 +614,7 @@ Tel: 05492 - 981215 | E-Mail: dbs-steinfeld@t-online.de | Ziegelstraße 12, 4943
  <a href="kollegium.html" class="stat-item stat-link"><div class="stat-icon"><img src="assets/stats/stat_2_1796841239.png" alt="Lehrer/innen" style="max-height:95px;width:auto;object-fit:contain;margin:0 auto;display:block;"></div><div class="stat-number" data-target="42">0</div><div class="stat-label">Lehrer/innen</div></a>
  <div class="stat-item"><div class="stat-icon"><img src="assets/stats/stat_3_1796841239.png" alt="Klassen" style="max-height:95px;width:auto;object-fit:contain;margin:0 auto;display:block;"></div><div class="stat-number" data-target="18">0</div><div class="stat-label">Klassen</div></div>
  <!-- STATS_END --></div>
+<script>setTimeout(function(){var a=document.querySelectorAll(".stat-number");for(var i=0;i<a.length;i++){(function(el){var t=parseInt(el.getAttribute("data-target"),10)||0,c=0,s=Math.max(1,Math.ceil(t/40)),iv=setInterval(function(){c+=s;if(c>=t){el.innerHTML=t;clearInterval(iv);}else{el.innerHTML=c;}},25);})(a[i]);}},200);</script>
 </section>
 
     
