@@ -1192,9 +1192,9 @@ setTimeout(() => counters.forEach(startAnim), 800);
 </script>
 
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
-</body>
 
-</html>
+
+
 
 
 
@@ -1213,3 +1213,7 @@ setTimeout(() => counters.forEach(startAnim), 800);
 
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}window.scrollTo(0,0);</script>
 <script>fetch("./data/hinweis.json?t="+Date.now()).then(r=>r.json()).then(d=>{const b=document.getElementById("emergencyBanner"),t=document.getElementById("emergencyText");if(b&&t){if(d.active&&d.text){t.textContent=d.text;b.style.display="flex";b.style.background=d.emergency?"#dc2626":"#1565c0";}else{b.style.display="none";}}}).catch(()=>{});</script>
+
+<script>window.addEventListener("load",function(){document.querySelectorAll(".stat-number").forEach(function(el){var t=parseInt(el.getAttribute("data-target"),10)||0,c=0,s=Math.max(1,Math.ceil(t/45)),iv=setInterval(function(){c+=s;if(c>=t){el.textContent=t;clearInterval(iv);}else{el.textContent=c;}},25);});});</script>
+</body>
+</html>
