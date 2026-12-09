@@ -222,7 +222,7 @@ for ($i = 0; $i < 3; $i++) {
 $icon_html = !empty($cur[$i]["img"])
 ? "<img src=\"" . htmlspecialchars($cur[$i]["img"]) . "\" alt=\"" . htmlspecialchars($cur[$i]["label"]) . "\" style=\"max-height:95px;width:auto;object-fit:contain;margin:0 auto;display:block;\">"
 : $defs[$i]["svg"];
-$inner = "<div class=\"stat-icon\">" . $icon_html . "</div><div class=\"stat-number\" data-target=\"" . htmlspecialchars($cur[$i]["num"]) . "\">" . htmlspecialchars($cur[$i]["num"]) . "</div><div class=\"stat-label\">" . htmlspecialchars($cur[$i]["label"]) . "</div>";
+$inner = "<div class=\"stat-icon\">" . $icon_html . "</div><div class=\"stat-number\" data-target=\"" . htmlspecialchars($cur[$i]["num"]) . "\">0</div><div class=\"stat-label\">" . htmlspecialchars($cur[$i]["label"]) . "</div>";
 if (!empty($defs[$i]["link"])) {
 $html_out .= " <a href=\"" . $defs[$i]["link"] . "\" class=\"stat-item stat-link\">" . $inner . "</a>\n";
 } else {
