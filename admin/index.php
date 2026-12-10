@@ -75,6 +75,33 @@ $art = "\n<article class=\"news-card\"><div class=\"news-date\">".htmlspecialcha
 $idx = file_get_contents($i_file); $np = strpos($idx, 'id="news-grid-container">');
 if ($np !== false) { file_put_contents($i_file, substr_replace($idx, $art, $np + 25, 0)); $msg = "Nachricht '$nt' veröffentlicht."; }
 }
+if (($is_news || $is_admin || ($role === "editor")) && isset($_POST["arch_news"])) {
+$dt = trim($_POST["arch_news"]);
+$idx_html = file_get_contents($i_file);
+$pat = "/<article class=\"news-card\">.*?<div class=\"news-date\">(.*?)<\/div>.*?<h3>" . preg_quote($dt, "/") . "<\/h3>.*?<p>(.*?)<\/p>.*?<\/article>/s";
+if (preg_match($pat, $idx_html, $m)) {
+$n_date = trim(strip_tags($m[1]));
+$n_text = trim(strip_tags($m[2]));
+$af = "/var/www/html/data/archiv.json";
+$ad = file_exists($af) ? (json_decode(file_get_contents($af), true) ?: ["archiv" => []]) : ["archiv" => []];
+if (!isset($ad["archiv"])) $ad["archiv"] = [];
+array_unshift($ad["archiv"], [
+"date" => $n_date ?: date("d.m.Y"),
+"schuljahr" => "2026/2027",
+"category" => "Schulleben",
+"title" => $dt,
+"image" => "./imag/schule-aussen.JPG",
+"summary" => mb_substr($n_text, 0, 110) . "...",
+"content" => $n_text
+]);
+file_put_contents($af, json_encode($ad, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+$nidx = preg_replace($pat, "", $idx_html, 1, $sc);
+if ($sc > 0) file_put_contents($i_file, $nidx);
+$msg = "Nachricht \x27$dt\x27 wurde ins Schularchiv verschoben.";
+} else {
+$err = "Nachricht konnte im HTML nicht gefunden werden.";
+}
+}
 if ($is_news && isset($_POST['delete_news'])) {
 $dt = $_POST['del_news_title']; $idx = file_get_contents($i_file);
 $nidx = preg_replace('/<article class="news-card">.*?<h3>'.preg_quote($dt, '/').'<\/h3>.*?<\/article>/s', '', $idx, 1, $c);
