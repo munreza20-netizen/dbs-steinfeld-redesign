@@ -1,5 +1,6 @@
 <?php
 session_start();
+if(isset($_GET["check_auth"])){ header("Content-Type: application/json"); $r=$_SESSION["dbs_role"]??""; echo json_encode(["auth"=>!empty($_SESSION["dbs_logged_in"])&&in_array($r,["admin","editor","news"])]); exit; }
 $u_file = '/var/www/dbs_users.json';
 $users = file_exists($u_file) ? json_decode(file_get_contents($u_file), true) : [];
 if (isset($_GET['logout'])) { session_destroy(); header('Location: index.php'); exit; }

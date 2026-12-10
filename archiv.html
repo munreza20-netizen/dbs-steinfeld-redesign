@@ -65,18 +65,25 @@ document.getElementById("yr").onchange=show;document.getElementById("q").oninput
 });
 </script>
 
+
 <script>
 fetch("/admin/index.php?check_auth=1").then(r=>r.json()).then(d=>{
 if(!d.auth) return;
-document.querySelectorAll("#archiv-grid > div, .archiv-grid > div, .card, article").forEach(function(c, idx){
-if(!c.querySelector("h3") && !c.querySelector("h2")) return;
+function addRestoreBtns(){
+document.querySelectorAll("#grid > div").forEach(function(c, idx){
+if(c.querySelector(".restore-btn")) return;
 var btn = document.createElement("a");
+btn.className = "restore-btn";
 btn.href = "/admin/index.php?quick_restore=" + idx;
 btn.textContent = "↩ Auf Startseite";
 btn.style.cssText = "display:inline-block;margin:8px 16px 14px;padding:6px 10px;background:#16a34a;color:#fff;border-radius:6px;font-size:12px;text-decoration:none;font-weight:600;";
 btn.onclick = function(){ return confirm("Diesen Beitrag wieder auf die Startseite verschieben?"); };
 c.appendChild(btn);
 });
+}
+addRestoreBtns();
+var g = document.getElementById("grid");
+if(g && "MutationObserver" in window){ new MutationObserver(addRestoreBtns).observe(g, {childList:true}); }
 }).catch(()=>{});
 </script>
 </body>
