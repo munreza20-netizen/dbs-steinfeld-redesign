@@ -1,9 +1,13 @@
 <?php
 session_start();
 if(isset($_GET["check_auth"])){ header("Content-Type: application/json"); $r=$_SESSION["dbs_role"]??""; echo json_encode(["auth"=>!empty($_SESSION["dbs_logged_in"])&&in_array($r,["admin","editor","news"])]); exit; }
+if(isset($_GET["quick_restore"])&&!empty($_SESSION["dbs_logged_in"])&&in_array($_SESSION["dbs_role"]??"",["admin","editor","news"])){ $r_idx=(int)$_GET["quick_restore"]; $af="/var/www/html/data/archiv.json"; $ad=file_exists($af)?(json_decode(file_get_contents($af),true)?:["archiv"=>[]]):["archiv"=>[]]; if(isset($ad["archiv"][$r_idx])){ $item=$ad["archiv"][$r_idx]; $art="\n<article class=\"news-card\"><div class=\"news-date\">".htmlspecialchars($item["date"]??date("d.m.Y"))."</div><h3>".htmlspecialchars($item["title"]??"")."</h3><p>".htmlspecialchars($item["content"]??($item["summary"]??""))."</p><a href=\"#\" class=\"news-link\">Weiterlesen →</a></article>\n"; $idx_html=file_get_contents("/var/www/html/index.html"); $np=strpos($idx_html,"id=\"news-grid-container\">"); if($np!==false){ file_put_contents("/var/www/html/index.html",substr_replace($idx_html,$art,$np+25,0)); array_splice($ad["archiv"],$r_idx,1); file_put_contents($af,json_encode($ad,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)); } } header("Location: /archiv.html"); exit; }
+
 $u_file = '/var/www/dbs_users.json';
 $users = file_exists($u_file) ? json_decode(file_get_contents($u_file), true) : [];
 if (isset($_GET['logout'])) { session_destroy(); header('Location: index.php'); exit; }
+if(isset($_GET["quick_restore"])&&!empty($_SESSION["dbs_logged_in"])&&in_array($_SESSION["dbs_role"]??"",["admin","editor","news"])){ $r_idx=(int)$_GET["quick_restore"]; $af="/var/www/html/data/archiv.json"; $ad=file_exists($af)?(json_decode(file_get_contents($af),true)?:["archiv"=>[]]):["archiv"=>[]]; if(isset($ad["archiv"][$r_idx])){ $item=$ad["archiv"][$r_idx]; $art="\n<article class=\"news-card\"><div class=\"news-date\">".htmlspecialchars($item["date"]??date("d.m.Y"))."</div><h3>".htmlspecialchars($item["title"]??"")."</h3><p>".htmlspecialchars($item["content"]??($item["summary"]??""))."</p><a href=\"#\" class=\"news-link\">Weiterlesen →</a></article>\n"; $idx_html=file_get_contents("/var/www/html/index.html"); $np=strpos($idx_html,"id=\"news-grid-container\">"); if($np!==false){ file_put_contents("/var/www/html/index.html",substr_replace($idx_html,$art,$np+25,0)); array_splice($ad["archiv"],$r_idx,1); file_put_contents($af,json_encode($ad,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)); } } header("Location: /archiv.html"); exit; }
+
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
 $u = trim($_POST['username']);
@@ -23,7 +27,9 @@ if (empty($_SESSION['dbs_logged_in'])) {
 </head><body><div class="box"><h2 style="margin-top:0">DBS Steinfeld – Verwaltung</h2><?php if($error): ?><div class="err"><?= htmlspecialchars($error) ?></div><?php endif; ?>
 <form method="post"><label>Benutzername</label><input type="text" name="username" required autofocus><label>Passwort</label><input type="password" name="password" required><button type="submit" name="login">Anmelden</button></form>
 </div></body></html>
-<?php exit; } ?>
+<?php exit; }
+if(isset($_GET["quick_restore"])&&!empty($_SESSION["dbs_logged_in"])&&in_array($_SESSION["dbs_role"]??"",["admin","editor","news"])){ $r_idx=(int)$_GET["quick_restore"]; $af="/var/www/html/data/archiv.json"; $ad=file_exists($af)?(json_decode(file_get_contents($af),true)?:["archiv"=>[]]):["archiv"=>[]]; if(isset($ad["archiv"][$r_idx])){ $item=$ad["archiv"][$r_idx]; $art="\n<article class=\"news-card\"><div class=\"news-date\">".htmlspecialchars($item["date"]??date("d.m.Y"))."</div><h3>".htmlspecialchars($item["title"]??"")."</h3><p>".htmlspecialchars($item["content"]??($item["summary"]??""))."</p><a href=\"#\" class=\"news-link\">Weiterlesen →</a></article>\n"; $idx_html=file_get_contents("/var/www/html/index.html"); $np=strpos($idx_html,"id=\"news-grid-container\">"); if($np!==false){ file_put_contents("/var/www/html/index.html",substr_replace($idx_html,$art,$np+25,0)); array_splice($ad["archiv"],$r_idx,1); file_put_contents($af,json_encode($ad,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)); } } header("Location: /archiv.html"); exit; }
+ ?>
 
 <?php
 $msg = '';
