@@ -238,9 +238,8 @@ min-width: 210px;
 z-index: 100001;
 }
 
-.krank-dropdown:hover .krank-dropdown-menu {
-display: block;
-}
+@media (hover: hover) and (pointer: fine) { .krank-dropdown:hover .krank-dropdown-menu { display: block; } }
+.krank-dropdown.active .krank-dropdown-menu { display: block !important; }
 
 .top-bar-wrapper {
 position: relative;
