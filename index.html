@@ -1192,5 +1192,6 @@ white-space: nowrap !important;
 
 
 
+<script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll(".krank-dropdown > button, .btn-krankmeldung").forEach(function(btn){btn.addEventListener("click",function(e){var p=btn.closest(".krank-dropdown")||btn.parentElement;if(!p)return;e.preventDefault();e.stopImmediatePropagation();var wasOpen=p.classList.contains("open")||p.classList.contains("active");document.querySelectorAll(".krank-dropdown").forEach(function(d){d.classList.remove("open","active");var m=d.querySelector(".krank-dropdown-menu");if(m)m.style.display="";});if(!wasOpen){p.classList.add("open","active");var m=p.querySelector(".krank-dropdown-menu");if(m)m.style.display="block";}},true);});document.addEventListener("click",function(e){if(!e.target.closest(".krank-dropdown")){document.querySelectorAll(".krank-dropdown").forEach(function(d){d.classList.remove("open","active");var m=d.querySelector(".krank-dropdown-menu");if(m)m.style.display="";});}});});</script>
 </body>
 </html>

@@ -1598,3 +1598,5 @@ display: inline-block !important;
 max-width: 72% !important;
 }
 }
+
+@media (max-width: 768px) { .stat-icon { width: 100px !important; height: 100px !important; overflow: visible !important; } .stat-icon img { max-height: 95px !important; width: auto !important; } }
