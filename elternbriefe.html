@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elternbriefe – Don-Bosco-Schule Steinfeld</title>
+<link rel="stylesheet" href="./styles/main.css">
+<link rel="stylesheet" href="./styles/components.css">
+</head>
+<body>
+
+<!-- لینک بازگشت سریع به صفحه اصلی (اگر خواستید منوی کامل را از index.html کپی کنید) -->
+<header style="background: #fff; border-bottom: 1px solid #e2e8f0; padding: 14px 20px;">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+<a href="./index.html" style="text-decoration: none; color: #1565c0; font-weight: 700; font-size: 1.1rem;">
+← Zurück zur Startseite (DBS Steinfeld)
+</a>
+<a href="./index.html#downloads" style="text-decoration: none; color: #475569; font-size: 0.9rem;">
+Alle Downloads
+</a>
+</div>
+</header>
+
+<section style="background: linear-gradient(135deg, #1565c0, #0d47a1); color: #fff; padding: 44px 20px; text-align: center;">
+<div style="max-width: 900px; margin: 0 auto;">
+<h1 style="margin: 0 0 12px; font-size: 2rem;">Elternbriefe</h1>
+<p style="margin: 0; font-size: 1.05rem; opacity: 0.92; line-height: 1.6;">
+Hier finden Sie alle aktuellen Informationsschreiben der Schulleitung sowie wichtige Mitteilungen für das laufende Schuljahr bequem zum Nachlesen und Herunterladen.
+</p>
+</div>
+</section>
+
+<main style="max-width: 1000px; margin: 36px auto; padding: 0 20px;">
+<div style="background: #eff6ff; border-left: 4px solid #1565c0; padding: 16px 20px; border-radius: 8px; margin-bottom: 32px; display: flex; align-items: flex-start; gap: 12px;">
+<span style="font-size: 1.4rem;">ℹ️</span>
+<div style="font-size: 0.95rem; color: #1e3a8a; line-height: 1.5;">
+<strong>Digitaler Versand über IServ:</strong> Alle Elternbriefe werden zusätzlich direkt über unsere Schulplattform <strong>IServ</strong> an die hinterlegten Eltern-Accounts versendet.
+</div>
+</div>
+
+<h2 style="color: #1565c0; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 20px; font-size: 1.4rem;">
+Schuljahr 2026/2027
+</h2>
+
+<div id="elternbriefe-list" style="display: flex; flex-direction: column; gap: 16px;">
+<div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+<div>
+<span style="display: inline-block; background: #dbeafe; color: #1e40af; font-size: 0.8rem; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin-bottom: 6px;">Schuljahr 2026/27 • Alle Jahrgänge</span>
+<h3 style="margin: 0 0 6px; color: #0f172a; font-size: 1.15rem;">Aktueller Elternbrief der Schulleitung</h3>
+<p style="margin: 0; color: #475569; font-size: 0.92rem;">Allgemeine Informationen, organisatorische Hinweise sowie wichtige Termine für das laufende Schuljahr.</p>
+</div>
+<a href="./downloads/elternbrief_2026_27.pdf" target="_blank" style="background: #1565c0; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; white-space: nowrap;">
+📄 PDF öffnen
+</a>
+</div>
+
+<div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+<div>
+<span style="display: inline-block; background: #dbeafe; color: #1e40af; font-size: 0.8rem; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin-bottom: 6px;">Elternsprechtag • Alle Jahrgänge</span>
+<h3 style="margin: 0 0 6px; color: #0f172a; font-size: 1.15rem;">Informationen zum Elternsprechtag</h3>
+<p style="margin: 0; color: #475569; font-size: 0.92rem;">Hinweise zur Terminvereinbarung und zum Ablauf des Elternsprechtages an der Don-Bosco-Schule.</p>
+</div>
+<a href="./downloads/elternsprechtag_info.pdf" target="_blank" style="background: #1565c0; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; white-space: nowrap;">
+📄 PDF öffnen
+</a>
+</div>
+</div>
+</main>
+
+<footer style="background: #0f172a; color: #94a3b8; text-align: center; padding: 24px 20px; margin-top: 60px; font-size: 0.9rem;">
+© Don-Bosco-Schule Steinfeld • <a href="./impressum.html" style="color: #cbd5e1;">Impressum</a> • <a href="./datenschutz.html" style="color: #cbd5e1;">Datenschutz</a>
+</footer>
+
+<script>
+fetch('./data/downloads.json')
+.then(res => res.ok ? res.json() : null)
+.then(data => {
+if (!data || !Array.isArray(data.downloads)) return;
+const briefe = data.downloads.filter(item => item.category === 'elternbriefe');
+if (briefe.length === 0) return;
+
+const container = document.getElementById('elternbriefe-list');
+container.innerHTML = briefe.map(item => `
+<div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+<div>
+<span style="display: inline-block; background: #dbeafe; color: #1e40af; font-size: 0.8rem; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin-bottom: 6px;">${item.date || 'Aktuell'} • ${item.jahrgang || 'Alle Jahrgänge'}</span>
+<h3 style="margin: 0 0 6px; color: #0f172a; font-size: 1.15rem;">${item.title}</h3>
+${item.desc ? `<p style="margin: 0; color: #475569; font-size: 0.92rem;">${item.desc}</p>` : ''}
+</div>
+<a href="./downloads/${item.file}" target="_blank" style="background: #1565c0; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; white-space: nowrap;">
+📄 PDF herunterladen
+</a>
+</div>
+`).join('');
+})
+.catch(() => {});
+</script>
+</body>
+</html>
+
