@@ -322,93 +322,9 @@ for($k=0;$k<3;$k++){ if(!isset($st_data[$k])) $st_data[$k]=$st_defaults[$k]; }
 <div class="card"><h3>Benutzerverwaltung</h3><form method="post"><label>Benutzername</label><input type="text" name="new_user" required><label>Passwort (min. 6 Zeichen)</label><input type="password" name="new_pass" required><label>Berechtigung</label><select name="new_role"><option value="admin">Administrator (Vollzugriff)</option><option value="editor">Verwaltung / Redaktion (Editor)</option><option value="news">Lehrkräfte / Redaktion (Nur News)</option><option value="sozialarbeit">Schulsozialarbeit (Kummerkasten)</option></select><button name="save_user" class="btn">Speichern</button></form>
 <h4 style="margin:18px 0 8px">Benutzer</h4><?php foreach($users as $uname => $ud): ?><div class="row"><strong><?= htmlspecialchars($uname) ?></strong> <small style="color:#64748b">(<?= htmlspecialchars(["admin"=>"Administrator", "editor"=>"Verwaltung / Redaktion", "news"=>"Lehrkräfte / Redaktion", "sozialarbeit"=>"Schulsozialarbeit"][$ud['role'] ?? 'admin'] ?? ($ud['role'] ?? 'admin')) ?>)</small><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><form method="post" style="margin:0;display:flex;gap:4px"><input type="hidden" name="target_user" value="<?= htmlspecialchars($uname) ?>"><input type="password" name="reset_new_pass" placeholder="Neues Passwort" style="width:130px;padding:4px 8px;margin:0;font-size:12px" required minlength="6"><button name="reset_pass" style="background:#0284c7;color:#fff;border:none;padding:5px 9px;border-radius:4px;cursor:pointer;font-size:12px;font-weight:600">Passwort</button></form><?php if(count($users)>1 && $uname !== $_SESSION['dbs_logged_in']): ?><form method="post" style="margin:0"><input type="hidden" name="target_user" value="<?= htmlspecialchars($uname) ?>"><button name="del_user" class="del" onclick="return confirm('Wirklich unwiderruflich löschen?');">Entfernen</button></form><?php endif; ?></div></div><?php endforeach; ?></div>
 <?php endif; ?>
-<?php if(($is_admin || ($role === 'editor'))):
-$st_data = file_exists("/var/www/html/data/stats.json") ? (json_decode(file_get_contents("/var/www/html/data/stats.json"), true) ?: []) : [];
-$st_defaults = [["num"=>"374","label"=>"Schüler/innen","img"=>""],["num"=>"42","label"=>"Lehrer/innen","img"=>""],["num"=>"18","label"=>"Klassen","img"=>""]];
-for($k=0;$k<3;$k++){ if(!isset($st_data[$k])) $st_data[$k]=$st_defaults[$k]; }
-?>
-<div class="card">
-<h2>📊 Schulstatistik & Bilder (Startseite)</h2>
-<form method="post" enctype="multipart/form-data">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:14px">
-<?php for($i=0;$i<3;$i++): ?>
-<div style="border:1px solid #cbd5e1;border-radius:8px;padding:12px;background:#f8fafc">
-<strong>Karte <?= $i+1 ?> (<?= htmlspecialchars($st_data[$i]["label"]) ?>)</strong>
-<label>Zahl (Animation)</label>
-<input type="text" name="stat_num[<?= $i ?>]" value="<?= htmlspecialchars($st_data[$i]["num"]) ?>" required>
-<label>Bezeichnung</label>
-<input type="text" name="stat_label[<?= $i ?>]" value="<?= htmlspecialchars($st_data[$i]["label"]) ?>" required>
-<label>Neues Bild hochladen (PNG, JPG, SVG)</label>
-<input type="file" name="stat_img[<?= $i ?>]" accept=".png,.jpg,.jpeg,.webp,.svg,.gif" style="font-size:12px">
-<?php if(!empty($st_data[$i]["img"])): ?>
-<div style="margin-top:6px;font-size:12px;color:#0369a1">Aktiv: <?= htmlspecialchars(basename($st_data[$i]["img"])) ?></div>
-<label style="font-weight:normal;font-size:12px;display:flex;align-items:center;gap:6px;margin-top:4px"><input type="checkbox" name="reset_stat_img[<?= $i ?>]" value="1" style="width:auto;margin:0"> Zurück zum Standard-Icon</label>
-<?php endif; ?>
-</div>
-<?php endfor; ?>
-</div>
-<button name="save_stats">Statistik & Bilder speichern</button>
-</form>
-</div>
-<?php endif; ?>
-<?php if($is_admin): ?><div class="card"><h3>Termine (Kalender &amp; Startseite)</h3><form method="post"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Tag *</label><input type="text" name="t_day" placeholder="15" required></div><div><label>Monat *</label><input type="text" name="t_month" placeholder="FEB" required></div></div><label>Datum komplett</label><input type="text" name="t_fulldate" placeholder="15.02.2027"><label>Kategorie</label><select name="t_category"><option value="Schulbetrieb">Schulbetrieb</option><option value="Ferien">Ferien</option><option value="Eltern">Eltern</option></select><label>Titel *</label><input type="text" name="t_title" required><label>Beschreibung *</label><textarea name="t_desc" rows="2" required></textarea><button type="submit" name="add_termin" class="btn">Termin eintragen</button></form><h4 style="margin:18px 0 8px">Termine (<?= count($t_data["termine"]??[]) ?>)</h4><div style="max-height:180px;overflow-y:auto"><?php foreach(($t_data["termine"]??[]) as $i=>$tm): ?><div class="row"><span><strong><?= htmlspecialchars($tm["date"]??"") ?>:</strong> <?= htmlspecialchars($tm["title"]??"") ?></span><form method="post" style="margin:0"><input type="hidden" name="t_index" value="<?= (int)$i ?>"><button type="submit" name="del_termin_json" class="del" onclick="return confirm('Wirklich unwiderruflich löschen?');">L&ouml;schen</button></form></div><?php endforeach; ?></div></div><?php endif; ?><?php if(($is_admin || ($role === 'editor'))):
-$st_data = file_exists("/var/www/html/data/stats.json") ? (json_decode(file_get_contents("/var/www/html/data/stats.json"), true) ?: []) : [];
-$st_defaults = [["num"=>"374","label"=>"Schüler/innen","img"=>""],["num"=>"42","label"=>"Lehrer/innen","img"=>""],["num"=>"18","label"=>"Klassen","img"=>""]];
-for($k=0;$k<3;$k++){ if(!isset($st_data[$k])) $st_data[$k]=$st_defaults[$k]; }
-?>
-<div class="card">
-<h2>📊 Schulstatistik & Bilder (Startseite)</h2>
-<form method="post" enctype="multipart/form-data">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:14px">
-<?php for($i=0;$i<3;$i++): ?>
-<div style="border:1px solid #cbd5e1;border-radius:8px;padding:12px;background:#f8fafc">
-<strong>Karte <?= $i+1 ?> (<?= htmlspecialchars($st_data[$i]["label"]) ?>)</strong>
-<label>Zahl (Animation)</label>
-<input type="text" name="stat_num[<?= $i ?>]" value="<?= htmlspecialchars($st_data[$i]["num"]) ?>" required>
-<label>Bezeichnung</label>
-<input type="text" name="stat_label[<?= $i ?>]" value="<?= htmlspecialchars($st_data[$i]["label"]) ?>" required>
-<label>Neues Bild hochladen (PNG, JPG, SVG)</label>
-<input type="file" name="stat_img[<?= $i ?>]" accept=".png,.jpg,.jpeg,.webp,.svg,.gif" style="font-size:12px">
-<?php if(!empty($st_data[$i]["img"])): ?>
-<div style="margin-top:6px;font-size:12px;color:#0369a1">Aktiv: <?= htmlspecialchars(basename($st_data[$i]["img"])) ?></div>
-<label style="font-weight:normal;font-size:12px;display:flex;align-items:center;gap:6px;margin-top:4px"><input type="checkbox" name="reset_stat_img[<?= $i ?>]" value="1" style="width:auto;margin:0"> Zurück zum Standard-Icon</label>
-<?php endif; ?>
-</div>
-<?php endfor; ?>
-</div>
-<button name="save_stats">Statistik & Bilder speichern</button>
-</form>
-</div>
-<?php endif; ?>
-<?php if($is_admin): ?><div class="card"><h3>Archiv (Chronik &amp; Berichte)</h3><form method="post"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Datum *</label><input type="text" name="a_date" value="<?= date("d.m.Y") ?>" required></div><div><label>Schuljahr</label><input type="text" name="a_schuljahr" value="2026/2027"></div></div><label>Kategorie</label><select name="a_category"><option value="Projekte">Projekte</option><option value="Ausfl&uuml;ge">Ausfl&uuml;ge</option><option value="Schulleben">Schulleben</option></select><label>Titel *</label><input type="text" name="a_title" required><label>Bildpfad</label><input type="text" name="a_image" value="./imag/schule-aussen.JPG"><label>Kurzbeschreibung *</label><textarea name="a_summary" rows="2" required></textarea><label>Volltext</label><textarea name="a_content" rows="3"></textarea><button type="submit" name="add_archiv" class="btn">Im Archiv speichern</button></form><h4 style="margin:18px 0 8px">Archiv (<?= count($a_data["archiv"]??[]) ?>)</h4><div style="max-height:180px;overflow-y:auto"><?php foreach(($a_data["archiv"]??[]) as $ai=>$ar): ?><div class="row"><span><strong><?= htmlspecialchars($ar["date"]??"") ?>:</strong> <?= htmlspecialchars($ar["title"]??"") ?></span><form method="post" style="margin:0"><input type="hidden" name="a_index" value="<?= (int)$ai ?>"><button type="submit" name="del_archiv" class="del" onclick="return confirm('Wirklich unwiderruflich löschen?');">L&ouml;schen</button></form></div><?php endforeach; ?></div></div><?php endif; ?><?php if(($is_admin || ($role === 'editor'))):
-$st_data = file_exists("/var/www/html/data/stats.json") ? (json_decode(file_get_contents("/var/www/html/data/stats.json"), true) ?: []) : [];
-$st_defaults = [["num"=>"374","label"=>"Schüler/innen","img"=>""],["num"=>"42","label"=>"Lehrer/innen","img"=>""],["num"=>"18","label"=>"Klassen","img"=>""]];
-for($k=0;$k<3;$k++){ if(!isset($st_data[$k])) $st_data[$k]=$st_defaults[$k]; }
-?>
-<div class="card">
-<h2>📊 Schulstatistik & Bilder (Startseite)</h2>
-<form method="post" enctype="multipart/form-data">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:14px">
-<?php for($i=0;$i<3;$i++): ?>
-<div style="border:1px solid #cbd5e1;border-radius:8px;padding:12px;background:#f8fafc">
-<strong>Karte <?= $i+1 ?> (<?= htmlspecialchars($st_data[$i]["label"]) ?>)</strong>
-<label>Zahl (Animation)</label>
-<input type="text" name="stat_num[<?= $i ?>]" value="<?= htmlspecialchars($st_data[$i]["num"]) ?>" required>
-<label>Bezeichnung</label>
-<input type="text" name="stat_label[<?= $i ?>]" value="<?= htmlspecialchars($st_data[$i]["label"]) ?>" required>
-<label>Neues Bild hochladen (PNG, JPG, SVG)</label>
-<input type="file" name="stat_img[<?= $i ?>]" accept=".png,.jpg,.jpeg,.webp,.svg,.gif" style="font-size:12px">
-<?php if(!empty($st_data[$i]["img"])): ?>
-<div style="margin-top:6px;font-size:12px;color:#0369a1">Aktiv: <?= htmlspecialchars(basename($st_data[$i]["img"])) ?></div>
-<label style="font-weight:normal;font-size:12px;display:flex;align-items:center;gap:6px;margin-top:4px"><input type="checkbox" name="reset_stat_img[<?= $i ?>]" value="1" style="width:auto;margin:0"> Zurück zum Standard-Icon</label>
-<?php endif; ?>
-</div>
-<?php endfor; ?>
-</div>
-<button name="save_stats">Statistik & Bilder speichern</button>
-</form>
-</div>
-<?php endif; ?>
+
+<?php if($is_admin): ?><div class="card"><h3>Termine (Kalender &amp; Startseite)</h3><form method="post"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Tag *</label><input type="text" name="t_day" placeholder="15" required></div><div><label>Monat *</label><input type="text" name="t_month" placeholder="FEB" required></div></div><label>Datum komplett</label><input type="text" name="t_fulldate" placeholder="15.02.2027"><label>Kategorie</label><select name="t_category"><option value="Schulbetrieb">Schulbetrieb</option><option value="Ferien">Ferien</option><option value="Eltern">Eltern</option></select><label>Titel *</label><input type="text" name="t_title" required><label>Beschreibung *</label><textarea name="t_desc" rows="2" required></textarea><button type="submit" name="add_termin" class="btn">Termin eintragen</button></form><h4 style="margin:18px 0 8px">Termine (<?= count($t_data["termine"]??[]) ?>)</h4><div style="max-height:180px;overflow-y:auto"><?php foreach(($t_data["termine"]??[]) as $i=>$tm): ?><div class="row"><span><strong><?= htmlspecialchars($tm["date"]??"") ?>:</strong> <?= htmlspecialchars($tm["title"]??"") ?></span><form method="post" style="margin:0"><input type="hidden" name="t_index" value="<?= (int)$i ?>"><button type="submit" name="del_termin_json" class="del" onclick="return confirm('Wirklich unwiderruflich löschen?');">L&ouml;schen</button></form></div><?php endforeach; ?></div></div><?php endif; ?>
+<?php if($is_admin): ?><div class="card"><h3>Archiv (Chronik &amp; Berichte)</h3><form method="post"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Datum *</label><input type="text" name="a_date" value="<?= date("d.m.Y") ?>" required></div><div><label>Schuljahr</label><input type="text" name="a_schuljahr" value="2026/2027"></div></div><label>Kategorie</label><select name="a_category"><option value="Projekte">Projekte</option><option value="Ausfl&uuml;ge">Ausfl&uuml;ge</option><option value="Schulleben">Schulleben</option></select><label>Titel *</label><input type="text" name="a_title" required><label>Bildpfad</label><input type="text" name="a_image" value="./imag/schule-aussen.JPG"><label>Kurzbeschreibung *</label><textarea name="a_summary" rows="2" required></textarea><label>Volltext</label><textarea name="a_content" rows="3"></textarea><button type="submit" name="add_archiv" class="btn">Im Archiv speichern</button></form><h4 style="margin:18px 0 8px">Archiv (<?= count($a_data["archiv"]??[]) ?>)</h4><div style="max-height:180px;overflow-y:auto"><?php foreach(($a_data["archiv"]??[]) as $ai=>$ar): ?><div class="row"><span><strong><?= htmlspecialchars($ar["date"]??"") ?>:</strong> <?= htmlspecialchars($ar["title"]??"") ?></span><form method="post" style="margin:0"><input type="hidden" name="a_index" value="<?= (int)$ai ?>"><button type="submit" name="del_archiv" class="del" onclick="return confirm('Wirklich unwiderruflich löschen?');">L&ouml;schen</button></form></div><?php endforeach; ?></div></div><?php endif; ?>
 <?php if($is_admin): ?><div class="card"><h3>PDF-Verwaltung (/downloads/)</h3><form method="post" enctype="multipart/form-data"><label>Dokumenttitel</label><input type="text" name="doc_title" placeholder="z.B. Elternbrief"><label>Jahrgang (optional)</label><input type="text" name="jahrgang" placeholder="z.B. Jg. 5-10"><label>PDF-Datei *</label><input type="file" name="pdf_file" accept=".pdf,application/pdf" required><label style="display:flex;align-items:center;gap:6px;margin-top:10px"><input type="checkbox" name="add_to_startpage" checked> Auf Startseite verlinken</label><button type="submit" name="upload_pdf" class="btn">PDF hochladen</button></form><h4 style="margin:18px 0 8px">PDF-Dateien (<?= count($pdf_files) ?>)</h4><div style="max-height:200px;overflow-y:auto"><?php foreach($pdf_files as $pf): ?><div class="row"><a href="../downloads/<?= rawurlencode($pf) ?>" target="_blank" style="color:#1565c0;text-decoration:none;word-break:break-all"><?= htmlspecialchars($pf) ?></a><form method="post" style="margin:0"><input type="hidden" name="pdf_filename" value="<?= htmlspecialchars($pf) ?>"><button type="submit" name="delete_pdf" class="del" onclick="return confirm('Wirklich unwiderruflich löschen?');">L&ouml;schen</button></form></div><?php endforeach; ?></div></div><?php endif; ?></div></div><?php if($can_kk): ?><div class="card" style="margin-top:20px;"><h3>Digitaler Kummerkasten (Eingegangene Nachrichten)</h3><?php $kf="/var/www/html/data/kummerkasten.json"; $kl=file_exists($kf)?(json_decode(file_get_contents($kf),true)?:[]):[]; if(empty($kl)){ echo "<p style=color:#64748b>Noch keine Nachrichten vorhanden.</p>"; } else { foreach($kl as $m){ echo "<div style=border:1px solid #e2e8f0;padding:12px;border-radius:8px;margin-bottom:10px;background:#f8fafc;><div style=display:flex;justify-content:space-between;font-size:13px;color:#475569;margin-bottom:6px;><span><strong>".htmlspecialchars($m["sender"])."</strong> | ".htmlspecialchars($m["category"])."</span><span>".htmlspecialchars($m["date"])."</span></div><p style=margin:0 0 8px 0;white-space:pre-wrap;>".htmlspecialchars($m["message"])."</p><form method=post style=margin:0;><input type=hidden name=del_kk value=".htmlspecialchars($m["id"])."><button class=del>Löschen</button></form></div>"; } } ?></div>
 <?php endif; ?></body></html>
 
