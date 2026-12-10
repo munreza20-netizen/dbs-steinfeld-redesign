@@ -216,22 +216,22 @@ function toggleKrankDropdown(event) {
  event.preventDefault();
  event.stopPropagation();
  }
- const btn = event && (event.currentTarget || event.target.closest('button'));
- const dropdown = (btn && btn.closest('.krank-dropdown')) || document.getElementById('krankDropdown');
+ const btn = event && (event.target.closest('button'));
+ const dropdown = (btn && btn.closest('.krank-dropdown')) || document.querySelector('.krank-dropdown.active');
  if (!dropdown) return;
  const wasActive = dropdown.classList.contains('active') || dropdown.classList.contains('open');
  document.querySelectorAll('.krank-dropdown').forEach(d => { d.classList.remove('active', 'open'); });
  if (!wasActive) { dropdown.classList.add('active', 'open'); }
  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
 }
-const dropdown = document.getElementById('krankDropdown');
+const dropdown = document.querySelector('.krank-dropdown.active');
 if (dropdown) {
 dropdown.classList.toggle('active');
 }
 }
 
 function selectKrankType(type) {
-const dropdown = document.getElementById('krankDropdown');
+const dropdown = document.querySelector('.krank-dropdown.active');
 if (dropdown) {
 dropdown.classList.remove('active');
 }
