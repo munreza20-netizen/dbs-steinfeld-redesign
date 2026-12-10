@@ -1,0 +1,58 @@
+[
+    {
+        "id": "d1",
+        "cat": "elternbriefe",
+        "jg": "all",
+        "title": "Aktueller Elternbrief (Schuljahr 2026\/27)",
+        "file": ".\/downloads\/ipad_nutzungsordnung.pdf"
+    },
+    {
+        "id": "d2",
+        "cat": "elternbriefe",
+        "jg": "all",
+        "title": "Informationen zum Elternsprechtag",
+        "file": ".\/downloads\/schuelerfahrkarte_bus.pdf"
+    },
+    {
+        "id": "d3",
+        "cat": "allgemein",
+        "jg": "5",
+        "title": "Anmeldeformular Jahrgang 5",
+        "file": ".\/downloads\/schulbuchlisten_5_10.pdf"
+    },
+    {
+        "id": "d4",
+        "cat": "allgemein",
+        "jg": "all",
+        "title": "Antrag auf Beurlaubung vom Unterricht",
+        "file": ".\/downloads\/mensa_anmeldung.pdf"
+    },
+    {
+        "id": "d5",
+        "cat": "it_bus",
+        "jg": "6-8",
+        "title": "IT- & iPad-Nutzungsordnung",
+        "file": ".\/downloads\/ipad_nutzungsordnung.pdf"
+    },
+    {
+        "id": "d6",
+        "cat": "it_bus",
+        "jg": "all",
+        "title": "Antrag Schülerfahrkarte \/ Busfahrplan",
+        "file": ".\/downloads\/schuelerfahrkarte_bus.pdf"
+    },
+    {
+        "id": "d7",
+        "cat": "mensa_buch",
+        "jg": "9-10",
+        "title": "Schulbuchlisten (Jahrgänge 5–10)",
+        "file": ".\/downloads\/schulbuchlisten_5_10.pdf"
+    },
+    {
+        "id": "d8",
+        "cat": "mensa_buch",
+        "jg": "all",
+        "title": "Anmeldung zur Mensa-Verpflegung",
+        "file": ".\/downloads\/mensa_anmeldung.pdf"
+    }
+]
