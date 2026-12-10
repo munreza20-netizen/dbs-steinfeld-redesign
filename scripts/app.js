@@ -216,25 +216,14 @@ if (event) {
 event.preventDefault();
 event.stopPropagation();
 }
-var el = (event && event.target) ? event.target : null;
-var dropdown = el ? el.closest(".krank-dropdown") : document.getElementById("krankDropdown");
-if (!dropdown) return;
-var isOpen = dropdown.classList.contains("active");
-document.querySelectorAll(".krank-dropdown").forEach(function(d) {
-d.classList.remove("active", "open");
-});
-if (!isOpen) {
-dropdown.classList.add("active", "open");
-}
-}
-const dropdown = document.querySelector('.krank-dropdown.active');
+const dropdown = document.getElementById('krankDropdown');
 if (dropdown) {
 dropdown.classList.toggle('active');
 }
 }
 
 function selectKrankType(type) {
-const dropdown = document.querySelector('.krank-dropdown.active');
+const dropdown = document.getElementById('krankDropdown');
 if (dropdown) {
 dropdown.classList.remove('active');
 }
