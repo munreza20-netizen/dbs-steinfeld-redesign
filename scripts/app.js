@@ -212,17 +212,20 @@ feedback.style.display = "none";
 
 // ۸. منو و مودال اعلام غیبت / بیماری (امن‌سازی شده با اتصال مستقیم به IServ برای همکاران)
 function toggleKrankDropdown(event) {
- if (event) {
- event.preventDefault();
- event.stopPropagation();
- }
- const btn = event && (event.target.closest('button'));
- const dropdown = (btn && btn.closest('.krank-dropdown')) || document.querySelector('.krank-dropdown.active');
- if (!dropdown) return;
- const wasActive = dropdown.classList.contains('active') || dropdown.classList.contains('open');
- document.querySelectorAll('.krank-dropdown').forEach(d => { d.classList.remove('active', 'open'); });
- if (!wasActive) { dropdown.classList.add('active', 'open'); }
- if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+if (event) {
+event.preventDefault();
+event.stopPropagation();
+}
+var el = (event && event.target) ? event.target : null;
+var dropdown = el ? el.closest(".krank-dropdown") : document.getElementById("krankDropdown");
+if (!dropdown) return;
+var isOpen = dropdown.classList.contains("active");
+document.querySelectorAll(".krank-dropdown").forEach(function(d) {
+d.classList.remove("active", "open");
+});
+if (!isOpen) {
+dropdown.classList.add("active", "open");
+}
 }
 const dropdown = document.querySelector('.krank-dropdown.active');
 if (dropdown) {
