@@ -1600,3 +1600,5 @@ max-width: 72% !important;
 }
 
 @media (max-width: 768px) { .stat-icon { width: 100px !important; height: 100px !important; overflow: visible !important; } .stat-icon img { max-height: 95px !important; width: auto !important; } }
+
+@media (max-width: 768px) { #cookie-banner, .cookie-banner, [id*="cookie"], [class*="cookie"] { bottom: 68px !important; z-index: 99999 !important; } }
