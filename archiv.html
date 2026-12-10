@@ -64,6 +64,20 @@ document.getElementById("cats").firstChild.onclick=e=>{document.querySelectorAll
 document.getElementById("yr").onchange=show;document.getElementById("q").oninput=show;show();
 });
 </script>
-<script>fetch("/admin/index.php?check_auth=1").catch(()=>{});document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){document.querySelectorAll(".archiv-card, article").forEach(function(c,idx){var btn=document.createElement("a");btn.href="/admin/index.php?quick_restore="+idx;btn.textContent="↩ Auf Startseite";btn.style.cssText="display:inline-block;margin-top:8px;margin-left:8px;padding:6px 10px;background:#16a34a;color:#fff;border-radius:6px;font-size:12px;text-decoration:none;font-weight:600;";btn.onclick=function(){return confirm("Diesen Beitrag wieder auf die Startseite verschieben?");};c.appendChild(btn);});},400);});</script>
+
+<script>
+fetch("/admin/index.php?check_auth=1").then(r=>r.json()).then(d=>{
+if(!d.auth) return;
+document.querySelectorAll("#archiv-grid > div, .archiv-grid > div, .card, article").forEach(function(c, idx){
+if(!c.querySelector("h3") && !c.querySelector("h2")) return;
+var btn = document.createElement("a");
+btn.href = "/admin/index.php?quick_restore=" + idx;
+btn.textContent = "↩ Auf Startseite";
+btn.style.cssText = "display:inline-block;margin:8px 16px 14px;padding:6px 10px;background:#16a34a;color:#fff;border-radius:6px;font-size:12px;text-decoration:none;font-weight:600;";
+btn.onclick = function(){ return confirm("Diesen Beitrag wieder auf die Startseite verschieben?"); };
+c.appendChild(btn);
+});
+}).catch(()=>{});
+</script>
 </body>
 </html>
