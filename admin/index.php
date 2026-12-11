@@ -299,7 +299,7 @@ input[type="text"],input[type="email"],input[type="password"],input[type="file"]
 .del{background:#fee2e2;color:#dc2626;border:none;padding:4px 10px;border-radius:4px;cursor:pointer;font-size:12px;font-weight:600}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
 </style></head><body>
-<header><div><strong>Don-Bosco-Schule Steinfeld</strong> – Redaktionssystem (<?= htmlspecialchars($_SESSION['dbs_logged_in']) ?> | Rolle: <?= strtoupper(htmlspecialchars($role)) ?>)</div><div style="display:flex;gap:10px"><a href="../index.html" target="_blank">Webseite ansehen</a><a href="?logout=1">Abmelden</a></div></header>
+<header><div><strong>Don-Bosco-Schule Steinfeld</strong> – Redaktionssystem (<?= htmlspecialchars($_SESSION['dbs_logged_in']) ?> | Rolle: <?= strtoupper(htmlspecialchars($role)) ?>)</div><div style="display:flex;gap:10px"><a href="../index.html" target="_blank">Webseite ansehen</a><a href="?logout=1">Abmelden</a><a href="./schliessfaecher.php" style="background:#0284c7;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600;margin-left:10px">🔐 Schließfächer (300)</a><a href="./ausleihe.php" style="background:#0f766e;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600;margin-left:8px">📱 iPads &amp; Bücher</a></div></header>
 <div class="wrap">
 <?php if($msg): ?><div class="<?= strpos($msg, "Fehler:") === 0 ? "err-box" : "ok" ?>"><?= htmlspecialchars($msg) ?></div><?php endif; ?>
 <?php if($is_editor): ?>
