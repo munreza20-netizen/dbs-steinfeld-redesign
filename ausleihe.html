@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>iPad- &amp; Schulbuchausleihe – Don-Bosco-Schule Steinfeld</title><link rel="stylesheet" href="./styles/dbs11.css"><link rel="stylesheet" href="./styles/polish.css"></head><body>
+<header style="background:#fff;border-bottom:1px solid #e2e8f0;padding:14px 20px;position:sticky;top:0;z-index:100"><div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center"><a href="./index.html" style="text-decoration:none;color:#1565c0;font-weight:700;font-size:1.05rem">&larr; Zurück zur Startseite (DBS Steinfeld)</a><a href="./mensa-schulbuecher.html" style="text-decoration:none;color:#475569;font-size:0.9rem">Schulbuchlisten &amp; Mensa</a></div></header>
+<div style="background:linear-gradient(135deg,#1565c0,#0d47a1);color:#fff;padding:48px 20px;text-align:center"><div style="max-width:900px;margin:0 auto"><h1 style="margin:0 0 12px;font-size:2rem">iPad- &amp; Schulbuchausleihe (Service-Portal)</h1><p style="margin:0;font-size:1.05rem;opacity:0.92;line-height:1.6">Digitale Verwaltung für Leihgeräte (Schüler &amp; Lehrkräfte), Schulbuchpakete sowie schnelle Schadens- und Verlustmeldungen.</p></div></div>
+<main style="max-width:1100px;margin:36px auto;padding:0 20px;display:flex;flex-direction:column;gap:32px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px">
+<div class="info-box" style="background:#fff;padding:28px;border-radius:14px">
+<span style="background:#dbeafe;color:#1e40af;font-size:0.8rem;font-weight:700;padding:4px 10px;border-radius:20px">Ausleihe</span>
+<h2 style="color:#1565c0;margin:12px 0 10px">Leih-iPad oder Schulbücher beantragen</h2>
+<p style="color:#475569;font-size:0.94rem;line-height:1.6">Beantragen Sie hier ein schulisches Leihgerät oder die Aufnahme in die entgeltliche Schulbuchausleihe.</p>
+<form id="formLoan" style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+<select id="lCat" style="padding:11px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.95rem;background:#fff"><option value="Schüler-Leih-iPad">Schüler-Leih-iPad (inkl. Hülle &amp; Ladegerät)</option><option value="Schulbuchpaket">Schulbuchpaket (Jahrgangsausleihe)</option><option value="Zubehör / Ersatzkabel">Zubehör / Ersatz-Ladegerät</option></select>
+<input type="text" id="lName" placeholder="Vor- und Nachname des Kindes *" required style="padding:11px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.95rem">
+<input type="text" id="lKlasse" placeholder="Klasse (z.B. 5a, 8c) *" required style="padding:11px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.95rem">
+<input type="text" id="lNote" placeholder="Bemerkung (optional)" style="padding:11px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.95rem">
+<button type="submit" style="background:#1565c0;color:#fff;border:none;padding:12px;border-radius:8px;font-weight:700;font-size:0.95rem;cursor:pointer">Antrag absenden</button>
+<div id="msgLoan" style="font-size:0.9rem;font-weight:600"></div>
+</form>
+</div>
+<div class="info-box" style="background:#fff;padding:28px;border-radius:14px">
+<span style="background:#fee2e2;color:#991b1b;font-size:0.8rem;font-weight:700;padding:4px 10px;border-radius:20px">Support &amp; Defekt</span>
+<h2 style="color:#1565c0;margin:12px 0 10px">Schaden oder Verlust melden</h2>
+<p style="color:#475569;font-size:0.94rem;line-height:1.6">Für Schülerinnen, Schüler und Lehrkräfte: Melden Sie hier Displaybruch, technische Defekte oder verlorene Schulbücher.</p>
+<form id="formDmg" style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+<select id="dRole" style="padding:11px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.95rem;background:#fff"><option value="Schüler/in">Schüler/in (Elternmeldung)</option><option value="Lehrkraft">Lehrkraft (Dienst-iPad / Medien)</option></select>
+<input type="text" id="dName" placeholder="Vor- und Nachname *" required style="padding:11px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.95rem">
+<input type="text" id="dKlasse" placeholder="Klasse oder Kürzel (bei Lehrkräften)" style="padding:11px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.95rem">
+<input type="text" id="dItem" placeholder="Inventar-Nr. des iPads oder Buchtitel *" required style="padding:11px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.95rem">
+<textarea id="dDesc" rows="2" placeholder="Kurze Beschreibung des Schadens / Problems *" required style="padding:11px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.95rem;font-family:inherit"></textarea>
+<button type="submit" style="background:#0f172a;color:#fff;border:none;padding:12px;border-radius:8px;font-weight:700;font-size:0.95rem;cursor:pointer">Meldung einreichen</button>
+<div id="msgDmg" style="font-size:0.9rem;font-weight:600"></div>
+</form>
+</div>
+</div>
+<div class="info-box" style="background:#fff;padding:24px 28px;border-radius:14px">
+<h3 style="color:#1565c0;margin-top:0">Wichtige Hinweise zur Rückgabe am Schuljahresende</h3>
+<ul style="color:#334155;line-height:1.8;margin-bottom:0">
+<li><strong>Leih-iPads:</strong> Bitte mit Schutzhülle, Original-Ladegerät/-Kabel und abgemeldeter Apple-ID abgeben.</li>
+<li><strong>Schulbücher:</strong> Alle ausgeliehenen Bücher müssen mit Schutzumschlag und ohne Beschädigungen zurückgegeben werden.</li>
+</ul>
+</div>
+<div><a href="./index.html" style="display:inline-block;background:#f1f5f9;color:#0f172a;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600;border:1px solid #cbd5e1">&larr; Zurück zur Startseite</a></div>
+</main>
+<footer style="background:#0f172a;color:#94a3b8;text-align:center;padding:24px 20px;margin-top:60px;font-size:0.9rem">&copy; Don-Bosco-Schule Steinfeld &bull; <a href="./impressum.html" style="color:#cbd5e1">Impressum</a> &bull; <a href="./datenschutz.html" style="color:#cbd5e1">Datenschutz</a></footer>
+<script>
+document.getElementById("formLoan").onsubmit=async e=>{e.preventDefault();const r=await fetch("./ausleihe_api.php?action=request_loan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({category:lCat.value,name:lName.value,klasse:lKlasse.value,note:lNote.value})});const d=await r.json();msgLoan.style.color=d.ok?"#166534":"#dc2626";msgLoan.textContent=d.message;if(d.ok)e.target.reset();};
+document.getElementById("formDmg").onsubmit=async e=>{e.preventDefault();const r=await fetch("./ausleihe_api.php?action=report_damage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({role:dRole.value,name:dName.value,klasse:dKlasse.value,item:dItem.value,desc:dDesc.value})});const d=await r.json();msgDmg.style.color=d.ok?"#166534":"#dc2626";msgDmg.textContent=d.message;if(d.ok)e.target.reset();};
+</script></body></html>
