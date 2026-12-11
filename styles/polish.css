@@ -53,3 +53,4 @@ box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03) !important;
 margin-top: 28px !important;
 margin-bottom: 36px !important;
 }
+.ganzüben-bild, header .container, .top-bar .container { padding-left: 36px !important; padding-right: 36px !important; max-width: 1440px !important; margin: 0 auto !important; } .container, .konzept-section, .info-split-section, #downloads, .slider-container { max-width: 1360px !important; width: 90% !important; margin-left: auto !important; margin-right: auto !important; }
