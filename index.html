@@ -1025,20 +1025,18 @@ Tel: 05492 - 981215 | E-Mail: dbs-steinfeld@t-online.de | Ziegelstraße 12, 4943
         </div>
       </div>
 
-      <div style="display:flex; gap:10px;">
-        <div class="dbs-form-group" style="flex:2;">
-          <label>Name & Telefon (Rückruf) *</label>
-          <input type="text" name="name" required placeholder="Name Elternteil, Tel.-Nr.">
-        </div>
-        <div class="dbs-form-group" style="flex:1;">
-          <label style="color:#dc2626;">Eltern-PIN *</label>
-          <input type="password" name="security_pin" autocomplete="new-password" maxlength="6" required placeholder="****" style="text-align:center; border-color:#dc2626;">
-        </div>
+      <div class="dbs-form-group">
+        <label>Name & Telefon (Rückruf) *</label>
+        <input type="text" name="name" required placeholder="z.B. Frau Müller, 0170-1234567">
+      </div>
+      <div class="dbs-form-group">
+        <label>E-Mail-Adresse der Eltern (für Bestätigungslink) *</label>
+        <input type="email" name="email" required placeholder="eltern@beispiel.de">
       </div>
 
       <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:8px 10px; margin-bottom:12px;">
         <p style="font-size:11.5px; color:#92400e; margin:0; line-height:1.4;">
-          <i class="fas fa-shield-alt"></i> <strong>Sicherheitshinweis:</strong> Missbrauch (z. B. durch Schüler/innen) wird mit IP-Adresse & Zeitstempel protokolliert und schulordnungsrechtlich geahndet.
+          <i class="fas fa-shield-alt"></i> <strong>Sicherheitshinweis:</strong> Zur Sicherheit erhalten Sie nach dem Absenden einen Bestätigungslink per E-Mail (Double Opt-In). Missbrauch wird protokolliert.
         </p>
       </div>
 

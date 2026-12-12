@@ -413,7 +413,44 @@ for($k=0;$k<3;$k++){ if(!isset($st_data[$k])) $st_data[$k]=$st_defaults[$k]; }
 <?php endif; ?>
 
 <?php if($can_kk): ?>
-<div class="card"><h3>Digitaler Kummerkasten (Eingegangene Nachrichten)</h3><?php $kk_f = __DIR__ . "/../data/kummerkasten.json"; $kk_list = file_exists($kk_f) ? (json_decode(file_get_contents($kk_f), true) ?: []) : []; if(empty($kk_list)): ?><p style="color:#64748b;font-size:13px">Noch keine Nachrichten vorhanden.</p><?php else: foreach($kk_list as $ki=>$km): ?><div class="row" style="flex-direction:column;align-items:flex-start"><div style="display:flex;justify-content:space-between;width:100%"><strong><?= htmlspecialchars($km['date']??'') ?> – <?= htmlspecialchars($km['topic']??'Nachricht') ?></strong><?php if($is_admin): ?><form method="post" style="margin:0"><input type="hidden" name="kk_idx" value="<?= (int)$ki ?>"><button name="del_kk" class="del">Löschen</button></form><?php endif; ?></div><p style="margin:6px 0 0;font-size:13px"><?= nl2br(htmlspecialchars($km['text']??'')) ?></p></div><?php endforeach; endif; ?></div>
+<div class="card"><h3>Digitaler Kummerkasten (Eingegangene Nachrichten)</h3><?php $kk_f = __DIR__ . "/../data/kummerkasten.json"; $kk_list = file_exists($kk_f) ? (json_decode(file_get_contents($kk_f), true) ?: []) : []; if(empty($kk_list)): ?><p style="color:#64748b;font-size:13px">Noch keine Nachrichten vorhanden.</p>
+<?php if($is_admin): ?>
+<?php
+$pin_cfg_file = __DIR__ . '/../config_pins.php';
+$pin_cfg = file_exists($pin_cfg_file) ? require $pin_cfg_file : ['kollegium_pin'=>'7391', 'sekretariat_mail'=>'dbs-steinfeld@t-online.de', 'schulleitung_mail'=>'schulleitung@dbs-steinfeld.de'];
+$pin_saved_msg = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_kollegium_pin'])) {
+    $new_kp = preg_replace('/[^0-9]/', '', $_POST['kollegium_pin'] ?? '');
+    if (strlen($new_kp) >= 4) {
+        $php_out = "<?php
+return [
+"
+                 . "    'kollegium_pin' => '" . addslashes($new_kp) . "',
+"
+                 . "    'sekretariat_mail' => '" . addslashes($pin_cfg['sekretariat_mail']) . "',
+"
+                 . "    'schulleitung_mail' => '" . addslashes($pin_cfg['schulleitung_mail']) . "'
+"
+                 . "];
+";
+        if (@file_put_contents($pin_cfg_file, $php_out) !== false) {
+            $pin_cfg['kollegium_pin'] = $new_kp;
+            $pin_saved_msg = 'Kollegiums-PIN wurde erfolgreich gespeichert.';
+        }
+    }
+}
+?>
+<hr style="margin:20px 0; border:none; border-top:1px solid #e2e8f0;">
+<h3>Kollegiums-PIN (Krankmeldung)</h3>
+<?php if($pin_saved_msg !== ''): ?>
+  <p style="color:#16a34a; font-weight:600; font-size:13px;"><?= htmlspecialchars($pin_saved_msg) ?></p>
+<?php endif; ?>
+<form method="post">
+  <label>Aktueller Kollegiums-PIN (4–6 Ziffern)</label>
+  <input type="text" name="kollegium_pin" maxlength="6" pattern="[0-9]{4,6}" value="<?= htmlspecialchars($pin_cfg['kollegium_pin']) ?>" required>
+  <button type="submit" name="save_kollegium_pin" class="btn">PIN speichern</button>
+</form>
+<?php endif; ?><?php else: foreach($kk_list as $ki=>$km): ?><div class="row" style="flex-direction:column;align-items:flex-start"><div style="display:flex;justify-content:space-between;width:100%"><strong><?= htmlspecialchars($km['date']??'') ?> – <?= htmlspecialchars($km['topic']??'Nachricht') ?></strong><?php if($is_admin): ?><form method="post" style="margin:0"><input type="hidden" name="kk_idx" value="<?= (int)$ki ?>"><button name="del_kk" class="del">Löschen</button></form><?php endif; ?></div><p style="margin:6px 0 0;font-size:13px"><?= nl2br(htmlspecialchars($km['text']??'')) ?></p></div><?php endforeach; endif; ?></div>
 <?php endif; ?>
 
 </div></body></html>
