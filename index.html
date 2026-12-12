@@ -995,72 +995,76 @@ Tel: 05492 - 981215 | E-Mail: dbs-steinfeld@t-online.de | Ziegelstraße 12, 4943
     </div>
 
    <!-- بخش 1: هدایت والدین به  -->
-<div id="krankmeldung-form" style="text-align: center; padding: 15px 10px;">
-<div style="background: #f0f7ff; border: 1px solid #cce3ff; border-radius: 10px; padding: 18px; margin-bottom: 14px;">
-<i class="fas fa-envelope-open-text" style="font-size: 28px; color: #005a9c; margin-bottom: 10px;"></i>
-<h3 style="margin: 0 0 8px 0; color: #005a9c; font-size: 16px;">Krankmeldung per E-Mail</h3>
-<p style="font-size: 13.5px; color: #334155; line-height: 1.5; margin: 0;">
-Bitte melden Sie Ihr Kind bequem per E-Mail über unser vorbereitetes Formular krank.
-</p>
-</div>
+<div id="krankmeldung-form">
+    <form action="./send_form.php" method="POST">
+      <input type="hidden" name="subject" value="Krankmeldung Schüler/in">
+      <input type="hidden" name="form_role" value="eltern">
+      <div style="display:none;"><input type="text" name="website_url" tabindex="-1" autocomplete="off"></div>
 
-<div style="background: #fff8eb; border: 1px solid #fde68a; border-radius: 8px; padding: 10px; margin-bottom: 14px;">
-<p style="font-size: 12.5px; color: #92400e; margin: 0; line-height: 1.4;">
-<i class="fas fa-shield-alt"></i> <strong>Wichtiger Hinweis:</strong> Bitte senden Sie die E-Mail ausschließlich von Ihrer bei uns hinterlegten Eltern-E-Mail-Adresse.
-</p>
-</div>
-
-<p style="font-size: 13px; color: #475569; margin-bottom: 16px;">
-Bitte melden Sie Ihr Kind dort bis spätestens <strong>07:45 Uhr</strong> krank. 
-</p>
-
-
-    <button type="button" onclick="selectKrankType('schueler')" class="dbs-submit-btn" style="width: 100%; border: none; cursor: pointer;">
-<i class="fas fa-paper-plane"></i> E-Mail-Vorlage öffnen
-</button>
-
-<!-- دکمه جدید تماس تلفنی مستقیم (بین خط ۹۳۸ و ۹۳۹ اضافه شود) -->
-<button type="button" onclick="window.location.href='tel:+495492981215'" class="dbs-submit-btn" style="width: 100%; border: none; cursor: pointer; background-color: #10b981; margin-top: 10px;">
-<i class="fas fa-phone-alt"></i> Direkt anrufen (05492 - 981215)
-</button>
-</div>
-
-</div>
-
-<!-- بخش قفل رمز عبور ویژه همکاران -->
-
-
-      <!-- بخش قفل رمز عبور ویژه همکاران -->
-    <div id="kollegium-lock-box" style="display: none; text-align: center; padding: 10px 0;"> 
-      <p style="font-size: 13px; color: #475569; margin-bottom: 12px;">
-        <i class="fas fa-lock" style="color: #f59e0b;"></i> Geschützter Bereich: Bitte geben Sie den Zugangscode für das Kollegium ein.
-      </p>
       <div class="dbs-form-group">
-        <input type="password" id="kollegium-pass-input" onkeyup="if(event.key==='Enter') checkKollegiumPassword()" placeholder="Zugangscode eingeben..." style="text-align: center;">
+        <label>Vor- und Nachname des Kindes *</label>
+        <input type="text" name="kind_name" required placeholder="Name des Kindes">
       </div>
-      <button type="button" class="dbs-submit-btn" onclick="checkKollegiumPassword()">Freischalten</button>
-      <div id="kollegium-pass-error" style="color: #dc2626; font-size: 13px; font-weight: 600; margin-top: 8px; display: none;">
-        ❌ Falscher Code! Bitte versuchen Sie es erneut.
+
+      <div style="display:flex; gap:10px;">
+        <div class="dbs-form-group" style="flex:1;">
+          <label>Klasse *</label>
+          <select name="klasse" required style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px;">
+            <option value="">Bitte wählen...</option>
+            <option value="5a">5a</option><option value="5b">5b</option>
+            <option value="6a">6a</option><option value="6b">6b</option>
+            <option value="7a">7a</option><option value="7b">7b</option>
+            <option value="8a">8a</option><option value="8b">8b</option>
+            <option value="9a">9a</option><option value="9b">9b</option>
+            <option value="10a">10a</option><option value="10b">10b</option>
+          </select>
+        </div>
+        <div class="dbs-form-group" style="flex:1;">
+          <label>Datum / Zeitraum *</label>
+          <input type="text" name="zeitraum" class="auto-heute-datum" required placeholder="z.B. Heute">
+        </div>
       </div>
+
+      <div style="display:flex; gap:10px;">
+        <div class="dbs-form-group" style="flex:2;">
+          <label>Name & Telefon (Rückruf) *</label>
+          <input type="text" name="name" required placeholder="Name Elternteil, Tel.-Nr.">
+        </div>
+        <div class="dbs-form-group" style="flex:1;">
+          <label style="color:#dc2626;">Eltern-PIN *</label>
+          <input type="password" name="security_pin" autocomplete="new-password" maxlength="6" required placeholder="****" style="text-align:center; border-color:#dc2626;">
+        </div>
+      </div>
+
+      <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:8px 10px; margin-bottom:12px;">
+        <p style="font-size:11.5px; color:#92400e; margin:0; line-height:1.4;">
+          <i class="fas fa-shield-alt"></i> <strong>Sicherheitshinweis:</strong> Missbrauch (z. B. durch Schüler/innen) wird mit IP-Adresse & Zeitstempel protokolliert und schulordnungsrechtlich geahndet.
+        </p>
+      </div>
+
+      <button type="submit" class="dbs-submit-btn">Krankmeldung sicher absenden</button>
+    </form>
     </div>
 
-    <!-- فرم ۲: همکاران -->
-    <form id="krankmeldung-kollegium-form" action="./send_form.php" method="POST" style="display: none;">
-      <input type="hidden" name="subject" value="Krankmeldung Kollegium - DBS Steinfeld">
-      <input type="hidden" name="redirect" value="./danke.html">
+    <form id="krankmeldung-kollegium-form" action="./send_form.php" method="POST" style="display:none;">
+      <input type="hidden" name="subject" value="Krankmeldung Kollegium">
+      <input type="hidden" name="form_role" value="kollegium">
+      <div style="display:none;"><input type="text" name="website_url" tabindex="-1" autocomplete="off"></div>
 
-      <p style="font-size:13px; color:#475569; margin-bottom:14px;">
-        Interne Krankmeldung für Lehrkräfte und Mitarbeiter an die Schulleitung / das Sekretariat.
-      </p>
-
-      <div class="dbs-form-group"> 
+      <div class="dbs-form-group">
         <label>Name der Lehrkraft / Mitarbeiter *</label>
         <input type="text" name="kollegium_name" required placeholder="Vor- und Nachname">
       </div>
 
-      <div class="dbs-form-group">
-        <label>Datum / Voraussichtliche Dauer *</label>
-        <input type="text" name="zeitraum" class="auto-heute-datum" required placeholder="z.B. Heute oder bis Freitag">
+      <div style="display:flex; gap:10px;">
+        <div class="dbs-form-group" style="flex:2;">
+          <label>Datum / Voraussichtliche Dauer *</label>
+          <input type="text" name="zeitraum" class="auto-heute-datum" required placeholder="z.B. Heute oder bis Freitag">
+        </div>
+        <div class="dbs-form-group" style="flex:1;">
+          <label style="color:#d97706;">Kollegiums-PIN *</label>
+          <input type="password" name="security_pin" autocomplete="new-password" maxlength="6" required placeholder="****" style="text-align:center; border-color:#d97706;">
+        </div>
       </div>
 
       <div class="dbs-form-group">
@@ -1069,12 +1073,6 @@ Bitte melden Sie Ihr Kind dort bis spätestens <strong>07:45 Uhr</strong> krank.
       </div>
 
       <button type="submit" class="dbs-submit-btn">Krankmeldung absenden</button>
-
-      <div style="text-align: right; margin-top: 10px;">
-        <button type="button" onclick="lockKollegiumForm()" style="background: none; border: none; color: #64748b; font-size: 12px; cursor: pointer; text-decoration: underline;">
-          <i class="fas fa-lock"></i> Bereich wieder sperren
-        </button>
-      </div>
     </form>
   </div>
 </div>

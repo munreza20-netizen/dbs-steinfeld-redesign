@@ -26,6 +26,50 @@ if (empty($_SESSION['dbs_logged_in'])) {
 <style>body{font-family:system-ui,sans-serif;background:#f1f5f9;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}.box{background:#fff;padding:32px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.1);width:100%;max-width:360px;border-top:5px solid #1565c0}input{width:100%;padding:10px;margin:8px 0 16px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box}button{width:100%;padding:11px;background:#1565c0;color:#fff;border:none;border-radius:6px;font-weight:600;cursor:pointer}.err{color:#dc2626;font-size:14px;margin-bottom:12px}</style>
 </head><body><div class="box"><h2 style="margin-top:0">DBS Steinfeld – Verwaltung</h2><?php if($error): ?><div class="err"><?= htmlspecialchars($error) ?></div><?php endif; ?>
 <form method="post"><label>Benutzername</label><input type="text" name="username" required autofocus><label>Passwort</label><input type="password" name="password" required><button type="submit" name="login">Anmelden</button></form>
+<?php if($is_admin): ?>
+<?php
+$pin_cfg_file = __DIR__ . '/../config_pins.php';
+$pin_cfg = file_exists($pin_cfg_file) ? require $pin_cfg_file : ['eltern_pin'=>'4829', 'kollegium_pin'=>'7391', 'sekretariat_mail'=>'dbs-steinfeld@t-online.de', 'schulleitung_mail'=>'schulleitung@dbs-steinfeld.de'];
+$pin_saved_msg = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_security_pins'])) {
+    $new_ep = preg_replace('/[^0-9]/', '', $_POST['eltern_pin'] ?? '');
+    $new_kp = preg_replace('/[^0-9]/', '', $_POST['kollegium_pin'] ?? '');
+    if (strlen($new_ep) >= 4 && strlen($new_kp) >= 4) {
+        $php_out = "<?php
+return [
+"
+                 . "    'eltern_pin' => '" . addslashes($new_ep) . "',
+"
+                 . "    'kollegium_pin' => '" . addslashes($new_kp) . "',
+"
+                 . "    'sekretariat_mail' => '" . addslashes($pin_cfg['sekretariat_mail']) . "',
+"
+                 . "    'schulleitung_mail' => '" . addslashes($pin_cfg['schulleitung_mail']) . "'
+"
+                 . "];
+";
+        if (@file_put_contents($pin_cfg_file, $php_out) !== false) {
+            $pin_cfg['eltern_pin'] = $new_ep;
+            $pin_cfg['kollegium_pin'] = $new_kp;
+            $pin_saved_msg = 'Sicherheits-PINs erfolgreich aktualisiert.';
+        }
+    }
+}
+?>
+<div class="card">
+  <h3>Sicherheits-PINs (Krankmeldung)</h3>
+  <?php if($pin_saved_msg !== ''): ?>
+    <p style="color:#16a34a; font-weight:600; font-size:13px;"><?= htmlspecialchars($pin_saved_msg) ?></p>
+  <?php endif; ?>
+  <form method="post">
+    <label>Eltern-PIN (4–6 Ziffern)</label>
+    <input type="text" name="eltern_pin" maxlength="6" pattern="[0-9]{4,6}" value="<?= htmlspecialchars($pin_cfg['eltern_pin']) ?>" required>
+    <label>Kollegiums-PIN (4–6 Ziffern)</label>
+    <input type="text" name="kollegium_pin" maxlength="6" pattern="[0-9]{4,6}" value="<?= htmlspecialchars($pin_cfg['kollegium_pin']) ?>" required>
+    <button type="submit" name="save_security_pins" class="btn">PINs speichern</button>
+  </form>
+</div>
+<?php endif; ?>
 </div></body></html>
 <?php exit; }
 if(isset($_GET["quick_restore"])&&!empty($_SESSION["dbs_logged_in"])&&in_array($_SESSION["dbs_role"]??"",["admin","editor","news"])){ $r_idx=(int)$_GET["quick_restore"]; $af=__DIR__ . "/../data/archiv.json"; $ad=file_exists($af)?(json_decode(file_get_contents($af),true)?:["archiv"=>[]]):["archiv"=>[]]; if(isset($ad["archiv"][$r_idx])){ $item=$ad["archiv"][$r_idx]; $art="\n<article class=\"news-card\"><div class=\"news-date\">".htmlspecialchars($item["date"]??date("d.m.Y"))."</div><h3>".htmlspecialchars($item["title"]??"")."</h3><p>".htmlspecialchars($item["content"]??($item["summary"]??""))."</p><a href=\"#\" class=\"news-link\">Weiterlesen →</a></article>\n"; $idx_html=file_get_contents(__DIR__ . "/../index.html"); $np=strpos($idx_html,"id=\"news-grid-container\">"); if($np!==false){ file_put_contents(__DIR__ . "/../index.html",substr_replace($idx_html,$art,$np+25,0)); array_splice($ad["archiv"],$r_idx,1); file_put_contents($af,json_encode($ad,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)); } } header("Location: /archiv.html"); exit; }

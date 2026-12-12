@@ -1,3 +1,4 @@
 admin/
 *.php
 *.json
+config_pins.php
