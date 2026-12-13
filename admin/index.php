@@ -221,7 +221,7 @@ $msg = "Archiv-Eintrag '$removed_a' gelöscht.";
 }
 }
 if ($is_admin && isset($_POST['add_teacher'])) {
-$name = trim($_POST['name']); $subj = trim($_POST['subjects']); $role_t = trim($_POST['role']); $room = trim($_POST['room']); $email = trim($_POST['email']); $cat = $_POST['category'];
+$name = trim($_POST['name']); $subj = trim($_POST['subjects']); $role_t = trim($_POST['role']); $room = trim($_POST['room']); $phone = trim($_POST['phone'] ?? ''); $email = trim($_POST['email']); $cat = $_POST['category'];
 $p = explode(' ', $name); $ini = strtoupper(substr($p[0],0,1).(isset($p[1])?substr(end($p),0,1):''));
 $av = "".$av.""; if(isset($_FILES["t_file"]) && $_FILES["t_file"]["error"]===0){ $ext=strtolower(pathinfo($_FILES["t_file"]["name"],PATHINFO_EXTENSION)); if(in_array($ext,["jpg","jpeg","png","webp"])){ $fn="teacher_".time().".".$ext; if(move_uploaded_file($_FILES["t_file"]["tmp_name"],__DIR__ . "/../imag/".$fn)){ $av="<div class=\"avatar-circle\" style=\"overflow:hidden;padding:0;\"><img src=\"imag/".$fn."\" style=\"width:100%;height:100%;object-fit:cover;\"></div>"; } } } $card = "\n<div class=\"teacher-card\" data-category=\"".htmlspecialchars($cat)."\"><div class=\"avatar-circle\" style=\"background:#e0f2fe;color:#0369a1;\">".htmlspecialchars($ini)."</div><div class=\"teacher-info\"><h3>".htmlspecialchars($name)."</h3>";
 if ($subj) $card .= "<p class=\"teacher-subjects\"><strong>Fächer:</strong> ".htmlspecialchars($subj)."</p>";
@@ -235,7 +235,59 @@ if ($pos !== false) { file_put_contents($k_file, substr_replace($h, $card, $pos 
 }
 if ($is_admin && isset($_POST["upd_photo"]) && isset($_FILES["u_file"]) && $_FILES["u_file"]["error"]===0) { $dn=$_POST["upd_name"]; $ext=strtolower(pathinfo($_FILES["u_file"]["name"],PATHINFO_EXTENSION)); if(in_array($ext,["jpg","jpeg","png","webp"])){ $fn="teacher_".time()."_".rand(10,99).".".$ext; if(move_uploaded_file($_FILES["u_file"]["tmp_name"],__DIR__ . "/../imag/".$fn)){ $h=file_get_contents($k_file); $nav="<div class=\"avatar-circle\" style=\"overflow:hidden;padding:0;\"><img src=\"imag/".$fn."\" style=\"width:100%;height:100%;object-fit:cover;\"></div>"; $nh=preg_replace("/(<div class=\"teacher-card[^\"]*\"[^>]*>\s*)<div class=\"avatar-circle\"[^>]*>.*?<\/div>(\s*<div class=\"teacher-info\">\s*<h3>".preg_quote(trim($dn),"/")."<\/h3>)/s","$1".$nav."$2",$h,1,$c); if($c>0){ file_put_contents($k_file,$nh); } $jf=__DIR__ . "/../data/kollegium.json"; if(file_exists($jf)){ $jd=json_decode(file_get_contents($jf),true); if(is_array($jd)){ if(isset($jd["members"])){ foreach($jd["members"] as &$m){ if(isset($m["name"]) && trim($m["name"])===trim($dn)){ $m["image"]="imag/".$fn; } } } foreach($jd as &$m){ if(isset($m["name"]) && trim($m["name"])===trim($dn)){ $m["image"]="imag/".$fn; } } file_put_contents($jf,json_encode($jd,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)); } } $msg="Foto aktualisiert."; } } }
 if ($is_admin && isset($_POST["del_kk"])) { $kf=__DIR__ . "/../data/kummerkasten.json"; if(file_exists($kf)){ $kl=array_values(array_filter(json_decode(file_get_contents($kf),true)?:[], fn($x)=>$x["id"]!==$_POST["del_kk"])); file_put_contents($kf,json_encode($kl,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)); $msg="Nachricht gelöscht."; } }
+if ($is_admin && isset($_POST['edit_teacher'])) {
+    $on = trim($_POST['orig_name'] ?? ''); $nm = trim($_POST['name'] ?? '');
+    $sb = trim($_POST['subjects'] ?? ''); $rl = trim($_POST['role'] ?? '');
+    $rm = trim($_POST['room'] ?? ''); $ph = trim($_POST['phone'] ?? '');
+    $em = trim($_POST['email'] ?? ''); $ct = $_POST['category'] ?? 'lehrkraefte';
+    $sl = ($ct === 'schulleitung') ? 'Funktion' : 'Fächer';
+    if ($on !== '' && $nm !== '') {
+        $h = file_get_contents($k_file);
+        $pt = '/<div class="teacher-card"[^>]*>.*?<h3>' . preg_quote($on, '/') . '<\/h3>.*?<\/div>\s*<\/div>/s';
+        if (preg_match($pt, $h, $m)) {
+            $w = explode(' ', $nm); $ini = strtoupper(substr($w[0],0,1).(isset($w[1])?substr(end($w),0,1):''));
+            preg_match('/<div class="avatar-circle"[^>]*>.*?<\/div>/s', $m[0], $am);
+            $av = (!empty($am[0]) && strpos($am[0], '<img') !== false) ? $am[0] : '<div class="avatar-circle" style="background:#e0f2fe;color:#0369a1;">'.htmlspecialchars($ini).'</div>';
+            $nc = '<div class="teacher-card" data-category="'.htmlspecialchars($ct).'">'.$av.'<div class="teacher-info"><h3>'.htmlspecialchars($nm).'</h3>';
+            if ($sb) $nc .= '<p class="teacher-subjects"><strong>'.$sl.':</strong> '.htmlspecialchars($sb).'</p>';
+            if ($rl) $nc .= '<span class="teacher-role">'.htmlspecialchars($rl).'</span>';
+            $nc .= '<div class="contact-links">';
+            if ($rm) $nc .= '<span class="contact-link-item" style="color:#334155;text-decoration:none;cursor:default;"><i class="fas fa-door-open"></i> '.htmlspecialchars($rm).'</span>';
+            if ($ph) $nc .= '<a href="tel:'.htmlspecialchars(preg_replace('/[^0-9+]/','',$ph)).'" class="contact-link-item"><i class="fas fa-phone"></i> '.htmlspecialchars($ph).'</a>';
+            if ($em) $nc .= '<a href="mailto:'.htmlspecialchars($em).'" class="contact-link-item"><i class="fas fa-envelope"></i> '.htmlspecialchars($em).'</a>';
+            $nc .= '</div></div></div>';
+            $nh = preg_replace($pt, $nc, $h, 1, $cnt);
+            if ($cnt > 0) file_put_contents($k_file, $nh);
+        }
+        $jf = __DIR__ . '/../data/kollegium.json';
+        if (file_exists($jf)) {
+            $jd = json_decode(file_get_contents($jf), true);
+            if (isset($jd['members'])) {
+                $fnd = false;
+                foreach ($jd['members'] as &$x) {
+                    if (trim($x['name'] ?? '') === $on) {
+                        $w = explode(' ', $nm);
+                        $x['name']=$nm; $x['initials']=strtoupper(substr($w[0],0,1).(isset($w[1])?substr(end($w),0,1):''));
+                        $x['category']=$ct; $x['subjects_label']=$sl; $x['subjects']=$sb; $x['role']=$rl; $x['room']=$rm; $x['phone']=$ph; $x['email']=$em;
+                        $fnd = true; break;
+                    }
+                } unset($x);
+                file_put_contents($jf, json_encode($jd, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+            }
+        }
+        $msg = "Daten für '$nm' wurden aktualisiert.";
+    }
+}
 if ($is_admin && isset($_POST['delete_teacher'])) {
+    $dn_j = trim($_POST['del_name'] ?? '');
+    $jf_d = __DIR__ . '/../data/kollegium.json';
+    if ($dn_j !== '' && file_exists($jf_d)) {
+        $jd_d = json_decode(file_get_contents($jf_d), true);
+        if (isset($jd_d['members'])) {
+            $jd_d['members'] = array_values(array_filter($jd_d['members'], function($m) use ($dn_j) { return trim($m['name'] ?? '') !== $dn_j; }));
+            file_put_contents($jf_d, json_encode($jd_d, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+        }
+    }
 $dn = $_POST['del_name']; $h = file_get_contents($k_file);
 $nh = preg_replace('/<div class="teacher-card"[^>]*>.*?<h3>'.preg_quote($dn, '/').'<\/h3>.*?<\/div>\s*<\/div>\s*<\/div>/s', '', $h, 1, $c);
 if ($c > 0) { file_put_contents($k_file, $nh); $msg = "Eintrag '$dn' entfernt."; }
@@ -319,7 +371,15 @@ $du = $_POST['target_user'];
 $ac = 0; foreach ($users as $u) { if (($u['role'] ?? 'admin') === 'admin') $ac++; } if ($du === $_SESSION['dbs_logged_in']) { $msg = 'Fehler: Eigener Account kann nicht geloescht werden.'; } elseif (isset($users[$du]) && (($users[$du]['role'] ?? 'admin') === 'admin') && $ac <= 1) { $msg = 'Fehler: Letzter Admin kann nicht geloescht werden.'; } elseif (isset($users[$du])) { unset($users[$du]); file_put_contents($u_file, json_encode($users, JSON_PRETTY_PRINT)); $msg = "Benutzer '$du' entfernt."; }
 }
 
-preg_match_all('/<h3>(.*?)<\/h3>/', file_get_contents($k_file), $m); $teachers = $m[1] ?? [];
+preg_match_all('/<h3>([^<$]+)<\/h3>/', file_get_contents($k_file), $m); $teachers = array_map('trim', $m[1] ?? []);
+$jf_init = __DIR__ . '/../data/kollegium.json';
+if (file_exists($jf_init)) {
+    $jd_init = json_decode(file_get_contents($jf_init), true);
+    foreach (($jd_init['members'] ?? []) as $jm) {
+        $jn = trim($jm['name'] ?? '');
+        if ($jn !== '' && !in_array($jn, $teachers)) $teachers[] = $jn;
+    }
+}
 preg_match_all('/<article class="news-card">.*?<h3>(.*?)<\/h3>/s', file_get_contents($i_file), $nm); $news_list = $nm[1] ?? [];
 $pdf_files = is_dir($dl_dir) ? array_values(array_filter(scandir($dl_dir), function($f) use ($dl_dir) { return is_file($dl_dir . $f) && strtolower(pathinfo($f, PATHINFO_EXTENSION)) === 'pdf'; })) : [];
 ?>
@@ -363,7 +423,7 @@ input[type="text"],input[type="email"],input[type="password"],input[type="file"]
 <?php endif; ?>
 <div class="grid">
 <?php if($is_news): ?><?php if($is_news): ?><div class="card"><h3>Aktuelles: Neue Meldung</h3><form method="post"><label>Datum *</label><input type="text" name="news_date" value="<?= date('d.m.Y') ?>" required><label>Überschrift *</label><input type="text" name="news_title" required><label>Text *</label><textarea name="news_text" rows="3" required></textarea><button name="add_news" class="btn">Veröffentlichen</button></form>
-<h4 style="margin:18px 0 8px">Aktuelle Meldungen (<?= count($news_list) ?>)</h4><?php foreach($news_list as $n): ?><div class="row"><span><?= htmlspecialchars($n) ?></span><form method="post" style="margin:0"><input type="hidden" name="del_news_title" value="<?= htmlspecialchars($n) ?>"><select name="arch_cat" style="padding:3px 4px;font-size:11px;border:1px solid #cbd5e1;border-radius:4px;margin-right:4px;width:auto;display:inline-block"><option value="Schulleben">Schulleben</option><option value="Projekte">Projekte</option><option value="Ausflüge">Ausflüge</option><option value="Infoabende">Infoabende</option></select><button name="arch_news" value="<?= htmlspecialchars($n) ?>" style="background:#475569;color:#fff;border:none;border-radius:4px;padding:4px 8px;font-size:12px;margin-right:4px;cursor:pointer">Archivieren</button><button name="delete_news" class="del" onclick="return confirm('Wirklich unwiderruflich löschen?');">Löschen</button></form></div><?php endforeach; ?></div>
+<h4 style="margin:18px 0 8px">Aktuelle Meldungen (<?= count($news_list) ?>)</h4><?php foreach($news_list as $n): ?><div class="row"><span><?= htmlspecialchars($n) ?></span><form method="post" style="margin:0"><input type="hidden" name="del_news_title" value="<?= htmlspecialchars($n) ?>"><select name="arch_cat" style="padding:3px 4px;font-size:11px;border:1px solid #cbd5e1;border-radius:4px;margin-right:4px;width:auto;display:inline-block"><option value="Schulleben">Schulleben</option><option value="Projekte">Projekte</option><option value="Ausflüge">Ausflüge</option><option value="Infoabende">Infoabende</option></select><button name="arch_news" value="<?= htmlspecialchars($n) ?>" style="background:#475569;color:#fff;border:none;border-radius:4px;padding:4px 8px;font-size:12px;margin-right:4px;cursor:pointer">Archivieren</button><button name="delete_news" class="del" onclick="return confirm('Wirklich unwiderruflich löschen?');">Löschen</button></form></div><?php endforeach; ?><div id="kollegium-empty" style="display:none;padding:12px 4px;color:#64748b;font-size:13px;text-align:center">Kein Eintrag gefunden</div></div>
 <?php endif; ?>
 <?php if(($is_news || $is_admin || ($role === 'editor'))): $dls=file_exists(__DIR__ . "/../data/downloads.json")?(json_decode(file_get_contents(__DIR__ . "/../data/downloads.json"),true)?:[]):[]; ?><div class="card"><h2>📁 Downloadbereich & Formulare</h2><form method="post" enctype="multipart/form-data"><label>Titel *</label><input type="text" name="dl_title" required><label>Kategorie</label><select name="dl_cat"><option value="elternbriefe">Elternbriefe</option><option value="allgemein">Allgemeines & Formulare</option><option value="it_bus">IT & Schülerbeförderung</option><option value="mensa_buch">Mensa & Schulbücher</option></select><label>Jahrgang</label><select name="dl_jg"><option value="all">Alle Jahrgänge</option><option value="5">Jahrgang 5</option><option value="6-8">Jahrgänge 6–8</option><option value="9-10">Jahrgänge 9–10</option></select><label>Datei (PDF, DOCX, Bild) *</label><input type="file" name="dl_file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" required><button name="add_dl">Hochladen</button></form><hr style="margin:12px 0"><form method="post"><?php foreach($dls as $d): ?><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #eee;font-size:13px"><span><?=htmlspecialchars($d["title"])?> (<?=htmlspecialchars($d["cat"])?>)</span><button name="del_dl" value="<?=htmlspecialchars($d["id"])?>" style="background:#dc2626;padding:3px 8px;font-size:11px">Löschen</button></div><?php endforeach; ?></form></div><?php endif; ?>
 
@@ -399,8 +459,54 @@ for($k=0;$k<3;$k++){ if(!isset($st_data[$k])) $st_data[$k]=$st_defaults[$k]; }
 <?php endif; ?>
 
 <?php if($is_admin): ?>
-<div class="card"><h3>Kollegium</h3><form method="post" enctype="multipart/form-data"><label>Name *</label><input type="text" name="name" required><label>Fächer</label><input type="text" name="subjects"><label>Rolle</label><input type="text" name="role"><label>Raum</label><input type="text" name="room"><label>E-Mail</label><input type="email" name="email"><label>Kategorie</label><select name="category"><option value="lehrkraefte">Lehrkräfte</option><option value="schulleitung">Schulleitung</option><option value="sozialarbeit">Schulsozialarbeit</option><option value="verwaltung">Verwaltung</option></select><label>Foto (optional)</label><input type="file" name="t_file" accept="image/*"><button name="add_teacher" class="btn">Speichern</button></form>
-<h4 style="margin:18px 0 8px">Kollegium (<?= count($teachers) ?>)</h4><div style="max-height:180px;overflow-y:auto"><?php foreach($teachers as $t): ?><div class="row"><span><?= htmlspecialchars($t) ?></span><div style="display:flex;gap:6px;align-items:center"><form method="post" enctype="multipart/form-data" style="margin:0"><input type="hidden" name="upd_name" value="<?= htmlspecialchars($t) ?>"><input type="hidden" name="upd_photo" value="1"><label style="margin:0;padding:4px 8px;background:#e0f2fe;color:#0369a1;border-radius:4px;cursor:pointer;font-size:12px">Foto<input type="file" name="u_file" accept="image/*" style="display:none" onchange="this.form.submit()"></label></form><form method="post" style="margin:0"><input type="hidden" name="del_name" value="<?= htmlspecialchars($t) ?>"><button name="delete_teacher" class="del" onclick="return confirm('Wirklich unwiderruflich löschen?');">Entfernen</button></form></div></div><?php endforeach; ?></div></div>
+<div class="card"><h3>Kollegium</h3><form method="post" enctype="multipart/form-data"><label>Name *</label><input type="text" name="name" required><label>Fächer</label><input type="text" name="subjects"><label>Rolle</label><input type="text" name="role"><label>Raum</label><input type="text" name="room"><label>Telefon (optional)</label><input type="text" name="phone"><label>E-Mail</label><input type="email" name="email"><label>Kategorie</label><select name="category"><option value="lehrkraefte">Lehrkräfte</option><option value="schulleitung">Schulleitung</option><option value="sekretariat">Sekretariat &amp; Verwaltung</option><option value="assistenz">Pädagogische Assistenz</option><option value="it-medien">IT &amp; Medien</option><option value="sozialarbeit">Schulsozialarbeit</option></select><label>Foto (optional)</label><input type="file" name="t_file" accept="image/*"><button name="add_teacher" class="btn">Speichern</button></form>
+<?php $kjp=__DIR__.'/../data/kollegium.json'; $kmm=[]; if(file_exists($kjp)){ $kjd=json_decode(file_get_contents($kjp),true); foreach(($kjd['members']??[]) as $km) if(!empty($km['name'])) $kmm[trim($km['name'])]=$km; } $khr=file_exists($k_file)?file_get_contents($k_file):''; ?>
+<div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px;gap:10px;flex-wrap:wrap"><h4 style="margin:0">Kollegium (<?= count($teachers) ?>)</h4><input type="text" placeholder="Name suchen..." style="width:190px;margin:0;padding:5px 10px;font-size:13px;border:1px solid #cbd5e1;border-radius:6px" oninput="filterKollegium(this.value)"></div>
+<div style="max-height:260px;overflow-y:auto;padding-bottom:80px"><?php foreach($teachers as $idx => $t): $tc=trim($t); $inf=$kmm[$tc]??[];
+if(empty($inf) && $khr !== ''){
+  $pos = strpos($khr, '<h3>'.$tc.'</h3>');
+  if($pos !== false){
+    $before = substr($khr, 0, $pos);
+    $cstart = strrpos($before, '<div class="teacher-card"');
+    $cend = strpos($khr, '</div></div>', $pos);
+    if($cstart !== false && $cend !== false){
+      $card = substr($khr, $cstart, $cend - $cstart + 12);
+      if(preg_match('/data-category="([^"]*)"/', $card, $cm)) $inf['category'] = explode(' ', trim($cm[1]))[0] ?: 'lehrkraefte';
+      if(preg_match('/<p class="teacher-subjects">.*?<\/strong>\s*(.*?)<\/p>/s', $card, $sm)) $inf['subjects'] = trim(strip_tags($sm[1]));
+      if(preg_match('/<span class="teacher-role">(.*?)<\/span>/s', $card, $rm)) $inf['role'] = trim(strip_tags($rm[1]));
+      if(preg_match('/fa-door-open"><\/i>\s*(.*?)<\/span>/s', $card, $rom)) $inf['room'] = trim(strip_tags($rom[1]));
+      if(preg_match('/fa-phone"><\/i>\s*(.*?)<\/a>/s', $card, $phm)) $inf['phone'] = trim(strip_tags($phm[1]));
+      if(preg_match('/mailto:([^"]*)"/s', $card, $emm)) $inf['email'] = trim($emm[1]);
+    }
+  }
+}
+$tp=htmlspecialchars(json_encode(['name'=>$tc,'subjects'=>$inf['subjects']??'','role'=>$inf['role']??'','room'=>$inf['room']??'','phone'=>$inf['phone']??'','email'=>$inf['email']??'','category'=>$inf['category']??'lehrkraefte'],JSON_UNESCAPED_UNICODE),ENT_QUOTES,'UTF-8'); ?>
+<div class="row kollegium-item" data-name="<?= htmlspecialchars(strtolower($tc)) ?>" style="position:relative"><span><?= htmlspecialchars($tc) ?></span><div style="position:relative">
+<button type="button" onclick="toggleKMenu(event,'kmenu-<?= $idx ?>')" style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600">Aktionen &#9662;</button>
+<div id="kmenu-<?= $idx ?>" class="k-dropdown" style="display:none;position:absolute;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,0.12);min-width:155px;z-index:50;overflow:hidden">
+<button type="button" data-teacher="<?= $tp ?>" onclick="openEditTeacher(this)" style="display:block;width:100%;text-align:left;padding:8px 12px;background:none;border:none;border-bottom:1px solid #f1f5f9;cursor:pointer;font-size:13px;color:#0f172a">Bearbeiten</button>
+<form method="post" enctype="multipart/form-data" style="margin:0;border-bottom:1px solid #f1f5f9"><input type="hidden" name="upd_name" value="<?= htmlspecialchars($tc) ?>"><input type="hidden" name="upd_photo" value="1"><label style="display:block;margin:0;padding:8px 12px;cursor:pointer;font-size:13px;color:#0369a1;font-weight:normal">Foto ändern<input type="file" name="u_file" accept="image/*" style="display:none" onchange="this.form.submit()"></label></form>
+<form method="post" style="margin:0"><input type="hidden" name="del_name" value="<?= htmlspecialchars($tc) ?>"><button name="delete_teacher" onclick="return confirm('Wirklich unwiderruflich löschen?');" style="display:block;width:100%;text-align:left;padding:8px 12px;background:none;border:none;cursor:pointer;font-size:13px;color:#dc2626;font-weight:600">Entfernen</button></form>
+</div></div></div><?php endforeach; ?></div>
+<div id="edit-teacher-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.55);z-index:9999;align-items:center;justify-content:center;padding:16px">
+<div style="background:#fff;border-radius:12px;max-width:460px;width:100%;padding:22px;box-shadow:0 20px 40px rgba(0,0,0,0.25);max-height:90vh;overflow-y:auto">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="margin:0;font-size:18px">Eintrag bearbeiten</h3><button type="button" onclick="closeEditTeacher()" style="background:none;border:none;font-size:22px;cursor:pointer;color:#64748b">&times;</button></div>
+<form method="post"><input type="hidden" name="orig_name" id="et-orig-name">
+<label>Name *</label><input type="text" name="name" id="et-name" required>
+<label>Fächer / Funktion</label><input type="text" name="subjects" id="et-subjects">
+<label>Rolle / Position</label><input type="text" name="role" id="et-role">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Raum</label><input type="text" name="room" id="et-room"></div><div><label>Telefon</label><input type="text" name="phone" id="et-phone"></div></div>
+<label>E-Mail</label><input type="email" name="email" id="et-email">
+<label>Kategorie</label><select name="category" id="et-category"><option value="lehrkraefte">Lehrkräfte</option><option value="schulleitung">Schulleitung</option><option value="sekretariat">Sekretariat &amp; Verwaltung</option><option value="assistenz">Pädagogische Assistenz</option><option value="it-medien">IT &amp; Medien</option><option value="sozialarbeit">Schulsozialarbeit</option></select>
+<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px"><button type="button" onclick="closeEditTeacher()" style="background:#e2e8f0;color:#334155;border:none;padding:9px 15px;border-radius:6px;cursor:pointer;font-weight:600">Abbrechen</button><button type="submit" name="edit_teacher" class="btn" style="margin:0">Änderungen speichern</button></div>
+</form></div></div>
+<script>
+function filterKollegium(q){ q=q.toLowerCase().trim(); var v=0; document.querySelectorAll(".kollegium-item").forEach(function(e){ var m=e.dataset.name.indexOf(q)!==-1; e.style.display=m?"flex":"none"; if(m)v++; }); var em=document.getElementById("kollegium-empty"); if(em)em.style.display=v===0?"block":"none"; }
+function toggleKMenu(e,id){ e.stopPropagation(); var t=document.getElementById(id),o=t.style.display==="block"; document.querySelectorAll(".k-dropdown").forEach(function(m){m.style.display="none";}); t.style.display=o?"none":"block"; }
+document.addEventListener("click",function(){ document.querySelectorAll(".k-dropdown").forEach(function(m){m.style.display="none";}); });
+function openEditTeacher(b){ var d=JSON.parse(b.getAttribute("data-teacher")); ["orig-name","name","subjects","role","room","phone","email"].forEach(function(k){ document.getElementById("et-"+k).value=d[k==="orig-name"?"name":k]||""; }); document.getElementById("et-category").value=d.category||"lehrkraefte"; document.querySelectorAll(".k-dropdown").forEach(function(m){m.style.display="none";}); document.getElementById("edit-teacher-modal").style.display="flex"; }
+function closeEditTeacher(){ document.getElementById("edit-teacher-modal").style.display="none"; }
+</script></div>
 
 <div class="card"><h3>Benutzerverwaltung</h3><form method="post"><label>Benutzername</label><input type="text" name="new_user" required><label>Passwort (min. 6 Zeichen)</label><input type="password" name="new_pass" required><label>Berechtigung</label><select name="new_role"><option value="admin">Administrator (Vollzugriff)</option><option value="editor">Verwaltung / Redaktion (Editor)</option><option value="news">Lehrkräfte / Redaktion (Nur News)</option><option value="sozialarbeit">Schulsozialarbeit (Kummerkasten)</option></select><button name="save_user" class="btn">Speichern</button></form>
 <h4 style="margin:18px 0 8px">Benutzer</h4><?php foreach($users as $uname => $ud): ?><div class="row"><strong><?= htmlspecialchars($uname) ?></strong> <small style="color:#64748b">(<?= htmlspecialchars(["admin"=>"Administrator", "editor"=>"Verwaltung / Redaktion", "news"=>"Lehrkräfte / Redaktion", "sozialarbeit"=>"Schulsozialarbeit"][$ud['role'] ?? 'admin'] ?? ($ud['role'] ?? 'admin')) ?>)</small><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><form method="post" style="margin:0;display:flex;gap:4px"><input type="hidden" name="target_user" value="<?= htmlspecialchars($uname) ?>"><input type="password" name="reset_new_pass" placeholder="Neues Passwort" style="width:130px;padding:4px 8px;margin:0;font-size:12px" required minlength="6"><button name="reset_pass" style="background:#0284c7;color:#fff;border:none;padding:5px 9px;border-radius:4px;cursor:pointer;font-size:12px;font-weight:600">Passwort</button></form><?php if(count($users)>1 && $uname !== $_SESSION['dbs_logged_in']): ?><form method="post" style="margin:0"><input type="hidden" name="target_user" value="<?= htmlspecialchars($uname) ?>"><button name="del_user" class="del" onclick="return confirm('Wirklich unwiderruflich löschen?');">Entfernen</button></form><?php endif; ?></div></div><?php endforeach; ?></div>

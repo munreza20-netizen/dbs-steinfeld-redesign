@@ -269,7 +269,7 @@ ${contactHtml}
 </div>
 </div>
 `;
-grid.insertAdjacentHTML('beforeend', cardHtml);
+grid.insertAdjacentHTML(isLeadership ? 'afterbegin' : 'beforeend', cardHtml);
 });
 }
 } catch (error) {
