@@ -7,11 +7,22 @@
 <span style="background:#dbeafe;color:#1e40af;font-size:0.8rem;font-weight:700;padding:4px 10px;border-radius:20px">Ausleihe</span>
 <h2 style="color:#1565c0;margin:12px 0 10px">Leih-iPad oder Schulbücher beantragen</h2>
 <p style="color:#475569;font-size:0.94rem;line-height:1.6">Beantragen Sie hier ein schulisches Leihgerät oder die Aufnahme in die entgeltliche Schulbuchausleihe.</p>
+<div style="background:#eff6ff;border:1px solid #bfdbfe;border-left:4px solid #1565c0;border-radius:10px;padding:15px 18px;margin-bottom:20px">
+<h3 style="margin:0 0 6px 0;color:#1e3a8a;font-size:1rem">📄 Leihverträge &amp; Nutzungsbedingungen</h3>
+<p style="margin:0 0 8px 0;font-size:.9rem;color:#334155">Bitte vorab lesen (unterschriebener Leihvertrag wird im Sekretariat abgegeben):</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;font-size:.85rem">
+<a href="downloads/Leihvertrag_Schueler_iPad.pdf" target="_blank" style="background:#fff;border:1px solid #93c5fd;padding:5px 10px;border-radius:6px;text-decoration:none;color:#1d4ed8;font-weight:600">📥 Schüler-iPad (PDF)</a>
+<a href="downloads/Leihvertrag_Lehrkraefte_iPad.pdf" target="_blank" style="background:#fff;border:1px solid #93c5fd;padding:5px 10px;border-radius:6px;text-decoration:none;color:#1d4ed8;font-weight:600">📥 Lehrkräfte-iPad (PDF)</a>
+<a href="downloads/Bedingungen_Schulbuchausleihe.pdf" target="_blank" style="background:#fff;border:1px solid #93c5fd;padding:5px 10px;border-radius:6px;text-decoration:none;color:#1d4ed8;font-weight:600">📥 Schulbücher (PDF)</a>
+</div>
+</div>
+
 <form id="formLoan" style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
 <select id="lCat" style="padding:11px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.95rem;background:#fff"><option value="Schüler-Leih-iPad">Schüler-Leih-iPad (inkl. Hülle &amp; Ladegerät)</option><option value="Schulbuchpaket">Schulbuchpaket (Jahrgangsausleihe)</option><option value="Zubehör / Ersatzkabel">Zubehör / Ersatz-Ladegerät</option></select>
 <input type="text" id="lName" placeholder="Vor- und Nachname des Kindes *" required style="padding:11px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.95rem">
 <input type="text" id="lKlasse" placeholder="Klasse (z.B. 5a, 8c) *" required style="padding:11px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.95rem">
 <input type="text" id="lNote" placeholder="Bemerkung (optional)" style="padding:11px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.95rem">
+<label style="display:flex;gap:8px;font-size:.85rem;margin:10px 0;cursor:pointer"><input type="checkbox" required><span>Ich akzeptiere die <strong>Nutzungsordnung / Leihbedingungen</strong> (inkl. Haftung). *</span></label>
 <button type="submit" style="background:#1565c0;color:#fff;border:none;padding:12px;border-radius:8px;font-weight:700;font-size:0.95rem;cursor:pointer">Antrag absenden</button>
 <div id="msgLoan" style="font-size:0.9rem;font-weight:600"></div>
 </form>
