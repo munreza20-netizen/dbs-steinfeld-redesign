@@ -8,7 +8,7 @@ $d = json_decode(file_get_contents($f), true);
 $d["capacity"] = $d["capacity"] ?? 300;
 $d["lockers"] = $d["lockers"] ?? [];
 $d["requests"] = $d["requests"] ?? [];
-$msg = ""; $err = "";
+$msg = ""; $err = ""; if(isset($_GET["export_csv"])){header("Content-Type: text/csv; charset=utf-8");header("Content-Disposition: attachment; filename=Schliessfaecher_".date("Y-m-d").".csv");echo "\xEF\xBB\xBFFach-Nr;Name;Klasse;PIN;Letzte Aenderung\n";foreach($d["lockers"] as $l){echo "{$l['nr']};{$l['name']};{$l['klasse']};{$l['pin']};{$l['updated']}\n";}exit;}
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 if (isset($_POST["update_capacity"])) {
 $nc = (int)$_POST["capacity"];
@@ -40,7 +40,7 @@ $cap = (int)$d["capacity"]; $usedCount = count($d["lockers"]); $freeCount = max(
 for ($i = 1; $i <= $cap; $i++) { if (!isset($d["lockers"][(string)$i])) { $nextFree = $i; break; } }
 ?>
 <!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>Schließfächer</title>
-<style>body{font-family:system-ui,sans-serif;background:#f1f5f9;margin:0;padding:24px;color:#0f172a}.wrap{max-width:1150px;margin:0 auto}.card{background:#fff;border-radius:12px;padding:22px;box-shadow:0 4px 14px rgba(0,0,0,.06);margin-bottom:22px}h1,h2{margin-top:0;color:#1565c0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}input{padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:.95rem}button{background:#1565c0;color:#fff;border:none;padding:9px 16px;border-radius:8px;font-weight:600;cursor:pointer}button.sec{background:#475569}button.del{background:#dc2626}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:.92rem}.badge{padding:3px 9px;border-radius:12px;font-size:.8rem;font-weight:700}.new{background:#dcfce7;color:#166534}.pin{background:#fef3c7;color:#92400e}.pill{padding:6px 14px;border-radius:20px;font-size:.9rem;font-weight:700}</style></head>
+<style>body{font-family:system-ui,sans-serif;background:#f1f5f9;margin:0;padding:24px;color:#0f172a}.wrap{max-width:1150px;margin:0 auto}.card{background:#fff;border-radius:12px;padding:22px;box-shadow:0 4px 14px rgba(0,0,0,.06);margin-bottom:22px}h1,h2{margin-top:0;color:#1565c0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}input{padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:.95rem}button{background:#1565c0;color:#fff;border:none;padding:9px 16px;border-radius:8px;font-weight:600;cursor:pointer}button.sec{background:#475569}button.del{background:#dc2626}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:.92rem}.badge{padding:3px 9px;border-radius:12px;font-size:.8rem;font-weight:700}.new{background:#dcfce7;color:#166534}.pin{background:#fef3c7;color:#92400e}.pill{padding:6px 14px;border-radius:20px;font-size:.9rem;font-weight:700}@media print{button,form,input,.no-print{display:none!important}body{background:#fff;padding:0}.card{box-shadow:none;border:1px solid #ccc}}</style></head>
 <body><div class="wrap">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:12px">
 <div><h1 style="margin-bottom:6px">🔐 Schließfach- &amp; PIN-Verwaltung</h1>
@@ -84,7 +84,7 @@ for ($i = 1; $i <= $cap; $i++) { if (!isset($d["lockers"][(string)$i])) { $nextF
 
 <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
 <h2>3. Belegte Schließfächer (<?=$usedCount?> / <?=$cap?>)</h2>
-<input type="text" id="searchBox" onkeyup="filterTable()" placeholder="Suchen nach Nr., Name oder Klasse..." style="width:280px">
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a href="?export_csv=1" class="no-print" style="background:#16a34a;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:.88rem;font-weight:600">📊 Excel / CSV</a><button type="button" onclick="window.print()" class="sec no-print" style="padding:8px 12px;font-size:.88rem">🖨️ Drucken / PDF</button><input type="text" id="searchBox" onkeyup="filterTable()" placeholder="Suchen..." style="width:220px"></div>
 </div>
 <table id="lockersTable"><tr><th>Fach-Nr.</th><th>Schüler/in</th><th>Klasse</th><th>Aktueller PIN</th><th>Letzte Änderung</th><th>Aktionen</th></tr>
 <?php foreach($d["lockers"] as $l): ?>
