@@ -153,7 +153,6 @@ line-height: 1.5;
 
 <!-- مرحله ۱: فرم ارسال ایمیل به دبیرخانه -->
 <form id="abholungForm" onsubmit="submitFormStep1(event)">
-<input type="hidden" name="access_key" value="93778e54-2ced-4b44-8aff-4e187f4cb15e">
 <input type="hidden" name="subject" value="DRINGEND: Schüler-Abholung (Erkrankung) – DBS Steinfeld">
 
 <div class="form-group">
@@ -188,9 +187,8 @@ line-height: 1.5;
 <!-- مرحله ۲: نمایش خودکار دکمه واقعی واتساپ پس از ارسال ایمیل -->
 <div id="step2Success" class="success-box">
 <h2>✅ Sekretariat wurde informiert!</h2>
-<p>Bitte tippe jetzt auf den grünen Button, um deine Eltern per WhatsApp zu benachrichtigen:</p>
-<a id="finalWhatsAppLink" href="#" class="btn-whatsapp">📲 Jetzt WhatsApp an Eltern öffnen</a>
-<a id="finalSmsLink" href="#" class="btn-sms">💬 Alternativ als SMS senden</a>
+<p>Bitte tippe jetzt auf den grünen Button, um deine Eltern per SMS zu benachrichtigen:</p>
+<a id="finalSmsLink" href="#" class="btn-sms" style="background-color:#16a34a;color:#ffffff;">💬 2. Jetzt SMS an Eltern senden</a>
 </div>
 
 <div class="info-box">
@@ -224,7 +222,7 @@ const form = document.getElementById('abholungForm');
 const formData = new FormData(form);
 
 // ساخت آدرس ایمیل به صورت تکه تکه تا در کپی پیست خراب نشود
-const mailUrl = "https://api.web3forms.com/submit";
+const mailUrl = "./send_abholung.php";
 
 try {
 const res = await fetch(mailUrl, {
@@ -251,7 +249,6 @@ const waPhone = formatPhoneForWA(rawPhone);
 
 const waUrl = "https://api.whatsapp.com/send?phone=" + waPhone + "&text=" + encodedMsg;
 
-document.getElementById('finalWhatsAppLink').href = waUrl;
 document.getElementById('finalSmsLink').href = "sms:" + rawPhone + "?body=" + encodedMsg;
 
 // مخفی کردن فرم و نمایش دکمه سبز واتساپ
