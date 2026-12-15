@@ -8,7 +8,7 @@ $d = json_decode(file_get_contents($f), true);
 $d["capacity"] = $d["capacity"] ?? 300;
 $d["lockers"] = $d["lockers"] ?? [];
 $d["requests"] = $d["requests"] ?? [];
-$msg = ""; $err = ""; if(isset($_GET["export_csv"])){header("Content-Type: text/csv; charset=utf-8");header("Content-Disposition: attachment; filename=Schliessfaecher_".date("Y-m-d").".csv");echo "\xEF\xBB\xBFFach-Nr;Name;Klasse;PIN;Letzte Aenderung\n";foreach($d["lockers"] as $l){echo "{$l['nr']};{$l['name']};{$l['klasse']};{$l['pin']};{$l['updated']}\n";}exit;}
+$msg = ""; $err = ""; if(isset($_GET["export_csv"])){$m=$_GET["mode"]??"used";header("Content-Type: text/csv; charset=utf-8");header("Content-Disposition: attachment; filename=Schliessfaecher_".$m."_".date("Y-m-d").".csv");if($m==="free"){echo "\xEF\xBB\xBFFreie Fach-Nr;Status\n";for($i=1;$i<=$d["capacity"];$i++){if(!isset($d["lockers"][(string)$i]))echo "$i;Frei\n";}exit;}header("Content-Type: text/csv; charset=utf-8");header("Content-Disposition: attachment; filename=Schliessfaecher_".date("Y-m-d").".csv");echo "\xEF\xBB\xBFFach-Nr;Name;Klasse;PIN;Letzte Aenderung\n";foreach($d["lockers"] as $l){echo "{$l['nr']};{$l['name']};{$l['klasse']};{$l['pin']};{$l['updated']}\n";}exit;}
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 if (isset($_POST["update_capacity"])) {
 $nc = (int)$_POST["capacity"];
@@ -84,7 +84,7 @@ for ($i = 1; $i <= $cap; $i++) { if (!isset($d["lockers"][(string)$i])) { $nextF
 
 <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
 <h2>3. Belegte Schließfächer (<?=$usedCount?> / <?=$cap?>)</h2>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><a href="?export_csv=1" class="no-print" style="background:#16a34a;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:.88rem;font-weight:600">📊 Excel / CSV</a><button type="button" onclick="window.print()" class="sec no-print" style="padding:8px 12px;font-size:.88rem">🖨️ Drucken / PDF</button><input type="text" id="searchBox" onkeyup="filterTable()" placeholder="Suchen..." style="width:220px"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><select id="csvMode" class="no-print" style="padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:.88rem"><option value="used">Alle belegten Fächer</option><option value="free">Nur freie Fächer</option></select><a href="?export_csv=1" onclick="this.href='?export_csv=1<a href="?export_csv=1"mode='+document.getElementById('csvMode').value" class="no-print" style="background:#16a34a;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:.88rem;font-weight:600">📊 Excel / CSV</a><button type="button" onclick="window.print()" class="sec no-print" style="padding:8px 12px;font-size:.88rem">🖨️ Drucken / PDF</button><input type="text" id="searchBox" onkeyup="filterTable()" placeholder="Suchen..." style="width:220px"></div>
 </div>
 <table id="lockersTable"><tr><th>Fach-Nr.</th><th>Schüler/in</th><th>Klasse</th><th>Aktueller PIN</th><th>Letzte Änderung</th><th>Aktionen</th></tr>
 <?php foreach($d["lockers"] as $l): ?>
