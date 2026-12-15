@@ -8,7 +8,29 @@ $d = json_decode(file_get_contents($f), true);
 $d["capacity"] = $d["capacity"] ?? 300;
 $d["lockers"] = $d["lockers"] ?? [];
 $d["requests"] = $d["requests"] ?? [];
-$msg = ""; $err = ""; if(isset($_GET["export_csv"])){$m=$_GET["mode"]??"used";header("Content-Type: text/csv; charset=utf-8");header("Content-Disposition: attachment; filename=Schliessfaecher_".$m."_".date("Y-m-d").".csv");if($m==="free"){echo "\xEF\xBB\xBFFreie Fach-Nr;Status\n";for($i=1;$i<=$d["capacity"];$i++){if(!isset($d["lockers"][(string)$i]))echo "$i;Frei\n";}exit;}header("Content-Type: text/csv; charset=utf-8");header("Content-Disposition: attachment; filename=Schliessfaecher_".date("Y-m-d").".csv");echo "\xEF\xBB\xBFFach-Nr;Name;Klasse;PIN;Letzte Aenderung\n";foreach($d["lockers"] as $l){echo "{$l['nr']};{$l['name']};{$l['klasse']};{$l['pin']};{$l['updated']}\n";}exit;}
+$msg = ""; $err = ""; if($_SERVER["REQUEST_METHOD"]==="POST"&&isset($_POST["upload_lpdf"])){ if(!isset($_FILES["lpdf"])||$_FILES["lpdf"]["error"]!==0){$err="Ungültige Datei.";}elseif($_FILES["lpdf"]["size"]>10485760){$err="Max 10MB.";}else{$t=$_FILES["lpdf"]["tmp_name"];if(strtolower(pathinfo($_FILES["lpdf"]["name"],PATHINFO_EXTENSION))!=="pdf"||file_get_contents($t,false,null,0,5)!=="%PDF-"){$err="Nur PDF erlaubt.";}else{move_uploaded_file($t,__DIR__."/../downloads/Schliessfach_Nutzungsordnung.pdf");$msg="Schließfachordnung aktualisiert.";}}}
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["upload_locker_pdf"])) {
+if (!isset($_FILES["locker_pdf"]) || $_FILES["locker_pdf"]["error"] !== UPLOAD_ERR_OK) {
+$err = "Bitte wählen Sie eine gültige PDF-Datei aus.";
+} elseif ($_FILES["locker_pdf"]["size"] > 10 * 1024 * 1024) {
+$err = "Die PDF-Datei darf maximal 10 MB groß sein.";
+} else {
+$tmp = $_FILES["locker_pdf"]["tmp_name"];
+$ext = strtolower(pathinfo($_FILES["locker_pdf"]["name"], PATHINFO_EXTENSION));
+$header = file_get_contents($tmp, false, null, 0, 5);
+if ($ext !== "pdf" || $header !== "%PDF-") {
+$err = "Nur echte PDF-Dateien (.pdf) sind erlaubt.";
+} else {
+$dlDir = __DIR__ . "/../downloads";
+if (!is_dir($dlDir)) mkdir($dlDir, 0775, true);
+if (move_uploaded_file($tmp, $dlDir . "/Schliessfach_Nutzungsordnung.pdf")) {
+$msg = "Schließfachordnung (PDF) erfolgreich aktualisiert.";
+} else {
+$err = "Fehler beim Speichern der Datei auf dem Server.";
+}
+}
+}
+} if(isset($_GET["export_csv"])){$m=$_GET["mode"]??"used";header("Content-Type: text/csv; charset=utf-8");header("Content-Disposition: attachment; filename=Schliessfaecher_".$m."_".date("Y-m-d").".csv");if($m==="free"){echo "\xEF\xBB\xBFFreie Fach-Nr;Status\n";for($i=1;$i<=$d["capacity"];$i++){if(!isset($d["lockers"][(string)$i]))echo "$i;Frei\n";}exit;}header("Content-Type: text/csv; charset=utf-8");header("Content-Disposition: attachment; filename=Schliessfaecher_".date("Y-m-d").".csv");echo "\xEF\xBB\xBFFach-Nr;Name;Klasse;PIN;Letzte Aenderung\n";foreach($d["lockers"] as $l){echo "{$l['nr']};{$l['name']};{$l['klasse']};{$l['pin']};{$l['updated']}\n";}exit;}
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 if (isset($_POST["update_capacity"])) {
 $nc = (int)$_POST["capacity"];
@@ -93,7 +115,13 @@ for ($i = 1; $i <= $cap; $i++) { if (!isset($d["lockers"][(string)$i])) { $nextF
 <td><?=htmlspecialchars($l["updated"])?></td>
 <td><button type="button" class="sec" onclick="fillForm('<?=$l["nr"]?>','<?=htmlspecialchars($l["name"],ENT_QUOTES)?>','<?=htmlspecialchars($l["klasse"],ENT_QUOTES)?>','',1)">PIN ändern</button>
 <form method="post" style="display:inline" onsubmit="return confirm('Fach #<?=$l["nr"]?> wirklich freigeben?')"><input type="hidden" name="del_locker" value="<?=$l["nr"]?>"><button class="del">Freigeben</button></form></td></tr>
-<?php endforeach; ?></table></div></div>
+<?php endforeach; ?></table></div><div class="card"><h2>4. Schließfachordnung &amp; Anleitung (PDF) aktualisieren</h2>
+<p style="color:#475569;font-size:.92rem;margin-top:-10px;margin-bottom:14px;">Laden Sie hier die aktuelle Schließfachordnung bzw. Bedienungsanleitung als PDF hoch.</p>
+<form method="post" enctype="multipart/form-data" class="row">
+<input type="file" name="locker_pdf" accept="application/pdf,.pdf" required style="flex:1;min-width:240px;background:#f8fafc;">
+<button type="submit" name="upload_locker_pdf">PDF hochladen &amp; ersetzen</button>
+<a href="../downloads/Schliessfach_Nutzungsordnung.pdf" target="_blank" style="color:#1565c0;text-decoration:none;font-weight:600;font-size:.9rem;margin-left:8px;">&#128196; Aktuelle PDF ansehen</a>
+</form></div><div class="card"><h2>4. Schließfachordnung (PDF) aktualisieren</h2><form method="post" enctype="multipart/form-data" class="row"><input type="file" name="lpdf" accept=".pdf" required style="flex:1;"><button type="submit" name="upload_lpdf">PDF hochladen</button><a href="../downloads/Schliessfach_Nutzungsordnung.pdf" target="_blank" style="margin-left:8px;color:#1565c0;font-weight:600;">Aktuelle PDF</a></form></div></div>
 <script>
 function fillForm(nr,name,klasse,reqId,isEdit){document.getElementById("fNr").value=nr;document.getElementById("fName").value=name;document.getElementById("fKlasse").value=klasse;document.getElementById("fReqId").value=reqId;document.getElementById("fEditMode").value=isEdit?"1":"0";document.getElementById("fNr").readOnly=isEdit?true:false;document.getElementById("formTitle").textContent=isEdit?("2. PIN / Daten für Fach #"+nr+" bearbeiten"):"2. Neues Schließfach zuweisen";document.getElementById("cancelEditBtn").style.display=isEdit?"inline-block":"none";document.getElementById("fPin").value=Math.floor(1000+Math.random()*9000);document.getElementById("fNr").focus();}
 function resetForm(){document.getElementById("assignForm").reset();document.getElementById("fEditMode").value="0";document.getElementById("fNr").readOnly=false;document.getElementById("fNr").value="<?=$nextFree?>";document.getElementById("formTitle").textContent="2. Neues Schließfach zuweisen (Noch <?=$freeCount?> frei)";document.getElementById("cancelEditBtn").style.display="none";}

@@ -5,7 +5,40 @@ $f = __DIR__ . "/../data/ausleihe.json";
 if (!is_dir(dirname($f))) mkdir(dirname($f), 0775, true);
 if (!file_exists($f)) file_put_contents($f, json_encode(["student_ipads"=>[],"teacher_ipads"=>[],"books"=>[],"reports"=>[]], JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE));
 $d = json_decode(file_get_contents($f), true);
-$msg = ""; $err = ""; if(isset($_GET["export_ipads"])&&$canIpad){header("Content-Type: text/csv; charset=utf-8");header("Content-Disposition: attachment; filename=iPad_Ausleihe_".date("Y-m-d").".csv");echo "\xEF\xBB\xBFGruppe;Inventar;Seriennr;Name;Klasse;Zubehoer;Ausgabe;Rueckgabe;Vertrag;Status\n";foreach(["student_ipads"=>"Schueler","teacher_ipads"=>"Lehrkraft"] as $k=>$g){foreach($d[$k] as $x){$m=$_GET["mode"]??"all";if($m==="overdue"&&!isOverdue($x["due_date"]??"",$x["status"]))continue;if($m==="contract"&&(($x["contract"]??"Offen")==="Unterschrieben"||$x["status"]==="Zurückgegeben"))continue;if($m==="defect"&&$x["status"]!=="Defekt / Reparatur")continue;echo "$g;{$x['inv']};{$x['serial']};{$x['name']};{$x['klasse']};{$x['acc']};{$x['date']};".($x['due_date']??"").";".($x['contract']??"Offen").";{$x['status']}\n";}}exit;} if(isset($_GET["export_books"])&&$canBook){header("Content-Type: text/csv; charset=utf-8");header("Content-Disposition: attachment; filename=Schulbuecher_".date("Y-m-d").".csv");echo "\xEF\xBB\xBFName;Klasse;Buecher;Ausgabe;Rueckgabe;Status\n";foreach($d["books"] as $b){$m=$_GET["mode"]??"all";if($m==="overdue"&&!isOverdue($b["due_date"]??"",$b["status"]))continue;if($m==="open"&&$b["status"]==="Zurückgegeben")continue;echo "{$b['name']};{$b['klasse']};{$b['books']};{$b['date']};".($b['due_date']??"").";{$b['status']}\n";}exit;}
+$msg = ""; $err = "";
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["upload_pdf"])) {
+$allowed = [];
+if ($canIpad) {
+$allowed["schueler_ipad"] = "Leihvertrag_Schueler_iPad.pdf";
+$allowed["lehrkraft_ipad"] = "Leihvertrag_Lehrkraefte_iPad.pdf";
+}
+if ($canBook) {
+$allowed["schulbuch"] = "Bedingungen_Schulbuchausleihe.pdf";
+}
+$targetKey = $_POST["pdf_type"] ?? "";
+if (!isset($allowed[$targetKey])) {
+$err = "Keine Berechtigung oder ungültiger Dokumenttyp.";
+} elseif (!isset($_FILES["pdf_file"]) || $_FILES["pdf_file"]["error"] !== UPLOAD_ERR_OK) {
+$err = "Bitte wählen Sie eine gültige PDF-Datei aus.";
+} elseif ($_FILES["pdf_file"]["size"] > 10 * 1024 * 1024) {
+$err = "Die PDF-Datei darf maximal 10 MB groß sein.";
+} else {
+$tmp = $_FILES["pdf_file"]["tmp_name"];
+$ext = strtolower(pathinfo($_FILES["pdf_file"]["name"], PATHINFO_EXTENSION));
+$header = file_get_contents($tmp, false, null, 0, 5);
+if ($ext !== "pdf" || $header !== "%PDF-") {
+$err = "Nur echte PDF-Dateien (.pdf) sind erlaubt.";
+} else {
+$dlDir = __DIR__ . "/../downloads";
+if (!is_dir($dlDir)) mkdir($dlDir, 0775, true);
+if (move_uploaded_file($tmp, $dlDir . "/" . $allowed[$targetKey])) {
+$msg = "PDF-Dokument (" . htmlspecialchars($allowed[$targetKey]) . ") erfolgreich aktualisiert.";
+} else {
+$err = "Fehler beim Speichern der Datei auf dem Server.";
+}
+}
+}
+} if(isset($_GET["export_ipads"])&&$canIpad){header("Content-Type: text/csv; charset=utf-8");header("Content-Disposition: attachment; filename=iPad_Ausleihe_".date("Y-m-d").".csv");echo "\xEF\xBB\xBFGruppe;Inventar;Seriennr;Name;Klasse;Zubehoer;Ausgabe;Rueckgabe;Vertrag;Status\n";foreach(["student_ipads"=>"Schueler","teacher_ipads"=>"Lehrkraft"] as $k=>$g){foreach($d[$k] as $x){$m=$_GET["mode"]??"all";if($m==="overdue"&&!isOverdue($x["due_date"]??"",$x["status"]))continue;if($m==="contract"&&(($x["contract"]??"Offen")==="Unterschrieben"||$x["status"]==="Zurückgegeben"))continue;if($m==="defect"&&$x["status"]!=="Defekt / Reparatur")continue;echo "$g;{$x['inv']};{$x['serial']};{$x['name']};{$x['klasse']};{$x['acc']};{$x['date']};".($x['due_date']??"").";".($x['contract']??"Offen").";{$x['status']}\n";}}exit;} if(isset($_GET["export_books"])&&$canBook){header("Content-Type: text/csv; charset=utf-8");header("Content-Disposition: attachment; filename=Schulbuecher_".date("Y-m-d").".csv");echo "\xEF\xBB\xBFName;Klasse;Buecher;Ausgabe;Rueckgabe;Status\n";foreach($d["books"] as $b){$m=$_GET["mode"]??"all";if($m==="overdue"&&!isOverdue($b["due_date"]??"",$b["status"]))continue;if($m==="open"&&$b["status"]==="Zurückgegeben")continue;echo "{$b['name']};{$b['klasse']};{$b['books']};{$b['date']};".($b['due_date']??"").";{$b['status']}\n";}exit;}
 function isOverdue($due, $st) { return $due && $st !== "Zurückgegeben" && strtotime($due) < strtotime(date("Y-m-d")); }
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["add_ipad"])) {
 $role = $_POST["role"] === "Lehrkraft" ? "teacher_ipads" : "student_ipads";
@@ -63,5 +96,28 @@ if (isset($_POST["del_rep"])) { $d["reports"] = array_values(array_filter($d["re
 <table><tr><th>Name</th><th>Klasse</th><th>Bücher</th><th>Ausgabe / Rückgabe</th><th>Status</th><th>Aktion</th></tr>
 <?php foreach($d["books"] as $b): $bo=isOverdue($b["due_date"]??"",$b["status"]); ?>
 <tr class="<?=$bo?"over":""?>"><td><strong><?=htmlspecialchars($b["name"])?></strong></td><td><?=htmlspecialchars($b["klasse"])?></td><td><?=htmlspecialchars($b["books"])?></td><td>Ab: <?=htmlspecialchars($b["date"])?><?php if(!empty($b["due_date"])): ?><br><small>Bis: <strong><?=date("d.m.Y",strtotime($b["due_date"]))?></strong></small><?php if($bo): ?> <span class="badge dmg">⚠️ Überfällig</span><?php endif; ?><?php endif; ?></td><td><span class="badge <?=$b["status"]==="Zurückgegeben"?"ok":"loan"?>"><?=$b["status"]?></span></td><td><form method="post" style="display:inline"><input type="hidden" name="id" value="<?=$b["id"]?>"><button name="toggle_book" class="sec">Status</button></form> <form method="post" style="display:inline"><input type="hidden" name="id" value="<?=$b["id"]?>"><button name="del_book" class="del">X</button></form></td></tr>
-<?php endforeach; ?></table></div></div>
+<?php endforeach; ?></table></div><div class="card"><h2>4. Leihverträge &amp; Nutzungsbedingungen (PDF) aktualisieren</h2>
+<p style="color:#475569;font-size:.92rem;margin-top:-10px;margin-bottom:14px;">Hier können Sie die aktuellen PDF-Dokumente hochladen, die auf der öffentlichen Ausleih-Seite angezeigt werden.</p>
+<form method="post" enctype="multipart/form-data" class="row">
+<select name="pdf_type" required>
+<?php if($canIpad): ?>
+<option value="schueler_ipad">Schüler-iPad Leihvertrag (PDF)</option>
+<option value="lehrkraft_ipad">Lehrkräfte-iPad Leihvertrag (PDF)</option>
+<?php endif; ?>
+<?php if($canBook): ?>
+<option value="schulbuch">Bedingungen Schulbuchausleihe (PDF)</option>
+<?php endif; ?>
+</select>
+<input type="file" name="pdf_file" accept="application/pdf,.pdf" required style="flex:1;min-width:220px;background:#f8fafc;">
+<button type="submit" name="upload_pdf">PDF hochladen &amp; ersetzen</button>
+</form>
+<div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap;font-size:.88rem;">
+<?php if($canIpad): ?>
+<a href="../downloads/Leihvertrag_Schueler_iPad.pdf" target="_blank" style="color:#1565c0;text-decoration:none;font-weight:600;">&#128196; Aktuell: Schüler-iPad</a>
+<a href="../downloads/Leihvertrag_Lehrkraefte_iPad.pdf" target="_blank" style="color:#1565c0;text-decoration:none;font-weight:600;">&#128196; Aktuell: Lehrkräfte-iPad</a>
+<?php endif; ?>
+<?php if($canBook): ?>
+<a href="../downloads/Bedingungen_Schulbuchausleihe.pdf" target="_blank" style="color:#1565c0;text-decoration:none;font-weight:600;">&#128196; Aktuell: Schulbücher</a>
+<?php endif; ?>
+</div></div></div>
 <?php endif; ?><script>function filterIpads(){const q=document.getElementById("ipadSearch").value.toLowerCase();document.querySelectorAll(".ipadTable tr:not(:first-child)").forEach(tr=>{tr.style.display=tr.textContent.toLowerCase().includes(q)?"":"none";});}</script></body></html>
