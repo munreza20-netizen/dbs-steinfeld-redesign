@@ -9,6 +9,10 @@ if (!is_dir(dirname($file))) {
 mkdir(dirname($file), 0770, true);
 }
 $msg = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['clear_list'])) {
+ file_put_contents($file, "# Registrierte Eltern-E-Mail-Adressen (Stand: " . date('d.m.Y H:i') . ")\n");
+ $msg = 'Die Liste der registrierten E-Mail-Adressen wurde geleert.';
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['csv_file']) && $_FILES['csv_file']['error'] === UPLOAD_ERR_OK) {
 $raw = file_get_contents($_FILES['csv_file']['tmp_name']);
 $found = [];
@@ -55,6 +59,9 @@ $count++;
 <input type="file" name="csv_file" accept=".csv,.txt" required style="margin-bottom:14px;display:block;">
 <button type="submit" style="background:#1565c0;color:#fff;border:0;padding:10px 18px;border-radius:8px;font-weight:600;cursor:pointer;">Liste hochladen &amp; aktualisieren</button>
 </form>
+ <form method="POST" style="margin-top:12px;" onsubmit="return confirm('Möchten Sie wirklich alle gespeicherten Eltern-E-Mail-Adressen löschen?');">
+ <button type="submit" name="clear_list" value="1" style="background:#dc2626;color:#fff;border:0;padding:9px 16px;border-radius:8px;font-weight:600;cursor:pointer;">Liste leeren</button>
+ </form>
 </div>
 </body>
 </html>
