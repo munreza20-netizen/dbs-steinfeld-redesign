@@ -29,7 +29,24 @@ if ($form_role === 'eltern') {
         echo '<script>alert("Bitte füllen Sie alle Pflichtfelder inklusive gültiger E-Mail-Adresse aus."); history.back();</script>';
         exit;
     }
-    $pending_dir = __DIR__ . '/data/pending_krank';
+    $allow_file = __DIR__ . '/data/eltern_emails.txt';
+if (file_exists($allow_file)) {
+$allowed = [];
+foreach (file($allow_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+$line = trim($line);
+if ($line === '' || $line[0] === '#') continue;
+foreach (preg_split('/[;,\s]+/', $line) as $part) {
+$valid = filter_var(trim($part), FILTER_VALIDATE_EMAIL);
+if ($valid) $allowed[strtolower($valid)] = true;
+}
+}
+if (!empty($allowed) && !isset($allowed[strtolower($email)])) {
+http_response_code(403);
+echo '<script>alert("Diese E-Mail-Adresse ist nicht in der Schule registriert. Bitte verwenden Sie Ihre hinterlegte Adresse oder wenden Sie sich an das Sekretariat."); history.back();</script>';
+exit;
+}
+}
+$pending_dir = __DIR__ . '/data/pending_krank';
     if (!is_dir($pending_dir)) @mkdir($pending_dir, 0770, true);
     foreach (glob($pending_dir . '/*.json') as $old_f) {
         if (time() - filemtime($old_f) > 7200) @unlink($old_f);
