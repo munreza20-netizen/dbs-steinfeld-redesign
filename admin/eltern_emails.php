@@ -1,8 +1,14 @@
 <?php
 session_start();
-if (empty($_SESSION['dbs_logged_in'])) {
-header('Location: index.php');
-exit;
+$dbsRole = strtolower($_SESSION['dbs_role'] ?? '');
+$dbsUser = strtolower($_SESSION['dbs_logged_in'] ?? '');
+$canManageEltern = !empty($_SESSION['dbs_logged_in']) && (
+ in_array($dbsRole, ['admin', 'sekretariat'], true)
+ || strpos($dbsUser, 'sekretariat') !== false
+);
+if (!$canManageEltern) {
+ http_response_code(403);
+ exit('Kein Zugriff.');
 }
 $file = dirname(__DIR__) . '/data/eltern_emails.txt';
 if (!is_dir(dirname($file))) {
