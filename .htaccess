@@ -1,0 +1,4 @@
+RewriteEngine On
+RewriteRule ^kontakt/?$ /kontakt.html [R=301,L,NC]
+RewriteRule ^termine/?$ /termine.html [R=301,L,NC]
+RewriteRule ^(kollegium|lehrer|schulleitung|allgemein)/?$ /index.html [R=301,L,NC]
