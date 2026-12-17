@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
 var box = document.querySelector('button[name="add_news"]').closest('.card').parentNode;
-if (!box) return;
+var hdr=document.body.innerText; if(!box || (!hdr.includes("Rolle: ADMIN") && !hdr.includes("Rolle: EDITOR"))) return;
 var card = document.createElement('div');
 card.className = 'card';
 card.style.marginTop = '18px';
