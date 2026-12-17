@@ -111,7 +111,7 @@ const summary = card.querySelector("p").textContent;
 
 document.getElementById("modal-date").textContent = date;
 document.getElementById("modal-title").textContent = title;
-document.getElementById("modal-text").textContent = summary + " Weitere Details und Anmeldeformulare finden Sie im Sekretariat oder über unser IServ-Portal.";
+const _mi=document.getElementById("modal-image"),_mp=document.getElementById("modal-attachment"),_is=link.getAttribute("data-img")||"",_ps=link.getAttribute("data-pdf")||"";if(_mi){_mi.src=_is;_mi.style.display=_is?"block":"none";}if(_mp){_mp.href=_ps;_mp.style.display=_ps?"inline-block":"none";}document.getElementById("modal-text").textContent = summary + " Weitere Details und Anmeldeformulare finden Sie im Sekretariat oder über unser IServ-Portal.";
 document.getElementById("news-modal").style.display = "flex";
 });
 });
@@ -306,7 +306,7 @@ link.addEventListener("click", function(event) {
 event.preventDefault();
 document.getElementById("modal-date").textContent = item.date;
 document.getElementById("modal-title").textContent = item.title;
-document.getElementById("modal-text").textContent = item.details || item.summary;
+const _mi=document.getElementById("modal-image"),_mp=document.getElementById("modal-attachment"),_is=link.getAttribute("data-img")||"",_ps=link.getAttribute("data-pdf")||"";if(_mi){_mi.src=_is;_mi.style.display=_is?"block":"none";}if(_mp){_mp.href=_ps;_mp.style.display=_ps?"inline-block":"none";}document.getElementById("modal-text").textContent = item.details || item.summary;
 document.getElementById("news-modal").style.display = "flex";
 });
 

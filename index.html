@@ -361,7 +361,7 @@ font-weight: 600 !important;
 
 
  <link rel="stylesheet" href="./styles/polish.css?v=3">
-<link rel="stylesheet" href="./styles/polish.css?v=3"></head>
+<link rel="stylesheet" href="./styles/polish.css?v=3"><style>.news-card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.2em;}.news-card{display:flex;flex-direction:column;justify-content:space-between;}</style></head>
     
 <body>
 
@@ -624,6 +624,7 @@ Tel: 05492 - 981215 | E-Mail: dbs-steinfeld@t-online.de | Ziegelstraße 12, 4943
 <h2 class="section-title">Aktuelles aus dem Schulleben</h2> 
 
 <div class="news-grid" id="news-grid-container">
+ <article class="news-card"><div class="news-date">17.12.2026</div><h3>France Mobil</h3><p>Anfang Dezember 2026 war das FranceMobil zu Besuch an der Don-Bosco-Schule in Steinfeld. Tatiana Heitz hatte jede Menge französische Musik, spannende Aktionen und gute Laune im Gepäck. Unsere Schülerinnen und Schüler der Klassen 6 bis 8 konnten Französisch einmal ganz anders erleben: Hören, mitmachen, mitraten und natürlich selbst sprechen. Und das Beste? Man versteht viel mehr, als man denkt! Ein Vormittag voller Spaß, Musik und französischem Lebensgefühl. Merci beaucoup, Madame Heitz!</p><a href="#" class="news-link" data-img="./imag/news_1797496644.jpeg" data-pdf="./downloads/news_doc_1797496644.pdf">Weiterlesen →</a></article>
 <article class="news-card"><div class="news-date">20. November 2026</div><h3>Tag der offenen Tür</h3><p>Wir laden alle interessierten Eltern und Viertklässler herzlich ein, unsere Schule kennenzulernen.</p><a href="#" class="news-link">Weiterlesen →</a></article>
 
 
@@ -944,7 +945,7 @@ Tel: 05492 - 981215 | E-Mail: dbs-steinfeld@t-online.de | Ziegelstraße 12, 4943
     <button class="modal-close" onclick="closeModal(event)">✕</button>
     <div id="modal-date" class="news-date"></div>
     <h2 id="modal-title"></h2>
-    <p id="modal-text"></p>
+    <img id="modal-image" src="" alt="" style="display:none;width:100%;max-height:340px;object-fit:contain;background:#f4f6f9;border-radius:8px;margin:12px 0;"><p id="modal-text"></p><a id="modal-attachment" href="" target="_blank" rel="noopener" onclick="event.stopPropagation(); window.open(this.href, '_blank'); return false;" style="display:none;margin-top:16px;padding:8px 14px;background:#1565c0;color:#fff;border-radius:6px;text-decoration:none;font-size:0.9rem;font-weight:600;">Anhang herunterladen (PDF)</a>
   </div>
 </div>
 
