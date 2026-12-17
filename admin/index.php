@@ -70,7 +70,7 @@ return [
   </form>
 </div>
 <?php endif; ?>
-</div><script src="edit_ui.js?v=4"></script></body></html>
+</div><script src="edit_ui.js?v=4"></script><script src="page_editor_ui.js?v=3"></script></body></html>
 <?php exit; }
 if(isset($_GET["quick_restore"])&&!empty($_SESSION["dbs_logged_in"])&&in_array($_SESSION["dbs_role"]??"",["admin","editor","news"])){ $r_idx=(int)$_GET["quick_restore"]; $af=__DIR__ . "/../data/archiv.json"; $ad=file_exists($af)?(json_decode(file_get_contents($af),true)?:["archiv"=>[]]):["archiv"=>[]]; if(isset($ad["archiv"][$r_idx])){ $item=$ad["archiv"][$r_idx]; $art="\n<article class=\"news-card\"><div class=\"news-date\">".htmlspecialchars($item["date"]??date("d.m.Y"))."</div><h3>".htmlspecialchars($item["title"]??"")."</h3><p>".htmlspecialchars($item["content"]??($item["summary"]??""))."</p><a href=\"#\" class=\"news-link\">Weiterlesen →</a></article>\n"; $idx_html=file_get_contents(__DIR__ . "/../index.html"); $np=strpos($idx_html,"id=\"news-grid-container\">"); if($np!==false){ file_put_contents(__DIR__ . "/../index.html",substr_replace($idx_html,$art,$np+25,0)); array_splice($ad["archiv"],$r_idx,1); file_put_contents($af,json_encode($ad,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)); } } header("Location: /archiv.html"); exit; }
  ?>
@@ -560,6 +560,6 @@ return [
 <?php endif; ?><?php else: foreach($kk_list as $ki=>$km): ?><div class="row" style="flex-direction:column;align-items:flex-start"><div style="display:flex;justify-content:space-between;width:100%"><strong><?= htmlspecialchars($km['date']??'') ?> – <?= htmlspecialchars($km['topic']??'Nachricht') ?></strong><?php if($is_admin): ?><form method="post" style="margin:0"><input type="hidden" name="kk_idx" value="<?= (int)$ki ?>"><button name="del_kk" class="del">Löschen</button></form><?php endif; ?></div><p style="margin:6px 0 0;font-size:13px"><?= nl2br(htmlspecialchars($km['text']??'')) ?></p></div><?php endforeach; endif; ?></div>
 <?php endif; ?>
 
-</div><script src="edit_ui.js?v=4"></script></body></html>
+</div><script src="edit_ui.js?v=4"></script><script src="page_editor_ui.js?v=3"></script></body></html>
 
 
