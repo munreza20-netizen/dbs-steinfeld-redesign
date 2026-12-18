@@ -182,23 +182,32 @@ white-space: nowrap !important;
 }
 }
 
-/* Tablet landscape adjustment (1025px - 1220px) */
-@media (min-width: 1025px) and (max-width: 1220px) {
+
+/* Tablet & medium screen adjustment (1025px - 1280px) */
+@media (min-width: 1025px) and (max-width: 1280px) {
 .ganzüben > .container {
-padding: 8px 12px !important;
-gap: 10px !important;
+padding: 8px 14px !important;
+gap: 12px !important;
 }
 .ganzüben-bild {
-min-width: 190px !important;
+min-width: 0 !important;
+width: auto !important;
+margin-right: 0 !important;
 }
 .ganzüben-bild__Logo2 {
 max-height: 46px !important;
 }
 .header-ünten__menu {
-gap: 2px !important;
+gap: 0 !important;
+padding-left: 0 !important;
+margin-left: 0 !important;
+}
+.header-ünten__links {
+margin: 0 !important;
+padding: 0 !important;
 }
 .header-ünten__links1 {
-font-size: 0.76rem !important;
-padding: 5px 4px !important;
+font-size: 0.78rem !important;
+padding: 5px 5px !important;
 }
 }
