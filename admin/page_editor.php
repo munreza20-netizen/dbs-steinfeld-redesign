@@ -10,7 +10,7 @@ $pages = [
 'foerderverein.html' => 'Förderverein',
 'gremien.html' => 'Gremien & Mitwirkung',
 'elternbriefe.html' => 'Elternbriefe & Infos',
-'schulanmeldung.html' => 'Schulanmeldung'
+'schulanmeldung.html' => 'Schulanmeldung',
  'index.html' => 'Startseite & Online-Krankmeldung (PDF)',
 ];
 $f = $_REQUEST['page'] ?? 'praktikum.html';
