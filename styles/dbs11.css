@@ -1604,3 +1604,28 @@ max-width: 72% !important;
 @media (max-width: 768px) { #cookie-banner, .cookie-banner, [id*="cookie"], [class*="cookie"] { bottom: 68px !important; z-index: 99999 !important; } }
 
 .sub-menu{border-radius:8px!important;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,0.18)!important;padding:4px 0!important;}.sub-menu .menu-link__akt1 a{display:block!important;padding:10px 16px!important;color:#fff!important;transition:background 0.15s,color 0.15s!important;}.sub-menu .menu-link__akt1 a:hover{background:#e0f2fe!important;color:#0c4a6e!important;}
+
+/* اصلاح ارتفاع پنجره خبر و تصویر داخل آن در مانیتورهای کوچکتر */
+.modal-box {
+max-height: 85vh !important;
+overflow-y: auto !important;
+position: relative !important;
+}
+
+.modal-box img {
+max-height: 260px !important;
+width: 100% !important;
+object-fit: cover !important;
+border-radius: 8px;
+}
+
+.modal-close {
+position: sticky !important;
+top: 0 !important;
+float: right !important;
+background: #ffffff !important;
+border-radius: 50% !important;
+width: 32px !important;
+height: 32px !important;
+z-index: 10 !important;
+}
