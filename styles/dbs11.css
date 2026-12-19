@@ -1647,6 +1647,7 @@ grid-template-columns: repeat(2, 1fr) !important;
 /* چیدمان متوازن 2x2 برای کارت‌های اخبار در تبلت و آی‌پد */
 @media (min-width: 600px) and (max-width: 1200px) {
 .news-grid, #news-grid-container {
+ display: grid !important;
 grid-template-columns: repeat(2, 1fr) !important;
 }
 }
