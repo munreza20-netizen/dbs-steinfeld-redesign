@@ -66,6 +66,7 @@ $pending_dir = __DIR__ . '/data/pending_krank';
     $host   = $_SERVER['HTTP_HOST'] ?? 'dbs-steinfeld.de';
     $dir    = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
     $confirm_url = "{$scheme}://{$host}{$dir}/confirm_krankmeldung.php?token={$token}";
+file_put_contents(__DIR__ . '/data/test_link.txt', date('H:i:s') . ' -> ' . $confirm_url . PHP_EOL, FILE_APPEND);
 
     $sub_parent = "=?UTF-8?B?" . base64_encode("Bitte bestätigen Sie die Krankmeldung für {$payload['kind_name']}") . "?=";
     $msg_parent = "Guten Tag {$payload['name']},\n\nbitte bestätigen Sie die Online-Krankmeldung für {$payload['kind_name']} (Klasse {$payload['klasse']}) durch Klick auf den folgenden Link:\n\n{$confirm_url}\n\nErst nach diesem Klick wird die Meldung an das Sekretariat übermittelt.\n\nMit freundlichen Grüßen\nDon-Bosco-Schule Steinfeld";
