@@ -1651,3 +1651,16 @@ grid-template-columns: repeat(2, 1fr) !important;
 grid-template-columns: repeat(2, 1fr) !important;
 }
 }
+
+/* وسط‌چین کردن کارت‌های دسترسی سریع در ردیف دوم برای تبلت و لپ‌تاپ */
+@media (min-width: 600px) and (max-width: 1350px) {
+div:has(> .quick-card) {
+display: flex !important;
+flex-wrap: wrap !important;
+justify-content: center !important;
+}
+.quick-card {
+flex: 0 1 calc(25% - 1.2rem) !important;
+min-width: 210px !important;
+}
+}
