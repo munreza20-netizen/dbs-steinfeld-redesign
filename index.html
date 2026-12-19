@@ -715,7 +715,7 @@ Tel: 05492 - 981215 | E-Mail: dbs-steinfeld@t-online.de | Ziegelstraße 12, 4943
                     </div>
                 </div>
                 <div style="margin-top: 1rem;">
-                    <a href="./downloads/anmeldeformular_jg5.pdf" target="_blank" class="news-link">Alle Termine im Überblick →</a>
+                    <a href="#" onclick="openTermineModal(event)" class="news-link">Alle Termine im Überblick →</a>
                 </div>
             </div>
 
@@ -1198,5 +1198,47 @@ white-space: nowrap !important;
 
 
 
+<div id="termine-modal" class="modal-overlay" onclick="if(event.target.id==='termine-modal')this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;align-items:center;justify-content:center;padding:1rem;">
+<div class="modal-box" style="background:#fff;border-radius:12px;padding:1.5rem;max-width:650px;width:100%;position:relative;">
+<button class="modal-close" onclick="document.getElementById('termine-modal').style.display='none'">&times;</button>
+<h2 style="margin-bottom:0.5rem;color:#0077b6;"><i class="fas fa-calendar-alt"></i> Terminübersicht Schuljahr 2026/27</h2>
+<p style="font-size:0.9rem;color:#555;margin-bottom:1rem;">Alle wichtigen Termine und Ferientage (Niedersachsen) im Überblick:</p>
+<div id="termine-list" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+</div>
+</div>
+<script>
+const schulTermine = [
+{ date: "23.12.2026 – 06.01.2027", start: "20261223", end: "20270107", title: "Weihnachtsferien", desc: "Unterrichtsfreie Zeit (Niedersachsen)", tag: "Ferien" },
+{ date: "29.01.2027", start: "20270129", end: "20270130", title: "Halbjahreszeugnisse", desc: "Unterrichtsende nach der 3. Stunde (10:35 Uhr)", tag: "Schule" },
+{ date: "01.02.2027 – 02.02.2027", start: "20270201", end: "20270203", title: "Zeugnisferien", desc: "Unterrichtsfrei", tag: "Ferien" },
+{ date: "15.03.2027 – 29.03.2027", start: "20270315", end: "20270330", title: "Osterferien", desc: "Unterrichtsfreie Zeit (Niedersachsen)", tag: "Ferien" },
+{ date: "14.05.2027", start: "20270514", end: "20270515", title: "Beweglicher Ferientag", desc: "Brückentag nach Christi Himmelfahrt", tag: "Ferien" },
+{ date: "08.07.2027 – 18.08.2027", start: "20270708", end: "20270819", title: "Sommerferien", desc: "Schöne Sommerferien!", tag: "Ferien" }
+];
+function openTermineModal(e) {
+if (e) e.preventDefault();
+document.getElementById("termine-list").innerHTML = schulTermine.map((t, i) => `
+<div style="display:flex;justify-content:space-between;align-items:center;padding:0.75rem;border:1px solid #e2e8f0;border-radius:8px;gap:10px;flex-wrap:wrap;">
+<div>
+<span style="font-size:0.8rem;font-weight:bold;color:#0077b6;">${t.date}</span>
+<span style="font-size:0.75rem;background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:12px;margin-left:6px;">${t.tag}</span>
+<h4 style="margin:4px 0 2px 0;font-size:1rem;">${t.title}</h4>
+<span style="font-size:0.85rem;color:#64748b;">${t.desc}</span>
+</div>
+<button onclick="downloadICS(${i})" style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:0.8rem;color:#0f172a;">
+<i class="fas fa-calendar-plus"></i> Speichern
+</button>
+</div>`).join("");
+document.getElementById("termine-modal").style.display = "flex";
+}
+function downloadICS(i) {
+const t = schulTermine[i];
+const ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","DTSTART;VALUE=DATE:"+t.start,"DTEND;VALUE=DATE:"+t.end,"SUMMARY:"+t.title+" (DBS Steinfeld)","DESCRIPTION:"+t.desc,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+const a = document.createElement("a");
+a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar;charset=utf-8"}));
+a.download = t.title.replace(/\s+/g,"_") + ".ics";
+a.click();
+}
+</script>
 </body>
 </html>
