@@ -1261,7 +1261,7 @@ const start = parseGermanDate(t.date, false);
 const end = parseGermanDate(t.date, true);
 const ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","DTSTART;VALUE=DATE:"+start,"DTEND;VALUE=DATE:"+end,"SUMMARY:"+t.title+" (DBS Steinfeld)","DESCRIPTION:"+(t.info||""),"END:VEVENT","END:VCALENDAR"].join("\r\n");
 const a = document.createElement("a");
-a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+const url = URL.createObjectURL(new Blob([ics], {type:"text/calendar;charset=utf-8"})); if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) { window.location.href = url; return; } a.href = url;
 a.download = t.title.replace(/[^a-zA-Z0-9äöüÄÖÜß]+/g,"_") + ".ics";
 a.click();
 }
