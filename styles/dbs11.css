@@ -1631,21 +1631,21 @@ z-index: 10 !important;
 }
 
 /* چیدمان متوازن 2x2 برای کارت‌های مفهوم آموزشی در تبلت و آی‌پد */
-@media (min-width: 600px) and (max-width: 1100px) {
+@media (min-width: 600px) and (max-width: 1200px) {
 .konzept-grid {
 grid-template-columns: repeat(2, 1fr) !important;
 }
 }
 
 /* چیدمان متوازن 2x2 برای کارت‌های بخش دانلودها در تبلت و آی‌پد */
-@media (min-width: 600px) and (max-width: 1100px) {
+@media (min-width: 600px) and (max-width: 1200px) {
 #downloads > div:last-of-type {
 grid-template-columns: repeat(2, 1fr) !important;
 }
 }
 
 /* چیدمان متوازن 2x2 برای کارت‌های اخبار در تبلت و آی‌پد */
-@media (min-width: 600px) and (max-width: 1100px) {
+@media (min-width: 600px) and (max-width: 1200px) {
 .news-grid, #news-grid-container {
 grid-template-columns: repeat(2, 1fr) !important;
 }
