@@ -1207,36 +1207,59 @@ white-space: nowrap !important;
 </div>
 </div>
 <script>
-const schulTermine = [
-{ date: "23.12.2026 – 06.01.2027", start: "20261223", end: "20270107", title: "Weihnachtsferien", desc: "Unterrichtsfreie Zeit (Niedersachsen)", tag: "Ferien" },
-{ date: "29.01.2027", start: "20270129", end: "20270130", title: "Halbjahreszeugnisse", desc: "Unterrichtsende nach der 3. Stunde (10:35 Uhr)", tag: "Schule" },
-{ date: "01.02.2027 – 02.02.2027", start: "20270201", end: "20270203", title: "Zeugnisferien", desc: "Unterrichtsfrei", tag: "Ferien" },
-{ date: "15.03.2027 – 29.03.2027", start: "20270315", end: "20270330", title: "Osterferien", desc: "Unterrichtsfreie Zeit (Niedersachsen)", tag: "Ferien" },
-{ date: "14.05.2027", start: "20270514", end: "20270515", title: "Beweglicher Ferientag", desc: "Brückentag nach Christi Himmelfahrt", tag: "Ferien" },
-{ date: "08.07.2027 – 18.08.2027", start: "20270708", end: "20270819", title: "Sommerferien", desc: "Schöne Sommerferien!", tag: "Ferien" }
-];
-function openTermineModal(e) {
+let geladeneTermine = [];
+
+function parseGermanDate(dStr, isEnd) {
+const parts = dStr.split('-').map(s => s.trim());
+const target = (isEnd && parts[1]) ? parts[1] : parts[0];
+const [day, month, year] = target.split('.');
+if (!day || !month || !year) return "20261223";
+const dt = new Date(parseInt(year), parseInt(month) - 1, parseInt(day) + (isEnd ? 1 : 0));
+return dt.getFullYear() + String(dt.getMonth() + 1).padStart(2, '0') + String(dt.getDate()).padStart(2, '0');
+}
+
+async function openTermineModal(e) {
 if (e) e.preventDefault();
-document.getElementById("termine-list").innerHTML = schulTermine.map((t, i) => `
+const list = document.getElementById("termine-list");
+list.innerHTML = '<p style="color:#64748b;">Termine werden geladen...</p>';
+document.getElementById("termine-modal").style.display = "flex";
+
+try {
+const res = await fetch('./data/termine.json?v=' + Date.now());
+const data = await res.json();
+geladeneTermine = data.termine || [];
+
+if (geladeneTermine.length === 0) {
+list.innerHTML = '<p style="color:#64748b;">Aktuell sind keine Termine eingetragen.</p>';
+return;
+}
+
+list.innerHTML = geladeneTermine.map((t, i) => `
 <div style="display:flex;justify-content:space-between;align-items:center;padding:0.75rem;border:1px solid #e2e8f0;border-radius:8px;gap:10px;flex-wrap:wrap;">
-<div>
+<div style="flex:1;min-width:220px;">
 <span style="font-size:0.8rem;font-weight:bold;color:#0077b6;">${t.date}</span>
-<span style="font-size:0.75rem;background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:12px;margin-left:6px;">${t.tag}</span>
+${t.category ? `<span style="font-size:0.75rem;background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:12px;margin-left:6px;">${t.category}</span>` : ''}
 <h4 style="margin:4px 0 2px 0;font-size:1rem;">${t.title}</h4>
-<span style="font-size:0.85rem;color:#64748b;">${t.desc}</span>
+${t.info ? `<span style="font-size:0.85rem;color:#64748b;">${t.info}</span>` : ''}
 </div>
-<button onclick="downloadICS(${i})" style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:0.8rem;color:#0f172a;">
+<button onclick="downloadICS(${i})" style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:0.8rem;color:#0f172a;white-space:nowrap;">
 <i class="fas fa-calendar-plus"></i> Speichern
 </button>
 </div>`).join("");
-document.getElementById("termine-modal").style.display = "flex";
+} catch (err) {
+list.innerHTML = '<p style="color:#dc2626;">Fehler beim Laden der Termine.</p>';
 }
+}
+
 function downloadICS(i) {
-const t = schulTermine[i];
-const ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","DTSTART;VALUE=DATE:"+t.start,"DTEND;VALUE=DATE:"+t.end,"SUMMARY:"+t.title+" (DBS Steinfeld)","DESCRIPTION:"+t.desc,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+const t = geladeneTermine[i];
+if (!t) return;
+const start = parseGermanDate(t.date, false);
+const end = parseGermanDate(t.date, true);
+const ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","DTSTART;VALUE=DATE:"+start,"DTEND;VALUE=DATE:"+end,"SUMMARY:"+t.title+" (DBS Steinfeld)","DESCRIPTION:"+(t.info||""),"END:VEVENT","END:VCALENDAR"].join("\r\n");
 const a = document.createElement("a");
 a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar;charset=utf-8"}));
-a.download = t.title.replace(/\s+/g,"_") + ".ics";
+a.download = t.title.replace(/[^a-zA-Z0-9äöüÄÖÜß]+/g,"_") + ".ics";
 a.click();
 }
 </script>
